@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.35';
+const APP_VER = '1.36';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
