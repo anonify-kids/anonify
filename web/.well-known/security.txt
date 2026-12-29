@@ -1,0 +1,4 @@
+Contact: mailto:info@anonify.kids
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: es, en
+Canonical: https://anonify.kids/.well-known/security.txt

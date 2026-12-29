@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Anonify">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111d30"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="24%" r="58%">
+      <stop offset="0%" stop-color="#00d2d3" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#00d2d3" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#00d2d3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00c4cc"/>
+      <stop offset="50%" stop-color="#00d8dc"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" fill="url(#glowGrad)"/>
+  <g transform="translate(256 256)">
+    <circle cx="0" cy="0" r="142" fill="#0d1829" fill-opacity="0.72" stroke="#eef8fa" stroke-width="20"/>
+    <rect x="-126" y="-58" width="252" height="72" rx="22" fill="url(#barGrad)"/>
+    <g>
+      <rect x="-98" y="-44" width="32" height="22" rx="5" fill="#083344" fill-opacity="0.34"/>
+      <rect x="-56" y="-22" width="32" height="22" rx="5" fill="#ffffff" fill-opacity="0.26"/>
+      <rect x="-16" y="-44" width="32" height="22" rx="5" fill="#083344" fill-opacity="0.24"/>
+      <rect x="24" y="-22" width="32" height="22" rx="5" fill="#ffffff" fill-opacity="0.25"/>
+      <rect x="66" y="-44" width="32" height="22" rx="5" fill="#083344" fill-opacity="0.34"/>
+    </g>
+    <path d="M -56 58 Q 0 108 56 58" fill="none" stroke="#eef8fa" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

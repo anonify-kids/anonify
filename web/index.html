@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Anonify · Cover faces in photos and videos</title>
+<meta name="description" content="Free, private and in 39 languages. Your photos and videos never leave your device.">
+<link rel="canonical" href="https://anonify.kids/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anonify.kids/">
+<meta property="og:site_name" content="Anonify">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Anonify · Cover faces in photos and videos">
+<meta property="og:description" content="Free, private and in 39 languages. Your photos and videos never leave your device.">
+<meta property="og:image" content="https://anonify.kids/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" id="metaThemeColor" content="#0a0a0e">
+<meta name="color-scheme" id="metaColorScheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Anonify">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="styles.css">
+<script src="theme-init.js"></script>
+</head>
+<body>
+<div id="srAnnounce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="shell mode-simple" id="appShell">
+
+<div id="secureBanner" class="secure-banner hidden"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <label for="videoInput" class="btn-upload" id="videoBtn" title="Foto/Vídeo" data-i18n-title="video">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l5.2-3.2a.5.5 0 0 1 .8.4v8.6a.5.5 0 0 1-.8.4L15 13.5"/></svg>
+      <span data-i18n="video">Foto/Vídeo</span>
+    </label>
+    <input type="file" id="videoInput" accept="video/*,image/*,.mov,.mp4,.m4v,.webm,.mkv,.3gp,.jpg,.jpeg,.png,.webp,.heic,.heif,.gif" class="sr-only" aria-label="Foto/Vídeo" data-i18n-aria="video">
+    <button type="button" id="clearWorkBtn" class="btn-gear btn-clear-work hidden" title="Quitar archivo o limpiar todo" aria-label="Quitar archivo o limpiar todo" data-i18n-title="clearWorkBtnTitle" data-i18n-aria="clearWorkBtnTitle">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+    </button>
+    <div class="topbar-mid">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><rect x="6.5" y="9" width="11" height="3.6" rx="1.2" fill="currentColor" stroke="none"/><path d="M9.3 15.8c1.5.9 3.9.9 5.4 0"/></svg></span>Anonify</span>
+      <button type="button" id="modeToggleBtn" class="btn-mode-toggle" data-mode="simple" title="Ir a Avanzado" data-i18n-title="modeGoPro">
+        <svg class="ico ico-mode-to-pro" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <svg class="ico ico-mode-to-simple" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span id="modeToggleLabel" class="mode-lbl-short" data-i18n="modePro">Avanzado</span>
+        <span id="modeToggleFullLabel" class="mode-lbl-full" data-i18n="modeGoPro">Ir a Avanzado</span>
+      </button>
+    </div>
+    <button type="button" id="undoBtn" class="btn-gear btn-hist" disabled title="Deshacer último cambio (Ctrl+Z)" aria-label="Deshacer último cambio" data-i18n-title="undoAction" data-i18n-aria="undoAction">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+    </button>
+    <button type="button" id="redoBtn" class="btn-gear btn-hist" disabled title="Rehacer cambio (Ctrl+Y)" aria-label="Rehacer cambio" data-i18n-title="redoAction" data-i18n-aria="redoAction">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+    </button>
+    <button type="button" id="saveProjBtn" class="btn-save" title="Guardar o cargar proyecto" aria-label="Guardar o cargar proyecto" data-i18n-title="projectsTitle" data-i18n-aria="projectsTitle">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><rect x="7" y="13" width="10" height="8" rx="1"/></svg>
+      <span class="btn-save-text" data-i18n="save">Guardar</span>
+    </button>
+    <button type="button" id="settingsBtn" class="btn-gear" title="Configuración" aria-label="Configuración" data-i18n-title="settings" data-i18n-aria="settings">
+      <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button id="renderBtn" class="btn-export" disabled>
+      <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      <span data-i18n="export">Exportar</span>
+    </button>
+  </div>
+</header>
+
+<aside id="draftBanner" class="draft-banner hidden" aria-label="Borrador guardado" data-i18n-aria="draftBannerLabel">
+  <div class="draft-banner-inner">
+    <span id="draftBannerText" class="draft-banner-text" role="status" aria-live="polite"></span>
+    <div class="draft-banner-actions">
+      <button type="button" id="draftRestoreBtn" class="btn-export" data-i18n="draftRestoreBtn">Restaurar</button>
+      <button type="button" id="draftDiscardBtn" class="btn-add" data-i18n="draftDiscardBtn">Descartar</button>
+    </div>
+  </div>
+</aside>
+
+<main class="app">
+  <section class="workspace" aria-label="Vídeo" data-i18n-aria="video">
+    <div id="progressWrap" class="progress-wrap hidden">
+      <div class="progress-row">
+        <canvas id="exportThumbCanvas" class="export-thumb hidden" width="64" height="64" aria-hidden="true"></canvas>
+        <div class="progress-body">
+          <div class="progress-head">
+            <span id="progressText" data-i18n="preparingEllipsis">Preparando…</span>
+            <span class="right"><span id="progressPct">0%</span><button id="cancelBtn" class="btn-cancel hidden" data-i18n="cancel">Cancelar</button></span>
+          </div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <div id="progressNote" class="progress-note hidden" data-i18n="exportKeepOpenHint">Mantén esta pantalla abierta mientras exporta (cambiar de app puede reiniciarla).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <div id="emptyState" class="empty-state">
+      <label id="emptyHint" class="empty-hint" for="videoInput">
+        <span class="empty-icon" aria-hidden="true"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><rect x="6.5" y="9" width="11" height="3.6" rx="1.2" fill="currentColor" stroke="none"/><path d="M9.3 15.8c1.5.9 3.9.9 5.4 0"/></svg></span>
+        <span class="empty-title" data-i18n="emptyTitle">Elige un vídeo o una foto</span>
+        <span class="empty-sub" id="emptySubText" data-i18n="emptySub">Se procesa solo en tu dispositivo, sin subir nada y eliminando metadatos (EXIF y ubicación).</span>
+        <span class="empty-cta"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="chooseVideo">Elegir vídeo o foto</span></span>
+      </label>
+      <button type="button" id="emptyTourBtn" class="empty-tour-btn">
+        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.2-2.6 3.8"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="emptyTourBtn">¿Primera vez? Ver guía rápida</span>
+      </button>
+      </div>
+      <div id="tourStageDemo" class="tour-demo hidden" aria-hidden="true">
+        <div class="tour-demo-screen">
+          <svg class="tour-demo-bg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="tdSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#e0f2fe"/>
+              </linearGradient>
+              <linearGradient id="tdHill1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4ade80"/>
+                <stop offset="100%" stop-color="#16a34a"/>
+              </linearGradient>
+              <linearGradient id="tdHill2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22c55e"/>
+                <stop offset="100%" stop-color="#15803d"/>
+              </linearGradient>
+              <linearGradient id="tdShirt" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#tdSky)"/>
+            <circle cx="268" cy="38" r="24" fill="#fef08a" opacity="0.35"/>
+            <circle cx="268" cy="38" r="14" fill="#fef9c3"/>
+            <g fill="#ffffff" opacity="0.72">
+              <ellipse cx="64" cy="42" rx="22" ry="9"/>
+              <ellipse cx="82" cy="38" rx="16" ry="8"/>
+              <ellipse cx="192" cy="32" rx="18" ry="7"/>
+            </g>
+            <path d="M0 142 Q90 106 185 136 T320 124 L320 200 L0 200 Z" fill="url(#tdHill1)"/>
+            <path d="M0 156 Q115 128 228 154 T320 144 L320 200 L0 200 Z" fill="url(#tdHill2)"/>
+            <ellipse cx="44" cy="126" rx="18" ry="20" fill="#15803d"/>
+            <rect x="41" y="140" width="6" height="16" rx="2" fill="#78350f"/>
+            <ellipse cx="282" cy="118" rx="15" ry="17" fill="#166534"/>
+            <rect x="279" y="131" width="6" height="15" rx="2" fill="#78350f"/>
+            <path d="M126 200 Q158 172 194 200 Z" fill="#fef3c7" opacity="0.5"/>
+            <g class="tour-demo-subject">
+              <path d="M106 200 C108 150 130 134 160 134 C190 134 212 150 214 200 Z" fill="url(#tdShirt)"/>
+              <rect x="148" y="114" width="24" height="26" rx="10" fill="#f3c6a5"/>
+              <circle cx="160" cy="88" r="34" fill="#f6cfb2"/>
+              <path d="M125 84 C124 54 196 52 195 84 C191 68 174 62 158 64 C140 66 130 72 125 84 Z" fill="#6b4423"/>
+              <circle cx="147" cy="87" r="3" fill="#3b2f2f"/>
+              <circle cx="173" cy="87" r="3" fill="#3b2f2f"/>
+              <path d="M149 102 Q160 111 171 102" fill="none" stroke="#9f5a46" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <svg class="tour-demo-path" viewBox="0 0 320 200" preserveAspectRatio="none">
+            <path d="M118 84 Q160 64 202 84" fill="none" stroke="#00d2d3" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.9"/>
+            <circle cx="118" cy="84" r="4.2" fill="#fff" stroke="#00d2d3" stroke-width="2"/>
+            <circle cx="202" cy="84" r="4.2" fill="#fff" stroke="#00d2d3" stroke-width="2"/>
+          </svg>
+          <span class="tour-demo-rec"><span class="tour-demo-dot"></span>00:03</span>
+          <div class="tour-demo-layer">
+            <svg class="tour-demo-sticker" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="tdFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="45" fill="url(#tdFace)" stroke="#d97706" stroke-width="2.5"/>
+              <rect x="16" y="34" width="30" height="19" rx="7" fill="#0f172a"/>
+              <rect x="54" y="34" width="30" height="19" rx="7" fill="#0f172a"/>
+              <rect x="44" y="38" width="12" height="5" rx="2" fill="#0f172a"/>
+              <path d="M22 40 L31 37" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+              <path d="M60 40 L69 37" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+              <path d="M31 64 Q50 80 69 64" fill="none" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+            <span class="tour-demo-rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+            <span class="tour-demo-resize"></span>
+            <span class="tour-demo-touch"></span>
+          </div>
+          <div class="tour-demo-bar"><div class="tour-demo-bar-fill"></div></div>
+        </div>
+      </div>
+      <div class="stage-viewport hidden" id="stageViewport">
+        <div class="stage empty" id="stage">
+          <canvas id="preview" width="16" height="9"></canvas>
+          <canvas id="stageDetail" class="stage-detail hidden"></canvas>
+          <svg id="pathOverlay" class="path-overlay" aria-hidden="true"></svg>
+          <div id="faceBoxes"></div>
+        </div>
+      </div>
+      <div class="stage-zoom-rail hidden" id="stageZoomRail" role="toolbar" aria-label="Zoom y desplazamiento" data-i18n-aria="stageZoomTools">
+        <button type="button" id="stageZoomIn" class="btn-rail" title="Ampliar" aria-label="Ampliar" data-i18n-title="zoomIn" data-i18n-aria="zoomIn">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" id="stageZoomReset" class="btn-rail btn-rail-val" title="Restablecer zoom (1×)" aria-label="1× · Restablecer zoom" data-i18n-title="zoomReset" data-i18n-aria="zoomReset">1×</button>
+        <button type="button" id="stageZoomOut" class="btn-rail" disabled title="Alejar" aria-label="Alejar" data-i18n-title="zoomOut" data-i18n-aria="zoomOut">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="rail-sep" aria-hidden="true"></span>
+        <button type="button" id="stagePanUp" class="btn-rail" disabled title="Desplazar arriba" aria-label="Desplazar arriba" data-i18n-title="panUp" data-i18n-aria="panUp">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+        <div class="rail-pan-mid">
+          <button type="button" id="stagePanLeft" class="btn-rail" disabled title="Desplazar izquierda" aria-label="Desplazar izquierda" data-i18n-title="panLeft" data-i18n-aria="panLeft">
+            <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" id="stagePanRight" class="btn-rail" disabled title="Desplazar derecha" aria-label="Desplazar derecha" data-i18n-title="panRight" data-i18n-aria="panRight">
+            <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <button type="button" id="stagePanDown" class="btn-rail" disabled title="Desplazar abajo" aria-label="Desplazar abajo" data-i18n-title="panDown" data-i18n-aria="panDown">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="transport">
+      <span class="time-label" id="timeLabel"><b>00:00.0</b><span>00:00.0</span></span>
+      <div class="transport-mid">
+        <button id="b01" class="btn-icon" title="Retroceder 0,1 s" aria-label="Retroceder 0,1 s" data-i18n-title="stepBack01" data-i18n-aria="stepBack01">
+          <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.6" height="14" rx="1"/><path d="M19 5.8v12.4a.8.8 0 0 1-1.2.7L9 12.7a.8.8 0 0 1 0-1.4l8.8-6.2a.8.8 0 0 1 1.2.7z"/></svg><span>0.1</span>
+        </button>
+        <button id="playBtn" class="btn-icon btn-play" title="Reproducir / Pausa" aria-label="Reproducir / Pausa" data-i18n-title="playPause" data-i18n-aria="playPause">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7V5z"/></svg>
+        </button>
+        <button id="f01" class="btn-icon" title="Avanzar 0,1 s" aria-label="Avanzar 0,1 s" data-i18n-title="stepFwd01" data-i18n-aria="stepFwd01">
+          <span>0.1</span><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="17.4" y="5" width="2.6" height="14" rx="1"/><path d="M5 5.8v12.4a.8.8 0 0 0 1.2.7l8.8-6.2a.8.8 0 0 0 0-1.4L6.2 5.1A.8.8 0 0 0 5 5.8z"/></svg>
+        </button>
+        <button id="muteBtn" class="btn-icon is-muted" title="Audio / Silencio" aria-label="Audio / Silencio" data-i18n-title="muteAudio" data-i18n-aria="muteAudio" aria-pressed="true">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+        </button>
+      </div>
+      <button id="kfToggleBtn" class="btn-kf" title="+ Punto" data-i18n-title="addPoint">
+        <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+        <span data-i18n="addPoint">+ Punto</span>
+      </button>
+    </div>
+
+    <div class="timeline-box">
+      <div class="ruler" id="ruler"></div>
+      <div class="tracks-wrap" id="tracksWrap">
+        <div class="playhead" id="playhead"><div class="playhead-knob" id="playheadKnob"></div></div>
+        <div class="video-track" id="videoTrack" title="Toca la pista del vídeo para ver la vista limpia sin tiradores" data-i18n-title="deselectVideoHint">
+          <canvas id="videoTrackWave" class="video-track-wave hidden" aria-hidden="true"></canvas>
+          <span id="videoTrackContent" class="video-track-content">
+            <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+            <span data-i18n="noVideo">Sin archivo cargado</span>
+          </span>
+        </div>
+        <div id="layerTracksBox" class="layer-tracks-box">
+          <div id="layerTracks" class="layer-tracks"></div>
+          <div id="tracksMinimap" class="tracks-minimap hidden" aria-hidden="true">
+            <div id="tracksMinimapBars" class="tracks-minimap-bars"></div>
+            <div id="tracksMinimapVp" class="tracks-minimap-vp"></div>
+          </div>
+          <button type="button" id="tracksMoreBadge" class="tracks-more-badge hidden" aria-label="Capas" data-i18n-aria="layersLabel"></button>
+          <div id="tracksScrollPreview" class="tracks-scroll-preview hidden" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidepanel" aria-label="Capas" data-i18n-aria="layersLabel">
+    <div class="panel-top">
+      <div id="panelGrab" class="panel-grab" title="Desliza arriba o abajo para ampliar o reducir los ajustes" data-i18n-title="swipePanelHint" aria-hidden="true"></div>
+      <div id="layerZoomWrap" class="layer-preview hidden">
+        <canvas id="layerZoomCanvas" width="400" height="200"></canvas>
+        <div id="zoomActiveBox" class="zoom-active-box hidden">
+          <div id="zoomRotateKnob" class="rotate-knob" title="Rotar" data-i18n-title="rotation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <div id="zoomResizeKnob" class="resize-knob"></div>
+        </div>
+        <span class="preview-tag"><svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-i18n="previewTag">Vista previa</span></span>
+        <button type="button" id="zoomBackBtn" class="preview-back" title="Volver a la vista previa" aria-label="Volver a la vista previa" data-i18n-title="backToVideo" data-i18n-aria="backToVideo">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l5 5 5-5M7 14l5 5 5-5"/></svg>
+        </button>
+        <span id="previewOffLabel" class="preview-off" data-i18n="outOfRange">Fuera de su tramo</span>
+        <button type="button" id="zoomLevelBtn" class="preview-zoom" aria-label="Cambiar aumento de la vista previa" data-i18n-aria="previewZoomAria">×2</button>
+      </div>
+      <div id="previewScrubWrap" class="preview-scrub-wrap hidden" aria-label="Barra de progreso del vídeo" data-i18n-aria="previewScrubAria">
+        <div id="previewScrubTrack" class="preview-scrub-track">
+          <div class="preview-scrub-rail">
+            <div id="previewScrubRange" class="preview-scrub-range hidden"></div>
+            <div id="previewScrubFill" class="preview-scrub-fill"></div>
+            <div id="previewScrubKfs" class="preview-scrub-kfs"></div>
+            <div id="previewScrubThumb" class="preview-scrub-thumb"></div>
+          </div>
+        </div>
+        <span id="previewScrubTime" class="preview-scrub-time">00:00.0</span>
+      </div>
+
+      <div class="layer-bar">
+        <div id="layerChips" class="layer-chips" role="group" aria-label="Capas" data-i18n-aria="layersLabel"></div>
+        <button type="button" id="addLayerToggle" class="icon-btn icon-btn-accent" aria-expanded="false" aria-controls="layerMenu" title="Añadir capa" aria-label="Añadir capa" data-i18n-title="addLayer" data-i18n-aria="addLayer">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" id="panelMaxBtn" class="icon-btn" aria-pressed="false" title="Ampliar el panel de ajustes" aria-label="Ampliar el panel de ajustes" data-i18n-title="expandPanel" data-i18n-aria="expandPanel">
+          <svg class="ico ico-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5-5 5 5M7 19l5-5 5 5"/></svg>
+          <svg class="ico ico-collapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l5 5 5-5M7 14l5 5 5-5"/></svg>
+        </button>
+      </div>
+
+      <div class="quick-size-bar hidden" id="sizeBar">
+        <div class="quick-nudge-group" role="group" aria-label="Precisión" data-i18n-aria="precision">
+          <button type="button" id="qNudgeLeft" class="btn-qnudge" title="←" aria-label="←"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="qNudgeUp" class="btn-qnudge" title="↑" aria-label="↑"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button type="button" id="qNudgeDown" class="btn-qnudge" title="↓" aria-label="↓"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button type="button" id="qNudgeRight" class="btn-qnudge" title="→" aria-label="→"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <span class="qbar-sep" aria-hidden="true"></span>
+          <button type="button" id="qNudgeSizeDown" class="btn-qnudge btn-qnudge-size" title="−" aria-label="−"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" id="qNudgeSizeUp" class="btn-qnudge btn-qnudge-size" title="+" aria-label="+"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <span class="qbar-sep" aria-hidden="true"></span>
+        <div class="quick-nav-group">
+          <button type="button" id="prevKfBtn" class="btn-qnav" title="Ir al punto anterior" aria-label="Ir al punto anterior" data-i18n-title="prevPoint" data-i18n-aria="prevPoint">
+            <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 6l-6 6 6 6V6z"/></svg>
+            <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          </button>
+          <button type="button" id="nextKfBtn" class="btn-qnav" title="Ir al punto siguiente" aria-label="Ir al punto siguiente" data-i18n-title="nextPoint" data-i18n-aria="nextPoint">
+            <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+            <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6l6 6-6 6V6z"/></svg>
+          </button>
+          <button type="button" id="togglePathBtn" class="btn-qnav active" title="Mostrar trayectoria de movimiento" aria-label="Mostrar trayectoria de movimiento" data-i18n-title="showPath" data-i18n-aria="showPath">
+            <svg class="ico" width="17" height="13" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 11C5.5 2 12.5 12 15.5 3" stroke-dasharray="2.6 2.2"/><circle cx="2.5" cy="11" r="1.8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="3" r="1.8" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-scroll">
+      <section class="inspector hidden" id="inspector" aria-label="Capa seleccionada" data-i18n-aria="selLayer">
+        <div class="insp-heading"><span class="type-dot" aria-hidden="true"></span><span class="inspector-title" id="inspectorTitle" data-i18n="selLayer">Capa seleccionada</span></div>
+        <div class="field hidden" id="layerTypeField">
+          <span class="field-lbl" data-i18n="layerTypeLabel">Tipo de capa</span>
+          <div class="seg seg-layer-type" id="layerTypeSeg" role="group" aria-label="Tipo de capa" data-i18n-aria="layerTypeLabel">
+            <button type="button" data-ltype="censor" data-i18n="censor">Censura</button>
+            <button type="button" data-ltype="emoji" data-i18n="emoji">Emoji</button>
+            <button type="button" data-ltype="text" data-i18n="text">Texto</button>
+            <button type="button" data-ltype="image" data-i18n="imgGif">Img/GIF</button>
+          </div>
+        </div>
+        <div class="field hidden" id="moveScopeField">
+          <span class="field-lbl" data-i18n="moveScopeLabel">Al recolocar, mover</span>
+          <div class="seg" id="moveScopeSeg" role="group" aria-label="Al recolocar, mover" data-i18n-aria="moveScopeLabel">
+            <button type="button" data-scope-val="point" data-i18n="moveScopePoint">Solo este punto</button>
+            <button type="button" data-scope-val="all" data-i18n="moveScopeAll">Todo el recorrido</button>
+          </div>
+        </div>
+
+        <div class="censor-controls-wrap hidden" id="censorControls">
+          <div class="seg-row">
+            <div class="seg seg-mode" data-for="censorMode" role="group" aria-label="Censura" data-i18n-aria="censor">
+              <button type="button" data-value="blur" data-i18n="blur">Desenfoque</button>
+              <button type="button" data-value="pixel" data-i18n="pixel">Pixelado</button>
+              <button type="button" data-value="noise" data-i18n="noise">Ruido</button>
+              <button type="button" data-value="solid" data-i18n="solid">Sólido</button>
+              <select id="censorMode" class="native-hidden" tabindex="-1" aria-hidden="true"><option value="blur" data-i18n="blur">Desenfoque</option><option value="pixel" data-i18n="pixel">Pixelado</option><option value="noise" data-i18n="noise">Ruido</option><option value="solid" data-i18n="solid">Sólido</option></select>
+            </div>
+            <div class="seg seg-shape" data-for="censorShape" role="group" aria-label="Proporción" data-i18n-aria="aspect">
+              <button type="button" data-value="oval" title="Óvalo" aria-label="Óvalo" data-i18n-title="oval" data-i18n-aria="oval"><svg class="ico" width="15" height="17" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="10" cy="12" rx="7" ry="9"/></svg></button>
+              <button type="button" data-value="rect" title="Rectángulo" aria-label="Rectángulo" data-i18n-title="rect" data-i18n-aria="rect"><svg class="ico" width="15" height="17" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="14" height="18" rx="2.5"/></svg></button>
+              <select id="censorShape" class="native-hidden" tabindex="-1" aria-hidden="true"><option value="oval" data-i18n="oval">Óvalo</option><option value="rect" data-i18n="rect">Rectángulo</option></select>
+            </div>
+          </div>
+          <div class="slider-row">
+            <label for="censorStrength" data-i18n="strength">Intensidad</label>
+            <input type="range" id="censorStrength" min="10" max="100" step="1" value="90">
+            <span id="censorStrengthVal" class="slider-val">90%</span>
+          </div>
+          <p id="censorStrengthWarn" class="censor-warn hidden" role="status" data-i18n="lowStrengthWarn">Con esta intensidad se puede reconocer la cara.</p>
+          <div class="slider-row">
+            <label for="censorAspect" data-i18n="aspect">Proporción</label>
+            <input type="range" id="censorAspect" min="0.25" max="2.00" step="0.05" value="1.25">
+            <span id="censorAspectVal" class="slider-val">1.25×</span>
+          </div>
+        </div>
+
+        <div class="emoji-controls-wrap hidden" id="emojiControls">
+          <div class="emoji-custom-row">
+            <input type="text" id="emojiChar" class="emoji-input" value="" aria-label="Emoji" data-i18n-aria="emoji" placeholder="·" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <button type="button" id="emojiKeyboardBtn" class="btn-add">
+              <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 13h6"/></svg><span data-i18n="keyboard">Teclado</span>
+            </button>
+            <button type="button" id="emojiCatalogBtn" class="btn-add">
+              <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="catalog">Catálogo</span>
+            </button>
+          </div>
+          <div class="emoji-catalog hidden" id="emojiCatalog"><div class="emoji-cat-tabs" id="emojiCatTabs"></div><div class="emoji-cat-grid" id="emojiCatGrid"></div></div>
+        </div>
+
+        <div class="text-grid hidden" id="textControls">
+          <input type="text" id="textInput" placeholder="Escribe tu texto…" aria-label="Texto" data-i18n-placeholder="textPlaceholder" data-i18n-aria="text">
+          <select id="fontSelect" aria-label="Tipo de letra" data-i18n-aria="fontLabel">
+            <option value="system-ui, -apple-system, sans-serif" data-i18n="fontModern">Moderna</option>
+            <option value="Impact, 'Arial Black', sans-serif" data-i18n="fontImpact">Impact</option>
+            <option value="Georgia, serif" data-i18n="fontElegant">Elegante</option>
+            <option value="'Marker Felt', 'Comic Sans MS', cursive" data-i18n="fontFun">Divertida</option>
+            <option value="'Courier New', monospace" data-i18n="fontMono">Máquina</option>
+          </select>
+          <input type="color" id="textColor" value="#ffffff" title="Color de letra" aria-label="Color de letra" data-i18n-title="textColorLabel" data-i18n-aria="textColorLabel">
+          <select id="strokeSelect" aria-label="Reborde" data-i18n-aria="strokeLabel"><option value="black" data-i18n="strokeBlack">Borde negro</option><option value="white" data-i18n="strokeWhite">Borde blanco</option><option value="none" data-i18n="strokeNone">Sin borde</option></select>
+        </div>
+
+        <div class="image-controls hidden" id="imageControls">
+          <span id="imageNameLabel" class="image-name" data-i18n="imgGif">Img/GIF</span>
+          <button type="button" id="changeImageBtn" class="btn-add" data-i18n="changeFile">Cambiar archivo</button>
+        </div>
+
+        <div class="voice-controls-wrap hidden" id="voiceControls">
+          <div class="seg seg-mode" data-for="voiceMode" role="group" aria-label="Voz" data-i18n-aria="voice">
+            <button type="button" data-value="mute" data-i18n="voiceMute">Silenciar</button>
+            <button type="button" data-value="beep" data-i18n="voiceBeep">Pitido</button>
+            <button type="button" data-value="disguise" data-i18n="voiceDisguise">Cambiar voz</button>
+            <select id="voiceMode" class="native-hidden" tabindex="-1" aria-hidden="true">
+              <option value="mute" data-i18n="voiceMute">Silenciar</option>
+              <option value="beep" data-i18n="voiceBeep">Pitido</option>
+              <option value="disguise" data-i18n="voiceDisguise">Cambiar voz</option>
+            </select>
+          </div>
+          <div class="field hidden" id="voiceDisguiseWrap">
+            <span class="field-lbl" data-i18n="voiceDistortionLabel">Distorsión</span>
+            <div class="seg seg-mode" data-for="voiceStyle" role="group" aria-label="Distorsión" data-i18n-aria="voiceDistortionLabel">
+              <button type="button" data-value="soft" data-i18n="voiceStyleSoft">Suave</button>
+              <button type="button" data-value="medium" data-i18n="voiceStyleMedium">Normal</button>
+              <button type="button" data-value="strong" data-i18n="voiceStyleStrong">Fuerte</button>
+              <button type="button" data-value="high" data-i18n="voiceStyleHigh">Aguda</button>
+              <select id="voiceStyle" class="native-hidden" tabindex="-1" aria-hidden="true">
+                <option value="soft" data-i18n="voiceStyleSoft">Suave</option>
+                <option value="medium" data-i18n="voiceStyleMedium" selected>Normal</option>
+                <option value="strong" data-i18n="voiceStyleStrong">Fuerte</option>
+                <option value="high" data-i18n="voiceStyleHigh">Aguda</option>
+              </select>
+            </div>
+          </div>
+          <div class="time-range-fields">
+            <div class="time-field">
+              <div class="time-field-lbl">
+                <label for="voiceStartInput" data-i18n="layerStartLabel">Inicio capa (s)</label>
+                <button type="button" id="voiceStartNow" class="btn-tnow" title="Usar instante actual" aria-label="Usar instante actual" data-i18n-title="setToCurrentTime" data-i18n-aria="setToCurrentTime">
+                  <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </button>
+              </div>
+              <div class="time-input-row">
+                <button type="button" id="voiceStartMinus" class="btn-tstep" title="-0.1 s" aria-label="-0.1 s">−</button>
+                <input type="number" id="voiceStartInput" min="0" step="0.1" inputmode="decimal">
+                <button type="button" id="voiceStartPlus" class="btn-tstep" title="+0.1 s" aria-label="+0.1 s">+</button>
+              </div>
+            </div>
+            <div class="time-field">
+              <div class="time-field-lbl">
+                <label for="voiceEndInput" data-i18n="layerEndLabel">Fin capa (s)</label>
+                <button type="button" id="voiceEndNow" class="btn-tnow" title="Usar instante actual" aria-label="Usar instante actual" data-i18n-title="setToCurrentTime" data-i18n-aria="setToCurrentTime">
+                  <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </button>
+              </div>
+              <div class="time-input-row">
+                <button type="button" id="voiceEndMinus" class="btn-tstep" title="-0.1 s" aria-label="-0.1 s">−</button>
+                <input type="number" id="voiceEndInput" min="0.1" step="0.1" inputmode="decimal">
+                <button type="button" id="voiceEndPlus" class="btn-tstep" title="+0.1 s" aria-label="+0.1 s">+</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="voiceFullBtn" class="btn-soft">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4"/></svg>
+            <span data-i18n="voiceFullVideo">Todo el vídeo</span>
+          </button>
+          <p class="voice-help" data-i18n="voiceHelp">Lo más seguro es silenciar. La voz cambiada cuesta más de reconocer, pero no es imposible.</p>
+        </div>
+
+        <button type="button" id="centerXBtn" class="btn-soft hidden">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4"/><rect x="4" y="7" width="16" height="10" rx="2"/></svg><span data-i18n="centerH">Centrar en horizontal</span>
+        </button>
+
+        <div class="track-row-controls">
+          <button type="button" id="trackFaceBtn" class="btn-track">
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M8 17c1-1.6 2.4-2.4 4-2.4s3 .8 4 2.4"/></svg><span data-i18n="trackFace">Seguir cara</span>
+          </button>
+          <select id="trackDetail" class="track-detail-select" title="Seguir cara" aria-label="Seguir cara" data-i18n-title="trackFace" data-i18n-aria="trackFace">
+            <option value="smooth" data-i18n="trackSmooth">Pocos puntos</option><option value="normal" selected data-i18n="trackNormal">Normal</option><option value="fine" data-i18n="trackFine">Preciso</option>
+          </select>
+          <button type="button" id="undoTrackBtn" class="btn-add hidden" title="Deshacer seguimiento" aria-label="Deshacer seguimiento" data-i18n-title="undo" data-i18n-aria="undo">
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg><span data-i18n="undo">Deshacer</span>
+          </button>
+        </div>
+
+        <div class="vis-section hidden" id="visSection">
+          <div class="vis-actions">
+            <button type="button" id="hideToggleBtn" class="btn-soft btn-vis">
+              <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+              <span id="hideToggleLabel" data-i18n="hideFromHere">Ocultar desde aquí</span>
+            </button>
+            <button type="button" id="addGapBtn" class="btn-soft btn-vis">
+              <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4M17 12h4"/><rect x="8" y="7" width="8" height="10" rx="2" stroke-dasharray="2.5 2"/><path d="M12 9.5v5M9.5 12h5"/></svg>
+              <span data-i18n="addHiddenGap">Hueco 1 s</span>
+            </button>
+          </div>
+          <div id="lostGapsBlock" class="vis-block hidden">
+            <div class="vis-block-head">
+              <span class="vis-block-title is-lost" data-i18n="lostGapsLabel">Sin cara detectada</span>
+            </div>
+            <div id="lostGapsList" class="kf-chips vis-chips"></div>
+          </div>
+          <div id="hiddenRangesBlock" class="vis-block hidden">
+            <div class="vis-block-head">
+              <span class="vis-block-title" data-i18n="hiddenRangesLabel">Tramos ocultos</span>
+            </div>
+            <div id="hiddenRangesList" class="kf-chips vis-chips"></div>
+            <div id="hiddenRangeEditor" class="vis-editor hidden">
+              <div class="time-range-fields vis-time-fields">
+                <div class="time-field">
+                  <div class="time-field-lbl">
+                    <label for="gapStartInput" data-i18n="gapStartLabel">Ocultar desde (s)</label>
+                    <button type="button" id="gapStartNow" class="btn-tnow" title="Usar instante actual" aria-label="Usar instante actual" data-i18n-title="setToCurrentTime" data-i18n-aria="setToCurrentTime">
+                      <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </button>
+                  </div>
+                  <div class="time-input-row">
+                    <button type="button" id="gapStartMinus" class="btn-tstep" title="-0.1 s" aria-label="-0.1 s">−</button>
+                    <input type="number" id="gapStartInput" min="0" step="0.1" inputmode="decimal">
+                    <button type="button" id="gapStartPlus" class="btn-tstep" title="+0.1 s" aria-label="+0.1 s">+</button>
+                  </div>
+                </div>
+                <div class="time-field">
+                  <div class="time-field-lbl">
+                    <label for="gapEndInput" data-i18n="gapEndLabel">Mostrar en (s)</label>
+                    <button type="button" id="gapEndNow" class="btn-tnow" title="Usar instante actual" aria-label="Usar instante actual" data-i18n-title="setToCurrentTime" data-i18n-aria="setToCurrentTime">
+                      <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </button>
+                  </div>
+                  <div class="time-input-row">
+                    <button type="button" id="gapEndMinus" class="btn-tstep" title="-0.1 s" aria-label="-0.1 s">−</button>
+                    <input type="number" id="gapEndInput" min="0.1" step="0.1" inputmode="decimal">
+                    <button type="button" id="gapEndPlus" class="btn-tstep" title="+0.1 s" aria-label="+0.1 s">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-tabs" role="tablist">
+          <button type="button" id="tabPointsBtn" class="insp-tab" role="tab" aria-selected="false" aria-controls="panelPoints"><span><span data-i18n="points">Puntos</span> (<span id="kfCountBadge">1</span>)</span></button>
+          <button type="button" id="tabAnimBtn" class="insp-tab" role="tab" aria-selected="false" aria-controls="panelAnim"><span data-i18n="effects">Efectos</span></button>
+          <button type="button" id="tabCoordsBtn" class="insp-tab" role="tab" aria-selected="false" aria-controls="panelCoords"><span data-i18n="precision">Precisión</span></button>
+        </div>
+
+        <div id="panelPoints" class="insp-panel hidden">
+          <div class="field motion-curve-field" id="motionCurveField">
+            <span class="field-lbl" data-i18n="motionCurveLabel">Curva de movimiento</span>
+            <div id="motionCurveChips" class="anim-chips motion-curve-chips" role="group" aria-label="Curva de movimiento" data-i18n-aria="motionCurveLabel"></div>
+            <p class="anim-hint" data-i18n="motionCurveHint">Define cómo se mueve la capa entre dos o más puntos (velocidad o trayectoria curva).</p>
+          </div>
+          <div class="kf-section">
+            <div class="kf-header">
+              <span id="kfCountLabel">Puntos (1)</span>
+              <div class="kf-actions">
+                <button type="button" id="simplifyKfBtn" class="btn-mini hidden" title="Reducir" data-i18n="reduce" data-i18n-title="reduce">Reducir</button>
+                <button type="button" id="clearKfBtn" class="btn-mini btn-mini-danger hidden" title="Limpiar" data-i18n="clear" data-i18n-title="clear">Limpiar</button>
+              </div>
+            </div>
+            <div class="kf-chips" id="kfList"></div>
+          </div>
+        </div>
+
+        <div id="panelAnim" class="insp-panel hidden">
+          <div class="anim-box" id="animBox">
+            <div class="field">
+              <span class="field-lbl" data-i18n="animIn">Entrada</span>
+              <div id="animInChips" class="anim-chips" role="group" aria-label="Entrada" data-i18n-aria="animIn"></div>
+              <label id="animDurField" class="field hidden"><span class="field-lbl"><span data-i18n="duration">Duración</span> <span id="animDurVal" class="slider-val">0.40s</span></span>
+                <input type="range" id="animDurSlider" min="0.15" max="3.00" step="0.05" value="0.40">
+              </label>
+            </div>
+            <div class="field">
+              <span class="field-lbl" data-i18n="animOut">Salida</span>
+              <div id="animOutChips" class="anim-chips" role="group" aria-label="Salida" data-i18n-aria="animOut"></div>
+              <label id="animDurOutField" class="field hidden"><span class="field-lbl"><span data-i18n="duration">Duración</span> <span id="animDurOutVal" class="slider-val">0.40s</span></span>
+                <input type="range" id="animDurOutSlider" min="0.15" max="3.00" step="0.05" value="0.40">
+              </label>
+            </div>
+            <p id="censorAnimWarn" class="censor-warn hidden" role="status" data-i18n="censorAnimWarn">Fundido y Zoom pueden dejar visible la cara al entrar o salir la censura.</p>
+            <p class="anim-hint" data-i18n="animCombineHint">Puedes activar varios efectos a la vez (p. ej. Letra a letra + Fundido + Rebote).</p>
+          </div>
+        </div>
+
+        <div id="panelCoords" class="insp-panel hidden">
+          <div class="coord-box" id="coordBox">
+            <div class="slider-row">
+              <label for="sizeSlider" data-i18n="size">Tamaño</label>
+              <input type="range" id="sizeSlider" min="0.03" max="1.20" step="0.01" value="0.18" aria-label="Tamaño de la capa" data-i18n-aria="size">
+              <span id="sizeSliderVal" class="slider-val">18%</span>
+            </div>
+            <div class="slider-row">
+              <label for="rotSlider" data-i18n="rotation">Rotación</label>
+              <input type="range" id="rotSlider" min="-180" max="180" step="1" value="0" aria-label="Rotación" data-i18n-aria="rotation">
+              <span id="rotSliderVal" class="slider-val">0°</span>
+            </div>
+            <div class="coord-fields">
+              <label class="coord-field">X (%)<input type="number" id="posXInput" min="0" max="100" step="0.5" inputmode="decimal"></label>
+              <label class="coord-field">Y (%)<input type="number" id="posYInput" min="0" max="100" step="0.5" inputmode="decimal"></label>
+              <label class="coord-field"><span><span data-i18n="size">Tamaño</span> (%)</span><input type="number" id="posSizeInput" min="3" max="120" step="1" inputmode="decimal"></label>
+            </div>
+            <div class="time-range-fields">
+              <div class="time-field">
+                <div class="time-field-lbl">
+                  <label for="layerStartInput" data-i18n="layerStartLabel">Inicio capa (s)</label>
+                  <button type="button" id="layerStartNow" class="btn-tnow" title="Usar instante actual" aria-label="Usar instante actual" data-i18n-title="setToCurrentTime" data-i18n-aria="setToCurrentTime">
+                    <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </button>
+                </div>
+                <div class="time-input-row">
+                  <button type="button" id="layerStartMinus" class="btn-tstep" title="-0.1 s" aria-label="-0.1 s">−</button>
+                  <input type="number" id="layerStartInput" min="0" step="0.1" inputmode="decimal">
+                  <button type="button" id="layerStartPlus" class="btn-tstep" title="+0.1 s" aria-label="+0.1 s">+</button>
+                </div>
+              </div>
+              <div class="time-field">
+                <div class="time-field-lbl">
+                  <label for="layerEndInput" data-i18n="layerEndLabel">Fin capa (s)</label>
+                  <button type="button" id="layerEndNow" class="btn-tnow" title="Usar instante actual" aria-label="Usar instante actual" data-i18n-title="setToCurrentTime" data-i18n-aria="setToCurrentTime">
+                    <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </button>
+                </div>
+                <div class="time-input-row">
+                  <button type="button" id="layerEndMinus" class="btn-tstep" title="-0.1 s" aria-label="-0.1 s">−</button>
+                  <input type="number" id="layerEndInput" min="0.1" step="0.1" inputmode="decimal">
+                  <button type="button" id="layerEndPlus" class="btn-tstep" title="+0.1 s" aria-label="+0.1 s">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="nudge-group" role="group" aria-label="Precisión" data-i18n-aria="precision">
+              <button type="button" id="nudgeLeft" class="btn-nudge" title="←" aria-label="←"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button type="button" id="nudgeUp" class="btn-nudge" title="↑" aria-label="↑"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+              <button type="button" id="nudgeDown" class="btn-nudge" title="↓" aria-label="↓"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <button type="button" id="nudgeRight" class="btn-nudge" title="→" aria-label="→"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <span class="nudge-sep" aria-hidden="true"></span>
+              <button type="button" id="nudgeSizeDown" class="btn-nudge btn-nudge-size" title="−" aria-label="−"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button type="button" id="nudgeSizeUp" class="btn-nudge btn-nudge-size" title="+" aria-label="+"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+            <div class="nudge-group" role="group" aria-label="Rotación" data-i18n-aria="rotation">
+              <button type="button" id="nudgeRotLeft" class="btn-nudge btn-nudge-rot" title="-1°" aria-label="-1°"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+              <button type="button" id="resetRotBtn" class="btn-nudge btn-rot-reset" title="Restablecer rotación (0°)" aria-label="Restablecer rotación (0°)" data-i18n-title="resetRotation" data-i18n-aria="resetRotation">0°</button>
+              <button type="button" id="nudgeRotRight" class="btn-nudge btn-nudge-rot" title="+1°" aria-label="+1°"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="layerOrderRow" class="insp-order-row hidden">
+          <button type="button" id="layerBackBtn" class="btn-soft">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.2"/><path d="M14 9h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-5"/></svg><span data-i18n="layerSendBack">Detrás</span>
+          </button>
+          <button type="button" id="layerFrontBtn" class="btn-soft">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><rect x="9" y="9" width="12" height="12" rx="2" fill="currentColor" fill-opacity="0.2"/></svg><span data-i18n="layerBringForward">Delante</span>
+          </button>
+        </div>
+
+        <div class="insp-actions">
+          <button type="button" id="splitLayerBtn" class="btn-soft" title="Dividir capa aquí" data-i18n-title="splitLayerTitle">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg><span data-i18n="splitLayer">Dividir</span>
+          </button>
+          <button type="button" id="dupLayerBtn" class="btn-soft" title="Duplicar capa" data-i18n-title="duplicate">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="duplicate">Duplicar</span>
+          </button>
+          <button type="button" id="delLayerBtn" class="btn-soft danger" title="Eliminar capa" data-i18n-title="delete">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg><span data-i18n="delete">Eliminar</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="side-empty">
+        <p class="side-empty-title" data-i18n="sideEmptyTitle">Añade una capa</p>
+        <div class="quick-add">
+          <button type="button" class="qa qa-censor" data-add="addCensorBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span data-i18n="censor">Censura</span></button>
+          <button type="button" class="qa qa-emoji" data-add="addEmojiBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9.2" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="emoji">Emoji</span></button>
+          <button type="button" class="qa qa-text" data-add="addTextBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg><span data-i18n="text">Texto</span></button>
+          <button type="button" class="qa qa-image" data-add="addImageBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg><span data-i18n="imgGif">Img/GIF</span></button>
+          <button type="button" class="qa qa-voice" data-add="addVoiceBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3M8 21h8M4 4l16 16"/></svg><span data-i18n="voice">Voz</span></button>
+        </div>
+        <p class="side-empty-sub" data-i18n="sideEmptySub">Para editar una capa existente, tócala en la vista previa o en la fila de capas de arriba.</p>
+      </div>
+
+      <section class="face-tools">
+        <div id="facePanel" class="face-panel hidden">
+          <div class="face-panel-head">
+            <span data-i18n="facesTitle">Elige a quién tapar</span>
+            <button type="button" id="facesCloseBtn" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">&times;</button>
+          </div>
+          <div id="faceGridSure" class="face-grid"></div>
+          <details id="faceDoubtBox" class="face-doubt hidden">
+            <summary id="faceDoubtTitle"></summary>
+            <div id="faceGridDoubt" class="face-grid"></div>
+          </details>
+          <div class="face-actions-row">
+            <button type="button" id="facesAllBtn" class="btn-mini" data-i18n="facesAll">Todas</button>
+            <button type="button" id="facesNoneBtn" class="btn-mini" data-i18n="facesNoneBtn">Ninguna</button>
+            <button type="button" id="facesAgainBtn" class="btn-mini" data-i18n="facesAgain">Volver a buscar</button>
+          </div>
+          <p class="anim-hint" data-i18n="solidHint">Para menores, lo más seguro es Sólido.</p>
+          <div class="seg" id="faceKindSeg" role="group" aria-label="Estilo" data-i18n-aria="dockStyle">
+            <button type="button" data-kind="blur" data-i18n="blur">Desenfoque</button>
+            <button type="button" data-kind="pixel" data-i18n="pixel">Pixelado</button>
+            <button type="button" data-kind="solid" data-i18n="solid">Sólido</button>
+            <button type="button" data-kind="emoji" data-i18n="emoji">Emoji</button>
+          </div>
+        </div>
+        <button type="button" id="coverAllBtn" class="btn-track" disabled><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M8 17c1-1.6 2.4-2.4 4-2.4s3 .8 4 2.4"/></svg><span data-i18n="dockFaces">Caras</span></button>
+        <button type="button" id="reviewBtn" class="btn-soft" disabled><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-i18n="reviewFaces">Buscar caras sin tapar</span></button>
+        <div id="reviewList" class="kf-chips hidden"></div>
+      </section>
+
+      <p class="help">
+        <span data-i18n-html="helpFlow"><b>1.</b> Elige tu vídeo o foto · <b>2.</b> Añade las capas que quieras · <b>3.</b> Ajusta posición, tamaño o seguimiento · <b>4.</b> Exporta.</span><br>
+        <span class="help-privacy" id="helpPrivacyText" data-i18n="helpPrivacy">Privacidad total: ningún archivo sale de tu dispositivo y al exportar se eliminan los metadatos (EXIF, ubicación, cámara y fecha), incluso sin añadir capas. Una vez cargada la web, puedes activar el modo avión y seguirá funcionando.</span><br>
+        <span class="help-ver">Anonify · v1.35</span><br>
+        <span class="help-links">
+          <button type="button" id="footerTourBtn" class="help-link" data-i18n="tourBtnLabel">Tutorial</button>
+          <span class="help-sep" aria-hidden="true">·</span>
+          <button type="button" id="footerLegalBtn" class="help-link" data-i18n="legalLink">Privacidad y licencias</button>
+          <span class="help-sep" aria-hidden="true">·</span>
+          <a id="footerCoffeeLink" class="help-link help-link-coffee" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+            <span data-i18n="buyCoffeeLink">Invítame a un café</span>
+          </a>
+        </span>
+      </p>
+    </div>
+  </aside>
+
+  <section id="simpleSheet" class="simple-sheet" aria-label="Modo sencillo" data-i18n-aria="modeSimple">
+    <div id="simpleEmptyCard" class="simple-empty-card">
+      <p class="simple-empty-desc" data-i18n="simpleEmptyDesc">Elige un vídeo o una foto: tapa caras automáticamente y elimina metadatos (EXIF, ubicación, cámara y fecha), incluso sin añadir capas. Nada se sube.</p>
+      <div class="help simple-footer-links">
+        <span class="help-ver" id="simpleVerLabel">Anonify · v1.35</span><br>
+        <span class="help-links">
+          <button type="button" id="simpleFooterTourBtn" class="help-link" data-i18n="tourBtnLabel">Tutorial</button>
+          <span class="help-sep" aria-hidden="true">·</span>
+          <button type="button" id="simpleFooterLegalBtn" class="help-link" data-i18n="legalLink">Privacidad y licencias</button>
+          <span class="help-sep" aria-hidden="true">·</span>
+          <a id="simpleFooterCoffeeLink" class="help-link help-link-coffee" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+            <span data-i18n="buyCoffeeLink">Invítame a un café</span>
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div id="simpleEditorCard" class="simple-editor-card hidden">
+      <div class="simple-scrub-row">
+        <button type="button" id="simplePlayBtn" class="btn-icon btn-play simple-play-btn" title="Reproducir / Pausa" aria-label="Reproducir / Pausa" data-i18n-title="playPause" data-i18n-aria="playPause">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7V5z"/></svg>
+        </button>
+        <button type="button" id="simpleMuteBtn" class="btn-icon is-muted simple-mute-btn" title="Audio / Silencio" aria-label="Audio / Silencio" data-i18n-title="muteAudio" data-i18n-aria="muteAudio" aria-pressed="true">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+        </button>
+        <div id="simpleFilmstripTrack" class="simple-filmstrip-track" role="slider" tabindex="0" aria-label="Barra de progreso del vídeo" data-i18n-aria="previewScrubAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <canvas id="simpleFilmstripCanvas" width="320" height="44" aria-hidden="true"></canvas>
+          <div id="simplePlayhead" class="simple-playhead" aria-hidden="true"></div>
+        </div>
+        <span id="simpleTimeText" class="simple-time-text">00:00.0</span>
+      </div>
+
+      <div class="simple-people-wrap">
+        <div id="simpleFaceGrid" class="simple-face-grid"></div>
+        <details id="simpleDoubtBox" class="face-doubt hidden">
+          <summary id="simpleDoubtTitle"></summary>
+          <div id="simpleDoubtGrid" class="simple-face-grid"></div>
+        </details>
+        <div id="simpleNoFaces" class="simple-no-faces hidden">
+          <p id="simpleNoFacesText" class="simple-no-faces-text" data-i18n="simpleNoFacesHint">No se han detectado caras todavía. Puedes buscar de nuevo o pasar a Avanzado.</p>
+          <div class="simple-no-faces-btns">
+            <button type="button" id="simpleScanBtn" class="btn-track" data-i18n="simpleScanFaces">Buscar caras</button>
+            <button type="button" id="simpleEmptyProBtn" class="btn-soft" data-i18n="simpleToPro">Ajustar en Avanzado</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="simple-style-row">
+        <div class="seg simple-kind-seg" id="simpleKindSeg" role="group" aria-label="Estilo" data-i18n-aria="dockStyle">
+          <button type="button" data-kind="solid" data-i18n="solid">Sólido</button>
+          <button type="button" data-kind="pixel" data-i18n="pixel">Pixelado</button>
+          <button type="button" data-kind="blur" data-i18n="blur">Desenfoque</button>
+          <button type="button" data-kind="emoji" data-i18n="emoji">Emoji</button>
+        </div>
+        <div class="simple-emoji-row hidden" id="simpleEmojiRow" role="group" aria-label="Emoji" data-i18n-aria="emoji">
+          <button type="button" data-face-emoji="🥸">🥸</button>
+<button type="button" data-face-emoji="😎">😎</button>
+<button type="button" data-face-emoji="😺">😺</button>
+<button type="button" data-face-emoji="🐶">🐶</button>
+<button type="button" data-face-emoji="🐭">🐭</button>
+<button type="button" data-face-emoji="🐨">🐨</button>
+        </div>
+        <p id="simpleSolidHint" class="anim-hint" data-i18n="solidHint">Para menores, lo más seguro es Sólido.</p>
+      </div>
+
+      <div class="simple-actions-row">
+        <div class="simple-actions-left">
+          <button type="button" id="simpleToggleAllBtn" class="btn-mini simple-pill-btn" data-i18n="simpleShowAll">Mostrar todas</button>
+          <button type="button" id="simpleRescanBtn" class="btn-gear simple-rescan-btn" title="Volver a buscar" aria-label="Volver a buscar" data-i18n-title="facesAgain" data-i18n-aria="facesAgain">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <button type="button" id="simpleToProBtn" class="btn-mini simple-pill-btn" data-i18n="simpleToPro">Ajustar en Avanzado</button>
+        </div>
+        <button type="button" id="simpleExportBtn" class="btn-export simple-export-cta" disabled>
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+          <span data-i18n="export">Exportar</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div>
+
+<div id="statusMsg" class="status-msg hidden" role="status" aria-live="polite"></div>
+<div id="layerMenuBackdrop" class="menu-backdrop hidden"></div>
+<nav id="layerMenu" class="layer-sheet" aria-label="Añadir capa" data-i18n-aria="addLayer">
+  <div class="sheet-grab"></div>
+  <p class="sheet-title" data-i18n="addLayer">Añadir capa</p>
+  <div class="dock-grid">
+    <button type="button" id="addCensorBtn" class="dock-btn dock-censor"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span data-i18n="censor">Censura</span></button>
+    <button type="button" id="addEmojiBtn" class="dock-btn dock-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9.2" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="emoji">Emoji</span></button>
+    <button type="button" id="addTextBtn" class="dock-btn dock-text"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg><span data-i18n="text">Texto</span></button>
+    <button type="button" id="addImageBtn" class="dock-btn dock-image"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg><span data-i18n="imgGif">Img/GIF</span></button>
+    <button type="button" id="addVoiceBtn" class="dock-btn dock-voice"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3M8 21h8M4 4l16 16"/></svg><span data-i18n="voice">Voz</span></button>
+  </div>
+  <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/*" class="hidden">
+</nav>
+
+<div id="holdMenu" class="hold-menu hidden"></div>
+
+<div id="measureBox" class="measure-box hidden" role="region" aria-label="Medición" data-i18n-aria="previewTag">
+  <div class="measure-head">
+    <span>Anonify · medir</span>
+    <button type="button" id="closeMeasureBtn" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+  </div>
+  <pre id="measureText" class="measure-pre"></pre>
+  <div class="measure-actions">
+    <button type="button" id="copyMeasureBtn" class="btn-mini" data-i18n="copyMetrics">Copiar</button>
+  </div>
+</div>
+ 
+<div id="emojiPickerModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="emojiModalTitle">
+    <div class="modal-head">
+      <span id="emojiModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9.2" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="addEmojiTitle">Añadir emoji</span>
+      </span>
+      <button type="button" id="closeEmojiModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <input type="text" id="emojiPickerInput" class="emoji-modal-input" value="" placeholder="Toca la tecla de emojis del teclado" data-i18n-placeholder="emojiPlaceholder" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Emoji" data-i18n-aria="emoji">
+    <p id="emojiModalHint" class="emoji-modal-hint" data-i18n="emojiHint">Abre el teclado de emojis de tu dispositivo y toca el emoji que quieras (solo admite emojis).</p>
+    <div class="modal-row">
+      <button type="button" id="emojiModalCatalogBtn" class="btn-add">
+        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="viewCatalog">Ver catálogo</span>
+      </button>
+    </div>
+    <div class="emoji-catalog hidden" id="emojiModalCatalog"><div class="emoji-cat-tabs" id="emojiModalCatTabs"></div><div class="emoji-cat-grid" id="emojiModalCatGrid"></div></div>
+  </div>
+</div>
+
+<div id="projectsModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+    <div class="modal-head">
+      <span id="projModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><rect x="7" y="13" width="10" height="8" rx="1"/></svg>
+        <span data-i18n="projectsTitle">Guardar y cargar proyectos</span>
+      </span>
+      <button type="button" id="closeProjModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <div class="proj-save-row">
+      <input type="text" id="projNameInput" placeholder="Nombre del proyecto…" data-i18n-placeholder="projectNamePlaceholder" aria-label="Nombre del proyecto" data-i18n-aria="projectNamePlaceholder">
+      <button type="button" id="confirmSaveProjBtn" class="btn-track" data-i18n="save">Guardar</button>
+    </div>
+    <div id="projList" class="proj-list"></div>
+    <div class="proj-io-row">
+      <button type="button" id="exportProjFileBtn" class="btn-add"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg><span data-i18n="exportFile">Exportar archivo</span></button>
+      <button type="button" id="importProjFileBtn" class="btn-add"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg><span data-i18n="importFile">Importar archivo</span></button>
+      <input type="file" id="importProjFileInput" accept="application/json,.json" class="hidden">
+    </div>
+    <p class="proj-note" data-i18n="projNote">Todo se guarda en tu navegador o en un archivo local .json, incluidas imágenes y GIFs. El vídeo o la foto nunca se guarda ni se sube.</p>
+    <p id="projSafariNote" class="proj-note hidden" data-i18n="projSafariNote">En Safari, lo guardado en el navegador puede borrarse tras 7 días sin uso si no añades la web a la pantalla de inicio. Usa «Exportar archivo» para copias seguras.</p>
+  </div>
+</div>
+
+<div id="resetModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-head">
+      <span id="resetModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        <span data-i18n="clearWorkTitle">Quitar archivo o reiniciar</span>
+      </span>
+      <button type="button" id="closeResetModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <p class="modal-body-text" data-i18n="clearWorkBody">¿Qué quieres quitar? Ningún archivo se borra de tu dispositivo, solo se limpia el editor.</p>
+    <div class="reset-modal-actions">
+      <button type="button" id="resetVideoOnlyBtn" class="btn-settings-row">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l5.2-3.2a.5.5 0 0 1 .8.4v8.6a.5.5 0 0 1-.8.4L15 13.5"/></svg>
+        <span class="reset-btn-text"><strong data-i18n="removeVideoOnlyBtn">Quitar solo el vídeo o foto</strong><small data-i18n="removeVideoOnlyHint">Conserva las capas actuales para usarlas en otro archivo.</small></span>
+      </button>
+      <button type="button" id="resetAllBtn" class="btn-soft danger reset-danger-btn">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        <span data-i18n="clearEverythingBtn">Eliminar todo (archivo y capas)</span>
+      </button>
+      <button type="button" id="resetCancelBtn" class="btn-add modal-ok-btn" data-i18n="cancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="exportAudioModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportAudioModalTitle">
+    <div class="modal-head">
+      <span id="exportAudioModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        <span data-i18n="exportModalTitle">Opciones de exportación</span>
+      </span>
+      <button type="button" id="closeExportAudioModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <label class="field" for="exportFilenameInput">
+      <span class="field-lbl" data-i18n="outputNameLabel">Nombre del archivo de salida</span>
+      <div class="export-name-box">
+        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14"/></svg>
+        <input type="text" id="exportFilenameInput" maxlength="120" autocomplete="off" spellcheck="false">
+        <span class="export-name-ext">.mp4</span>
+      </div>
+    </label>
+    <p class="modal-body-text" data-i18n="exportAudioModalBody">¿Quieres mantener el audio original? Si vas a subir el vídeo a una red social poniendo otra música o audio encima, exportar sin audio ahorra memoria y recursos de tu dispositivo.</p>
+    <p class="modal-body-text" data-i18n="identWarn">La voz y los nombres también identifican. Revisa uniformes, carteles y matrículas.</p>
+    <div class="export-review-row">
+      <button type="button" id="exportCoverVoiceBtn" class="btn-soft" data-i18n="coverVoicesBtn">Tapar voces</button>
+      <button type="button" id="exportReviewBtn" class="btn-soft" data-i18n="reviewFaces">Buscar caras sin tapar</button>
+    </div>
+    <label class="modal-check">
+      <input type="checkbox" id="exportAudioRememberChk">
+      <span data-i18n="exportAudioRemember">Recordar mi elección (puedes cambiarlo en Configuración)</span>
+    </label>
+    <p id="exportVoiceActiveWarn" class="modal-body-text modal-warn hidden" data-i18n="exportVoiceActiveHint">Tienes capas de voz activas. Elige «Con audio» para aplicarlas; si exportas sin audio se eliminará todo el sonido.</p>
+    <div id="exportGapsWarn" class="modal-body-text modal-warn export-gaps-warn hidden">
+      <span id="exportGapsWarnText"></span>
+      <button type="button" id="exportFirstGapBtn" class="btn-soft" data-i18n="exportReviewFirstGap">Ir al primer tramo</button>
+    </div>
+    <div class="export-modal-actions">
+      <button type="button" id="exportWithoutAudioBtn" class="btn-add" data-i18n="exportWithoutAudioBtn">Sin audio (más ligero)</button>
+      <button type="button" id="exportWithAudioBtn" class="btn-export" data-i18n="exportWithAudioBtn">Con audio</button>
+    </div>
+  </div>
+</div>
+
+<div id="photoExportModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="photoExportModalTitle">
+    <div class="modal-head">
+      <span id="photoExportModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+        <span data-i18n="photoExportTitle">Exportar foto con GIF</span>
+      </span>
+      <button type="button" id="closePhotoExportModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <label class="field" for="photoExportFilenameInput">
+      <span class="field-lbl" data-i18n="outputNameLabel">Nombre del archivo de salida</span>
+      <div class="export-name-box">
+        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+        <input type="text" id="photoExportFilenameInput" maxlength="120" autocomplete="off" spellcheck="false">
+        <span id="photoExportFilenameExt" class="export-name-ext">.jpg</span>
+      </div>
+    </label>
+    <p class="modal-body-text" data-i18n="photoExportBody">Has añadido un GIF animado sobre la foto. Elige si quieres guardarla como foto estática (primer fotograma) o como vídeo MP4 en bucle.</p>
+    <div class="field photo-loops-field">
+      <label class="field-lbl" for="photoLoopsInput" data-i18n="photoLoopsLabel">Repeticiones del GIF</label>
+      <div class="photo-loops-row">
+        <div class="time-input-row photo-loops-stepper">
+          <button type="button" id="photoLoopsMinus" class="btn-tstep" title="−1" aria-label="−1">−</button>
+          <input type="number" id="photoLoopsInput" min="1" max="10" step="1" value="3" inputmode="numeric">
+          <button type="button" id="photoLoopsPlus" class="btn-tstep" title="+1" aria-label="+1">+</button>
+        </div>
+        <span id="photoLoopsInfo" class="photo-loops-info"></span>
+      </div>
+    </div>
+    <div class="export-modal-actions">
+      <button type="button" id="photoExportStaticBtn" class="btn-add" data-i18n="photoExportStaticBtn">Foto estática</button>
+      <button type="button" id="photoExportVideoBtn" class="btn-export" data-i18n="photoExportVideoBtn">Vídeo animado (MP4)</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultBox" class="modal-backdrop hidden">
+  <div id="resultCard" class="modal-card result-card" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+    <div class="modal-head">
+      <span id="resultModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span id="resultModalTitleText" data-i18n="videoReady">Vídeo listo</span>
+      </span>
+      <button type="button" id="closeResultModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <div class="result-name-wrap">
+      <label class="sr-only" for="resultFilenameInput" data-i18n="outputNameLabel">Nombre del archivo de salida</label>
+      <div class="export-name-box is-result">
+        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <input type="text" id="resultFilenameInput" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Nombre del archivo de salida" data-i18n-aria="outputNameLabel">
+        <span id="resultFilenameExt" class="export-name-ext">.mp4</span>
+      </div>
+    </div>
+    <div id="resultInfo" class="result-info"></div>
+    <div id="resultMetaBox" class="result-meta-box hidden" role="region" aria-labelledby="resultMetaTitle">
+      <div class="result-meta-head">
+        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span id="resultMetaTitle" data-i18n="metaRemovedTitle">Metadatos eliminados</span>
+      </div>
+      <ul id="resultMetaList" class="result-meta-list hidden"></ul>
+      <p id="resultMetaNote" class="result-meta-note"></p>
+    </div>
+    <p id="resultStaleWarn" class="result-stale hidden" data-i18n="resultStaleWarn">Has hecho cambios después de exportar. Vuelve a exportar para aplicarlos.</p>
+    <div class="result-modal-actions">
+      <a id="downloadLink" class="dl-link" href="#" download="anonify.mp4">
+        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+        <span id="downloadLinkText" data-i18n="downloadMp4">Descargar MP4</span>
+      </a>
+      <button type="button" id="shareBtn" class="dl-link share-btn hidden">
+        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+        <span data-i18n="saveShare">Guardar / Compartir</span>
+      </button>
+    </div>
+    <p id="saveHint" class="result-hint hidden"></p>
+    <div id="afterExportCard" class="after-card hidden" role="region" aria-live="polite">
+      <button type="button" id="afterCardCloseBtn" class="after-card-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+      <p id="afterCardMsg" class="after-card-msg"></p>
+      <div class="after-card-actions">
+        <button type="button" id="afterCardShareBtn" class="after-card-btn hidden" data-i18n="shareBtn">Compartir</button>
+        <a id="afterCardCoffeeLink" class="after-card-btn after-card-coffee hidden" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" data-i18n="coffeeBtn">Invitar a un café</a>
+      </div>
+      <p id="afterCardNote" class="after-card-note hidden"></p>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-head">
+      <span id="settingsModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="settingsTitle">Configuración</span>
+      </span>
+      <button type="button" id="closeSettingsModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <label class="field">
+      <span class="field-lbl" data-i18n="languageLabel">Idioma</span>
+      <select id="langSelect"></select>
+    </label>
+    <div class="field">
+      <span class="field-lbl" data-i18n="themeLabel">Tema</span>
+      <div class="seg" id="themeSeg" role="group" aria-label="Tema" data-i18n-aria="themeLabel">
+        <button type="button" data-theme-val="auto" data-i18n="themeAuto">Auto</button>
+        <button type="button" data-theme-val="dark" data-i18n="themeDark">Oscuro</button>
+        <button type="button" data-theme-val="light" data-i18n="themeLight">Claro</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-lbl" data-i18n="contrastLabel">Contraste</span>
+      <div class="seg" id="contrastSeg" role="group" aria-label="Contraste" data-i18n-aria="contrastLabel">
+        <button type="button" data-contrast-val="auto" data-i18n="contrastAuto">Auto</button>
+        <button type="button" data-contrast-val="normal" data-i18n="contrastNormal">Normal</button>
+        <button type="button" data-contrast-val="high" data-i18n="contrastHigh">Alto</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-lbl" data-i18n="textScaleLabel">Tamaño de texto</span>
+      <div class="seg" id="textScaleSeg" role="group" aria-label="Tamaño de texto" data-i18n-aria="textScaleLabel">
+        <button type="button" data-text-scale-val="100" data-i18n="textScaleNormal">Normal</button>
+        <button type="button" data-text-scale-val="115" data-i18n="textScaleLarge">Grande</button>
+        <button type="button" data-text-scale-val="130" data-i18n="textScaleXL">Muy grande</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-lbl" data-i18n="startModeLabel">Modo al abrir</span>
+      <div class="seg" id="startModeSeg" role="group" aria-label="Modo al abrir" data-i18n-aria="startModeLabel">
+        <button type="button" data-start-mode-val="simple" data-i18n="modeSimple">Sencillo</button>
+        <button type="button" data-start-mode-val="pro" data-i18n="modePro">Avanzado</button>
+        <button type="button" data-start-mode-val="last" data-i18n="startModeLast">Último</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-lbl" data-i18n="exportAudioLabel">Audio al exportar</span>
+      <div class="seg" id="exportAudioSeg" role="group" aria-label="Audio al exportar" data-i18n-aria="exportAudioLabel">
+        <button type="button" data-audio-val="ask" data-i18n="exportAudioAsk">Preguntar</button>
+        <button type="button" data-audio-val="with" data-i18n="exportAudioWith">Con audio</button>
+        <button type="button" data-audio-val="without" data-i18n="exportAudioWithout">Sin audio</button>
+      </div>
+      <p class="settings-field-hint" data-i18n="exportAudioSettingsNote">Si luego vas a subir el vídeo a una red social con otra música o audio encima, exportar sin audio ahorra memoria y recursos del dispositivo.</p>
+    </div>
+    <div class="settings-privacy-card">
+      <div class="settings-privacy-head" id="settingsPrivacyHead">
+        <span id="settingsPrivacyIcon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span id="settingsPrivacyTitle" data-i18n="privacyTitle">Privacidad y modo avión</span>
+      </div>
+      <p class="proj-note" id="settingsPrivacyText" data-i18n="privacyText">Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~11 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.</p>
+      <button type="button" id="precacheFaceBtn" class="btn-track">
+        <span id="precacheFaceLabel" data-i18n="airplaneReadyBtn">Preparar modo avión completo</span>
+      </button>
+      <div id="precacheProgressWrap" class="precache-progress hidden">
+        <div class="progress-head">
+          <span id="precacheProgressText" data-i18n="airplaneDownloading">Descargando archivos locales (~11–13 MB)…</span>
+          <span id="precacheProgressPct">0%</span>
+        </div>
+        <div class="progress-track"><div id="precacheProgressFill" class="progress-fill"></div></div>
+      </div>
+      <div id="precacheReadyBadge" class="precache-ready-badge hidden">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span data-i18n="airplaneReadyBadge">Todas las funciones listas sin conexión</span>
+      </div>
+      <span id="precacheFaceStatus" class="proj-note hidden"></span>
+    </div>
+    <div class="settings-links">
+      <button type="button" id="settingsTourBtn" class="btn-settings-row">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.2-2.6 3.8"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="settingsTourBtn">Ver tutorial paso a paso</span>
+      </button>
+      <button type="button" id="settingsLegalBtn" class="btn-settings-row">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        <span data-i18n="settingsLegalBtn">Privacidad, aviso legal y licencias</span>
+      </button>
+      <button type="button" id="wipeBtn" class="btn-settings-row" data-i18n="wipeBtn">Borrar todo lo guardado en este navegador</button>
+      <a id="settingsCoffeeLink" class="btn-settings-row btn-coffee-row" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+        <span data-i18n="buyCoffeeBtn">Apoyar el proyecto (Buy Me a Coffee)</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="airplaneModal" class="modal-backdrop hidden">
+  <div class="modal-card modal-card-pinned" role="dialog" aria-modal="true" aria-labelledby="airplaneModalTitle">
+    <div class="modal-head">
+      <span id="airplaneModalTitle" class="modal-head-title">
+        <span id="airplaneModalTitleIcon" aria-hidden="true"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span id="airplaneModalTitleText" data-i18n="airplaneModalTitleLocal">Tus fotos y vídeos nunca salen de tu dispositivo</span>
+      </span>
+      <button type="button" id="closeAirplaneModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="airplane-lang-row">
+        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <select id="airplaneLangSelect" aria-label="Idioma" data-i18n-aria="languageLabel"></select>
+      </div>
+      <p class="modal-body-text" id="airplaneModalBodyText" data-i18n="airplaneModalBody">Todo el procesado ocurre en tu móvil u ordenador, sin subir nada a ningún servidor. No hace falta desconectarse, pero si quieres quedarte aún más tranquilo, ahora que la web ya ha cargado puedes activar el modo avión antes de elegir tu vídeo o foto y trabajar igualmente sin conexión.</p>
+      <div class="settings-privacy-card">
+        <p id="airplaneModalFaceNote" class="proj-note" data-i18n="airplaneModalFaceNote">Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~11–13 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.</p>
+        <button type="button" id="airplaneModalFaceBtn" class="btn-track">
+          <span data-i18n="airplaneReadyBtn">Preparar modo avión completo</span>
+        </button>
+        <div id="airplaneModalProgWrap" class="precache-progress hidden">
+          <div class="progress-head">
+            <span id="airplaneModalProgText" data-i18n="airplaneDownloading">Descargando archivos locales (~11–13 MB)…</span>
+            <span id="airplaneModalProgPct">0%</span>
+          </div>
+          <div class="progress-track"><div id="airplaneModalProgFill" class="progress-fill"></div></div>
+        </div>
+        <div id="airplaneModalReadyBadge" class="precache-ready-badge hidden">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span data-i18n="airplaneReadyBadge">Todas las funciones listas sin conexión</span>
+        </div>
+        <span id="airplaneModalStatus" class="proj-note hidden"></span>
+      </div>
+      <div class="verify-box" data-verify-block="1">
+        <strong data-i18n="verifyTitle">Compruébalo tú mismo</strong>
+        <div class="verify-links"><a class="verify-link" href="https://developer.mozilla.org/en-US/observatory/analyze?host=anonify.kids" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>MDN Observatory <b>A+</b></a><a class="verify-link" href="https://securityheaders.com/?q=https%3A%2F%2Fanonify.kids%2F&amp;hide=on&amp;followRedirects=on" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>SecurityHeaders <b>A+</b></a><a class="verify-link" href="https://webbkoll.5july.net/en/results?url=http%3A%2F%2Fanonify.kids" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Webbkoll <b>✓</b></a><a class="verify-link" href="https://themarkup.org/blacklight/?url=anonify.kids" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Blacklight <b>✓</b></a><a class="verify-link" href="https://www.immuniweb.com/privacy/anonify.kids/GqhDpcBF/" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>ImmuniWeb Privacy <b>A+</b></a></div>
+        <small>2026-12-27</small>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <label class="modal-check">
+        <input type="checkbox" id="dontShowAirplaneChk">
+        <span data-i18n="dontShowAgain">No volver a mostrar este aviso</span>
+      </label>
+      <button type="button" id="okAirplaneModalBtn" class="btn-export modal-ok-btn" data-i18n="airplaneGotIt">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div id="legalModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-head">
+      <span id="legalModalTitle" class="modal-head-title">
+        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        <span data-i18n="legalModalTitle">Privacidad, aviso legal y licencias</span>
+      </span>
+      <button type="button" id="closeLegalModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <div class="legal-section">
+      <h3><a href="privacidad/" target="_blank" rel="noopener" data-i18n="legalPrivacyHeading">Privacidad y cookies</a></h3>
+      <p id="legalPrivacyBodyText" data-i18n="legalPrivacyBodyLocal">Todo el procesado de vídeo, audio, imágenes y detección facial ocurre exclusivamente en tu navegador y ningún archivo sale de tu dispositivo. No hay cookies publicitarias ni de analítica; el almacenamiento local guarda idioma, tema, preferencias, proyectos guardados, un borrador automático de capas (sin el archivo ni su nombre) y archivos para uso sin conexión.</p>
+      <p><a class="legal-src-link" href="privacidad/#cookies" target="_blank" rel="noopener" data-i18n="cookiesLink">Cookies</a> · <a class="legal-src-link" href="menores/" target="_blank" rel="noopener" data-i18n="minorsLink">Protección de menores</a></p>
+    </div>
+    <div class="legal-section">
+      <h3><a href="menores/" target="_blank" rel="noopener" data-i18n="minorsLink">Protección de menores</a></h3>
+      <p data-i18n="kidsSelf">Hemos comprobado por nuestra cuenta que la web sigue estas guías. Ningún organismo la ha revisado ni certificado: certificarse cuesta dinero y este es un proyecto personal sin ánimo de lucro.</p>
+      <ul class="legal-list">
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO · Children's Code</a> (UK)</li>
+        <li><a href="https://www.dataprotection.ie/en/dpc-guidance/fundamentals-child-oriented-approach-data-processing" target="_blank" rel="noopener noreferrer">DPC · Fundamentals for a Child-Oriented Approach to Data Processing</a> (IE)</li>
+      </ul>
+      <p data-i18n="kidsAdvice">Estos organismos públicos aconsejan que no se reconozca a los menores en las fotos y vídeos que se publican:</p>
+      <ul class="legal-list">
+        <li><a href="https://cnil.fr/en/sharing-photos-and-videos-your-child-social-networks-what-risks" target="_blank" rel="noopener noreferrer">CNIL</a> (FR)</li>
+        <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9862214" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a> (IT)</li>
+        <li><a href="https://www.incibe.es/menores/tematicas/sharenting" target="_blank" rel="noopener noreferrer">INCIBE</a> (ES)</li>
+      </ul>
+    </div>
+    <div class="legal-section" data-verify-block="1">
+      <h3 data-i18n="verifyTitle">Compruébalo tú mismo</h3>
+      <div class="verify-links"><a class="verify-link" href="https://developer.mozilla.org/en-US/observatory/analyze?host=anonify.kids" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>MDN Observatory <b>A+</b></a><a class="verify-link" href="https://securityheaders.com/?q=https%3A%2F%2Fanonify.kids%2F&amp;hide=on&amp;followRedirects=on" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>SecurityHeaders <b>A+</b></a><a class="verify-link" href="https://webbkoll.5july.net/en/results?url=http%3A%2F%2Fanonify.kids" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Webbkoll <b>✓</b></a><a class="verify-link" href="https://themarkup.org/blacklight/?url=anonify.kids" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Blacklight <b>✓</b></a><a class="verify-link" href="https://www.immuniweb.com/privacy/anonify.kids/GqhDpcBF/" target="_blank" rel="noopener noreferrer"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>ImmuniWeb Privacy <b>A+</b></a></div>
+      <small>2026-12-27</small>
+      <p data-i18n="verifyNote">Estas pruebas miran la seguridad web y los rastreadores. No certifican el cumplimiento del RGPD.</p>
+    </div>
+    <div class="legal-section">
+      <h3 data-i18n="legalTermsHeading">Uso responsable y sin garantía</h3>
+      <p data-i18n="legalTermsBody">Esta herramienta se ofrece «tal cual», sin garantías de ningún tipo. Revisa siempre el archivo exportado antes de compartirlo y asegúrate de contar con los derechos o permisos necesarios sobre el contenido.</p>
+    </div>
+    <div class="legal-section">
+      <h3 data-i18n="legalLicensesHeading">Licencias de código abierto</h3>
+      <ul class="legal-list">
+        <li><b>Mediabunny</b> — <span data-i18n="legalMediabunnyDesc">Demux/mux MP4 y MOV en navegador (sin modificar). Licencia MPL-2.0 — código fuente:</span> <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">github.com/Vanilagy/mediabunny</a></li>
+        <li><b>@mediabunny/aac-encoder</b> — <span data-i18n="legalAacDesc">Codificador AAC opcional bajo demanda (sin modificar). MPL-2.0 + FFmpeg LGPL-2.1 — código fuente:</span> <a href="https://www.npmjs.com/package/@mediabunny/aac-encoder" target="_blank" rel="noopener">npmjs</a> &middot; <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">github.com/Vanilagy/mediabunny</a> &middot; <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">FFmpeg</a></li>
+        <li><b>MediaPipe Tasks Vision &amp; BlazeFace</b> — <span data-i18n="legalMediapipeDesc">Detección facial local y modelo BlazeFace (Google LLC). Licencia Apache-2.0 — código fuente:</span> <a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">github.com/google-ai-edge/mediapipe</a> &middot; <a href="https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range" target="_blank" rel="noopener">BlazeFace Full Range</a></li>
+      </ul>
+      <p data-i18n="legalOwnDesc">El resto del código, el procesado de voz, el decodificador GIF y los iconos vectoriales son propios de Anonify. La codificación de vídeo usa WebCodecs nativo del navegador y los emojis provienen del sistema operativo.</p>
+      <p>© 2026 Adolfo Mallenco. PolyForm Strict License 1.0.0. <a href="https://github.com/anonify-kids/anonify" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+    <a id="openLicensesFileLink" class="legal-full-btn" href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener" data-i18n="legalFullTextBtn">Ver textos completos de licencias (THIRD-PARTY-LICENSES.txt)</a>
+    <button type="button" id="okLegalModalBtn" class="btn-export modal-ok-btn" data-i18n="close">Cerrar</button>
+  </div>
+</div>
+
+<div id="appDialogModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMsg">
+    <div class="modal-head">
+      <span id="appDialogTitle" class="modal-head-title" data-i18n="dialogTitle">Aviso</span>
+      <button type="button" id="closeAppDialogBtn" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <p id="appDialogMsg" class="modal-body-text"></p>
+    <div class="export-modal-actions">
+      <button type="button" id="appDialogCancelBtn" class="btn-add" data-i18n="cancel">Cancelar</button>
+      <button type="button" id="appDialogAltBtn" class="btn-add hidden"></button>
+      <button type="button" id="appDialogOkBtn" class="btn-export" data-i18n="ok">Aceptar</button>
+    </div>
+  </div>
+</div>
+ 
+<div id="muteTipPopover" class="mute-tip hidden" role="status" aria-live="polite">
+  <span id="muteTipArrow" class="mute-tip-arrow" aria-hidden="true"></span>
+  <div class="mute-tip-row">
+    <span class="mute-tip-text" data-i18n="voiceMutedTip">El audio está silenciado. Activa el sonido para oír cómo queda la capa de voz.</span>
+    <button type="button" id="muteTipCloseBtn" class="mute-tip-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+  </div>
+  <button type="button" id="muteTipUnmuteBtn" class="mute-tip-btn" data-i18n="voiceUnmuteBtn">Activar sonido</button>
+</div>
+
+<div id="tourOverlay" class="tour-overlay hidden" aria-hidden="true">
+  <svg id="tourBackdropSvg" class="tour-backdrop-svg" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <mask id="tourCutoutMask">
+        <rect id="tourMaskBg" x="0" y="0" width="100%" height="100%" fill="#fff"/>
+        <rect id="tourCut1" x="0" y="0" width="0" height="0" rx="14" ry="14" fill="#000"/>
+        <rect id="tourCut2" x="0" y="0" width="0" height="0" rx="14" ry="14" fill="#000"/>
+      </mask>
+    </defs>
+    <rect id="tourBackdropRect" class="tour-backdrop-rect" x="0" y="0" width="100%" height="100%" mask="url(#tourCutoutMask)"/>
+  </svg>
+  <div id="tourSpotlight" class="tour-spotlight"></div>
+  <div id="tourSpotlight2" class="tour-spotlight hidden"></div>
+  <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <span id="tourArrow" class="tour-arrow" aria-hidden="true"></span>
+    <div class="tour-head">
+      <span id="tourStepBadge" class="tour-step-badge">1 / 7</span>
+      <div class="tour-lang">
+        <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <select id="tourLangSelect" aria-label="Idioma" data-i18n-aria="languageLabel"></select>
+      </div>
+      <button type="button" id="tourSkipBtn" class="tour-skip" data-i18n="tourSkip">Saltar</button>
+    </div>
+    <h3 id="tourTitle" class="tour-title"></h3>
+    <p id="tourBody" class="tour-body"></p>
+    <label class="modal-check tour-check">
+      <input type="checkbox" id="showTourOnStartChk" checked>
+      <span data-i18n="tourShowOnStart">Mostrar tutorial al inicio</span>
+    </label>
+    <div class="tour-foot">
+      <div id="tourDots" class="tour-dots"></div>
+      <div class="tour-nav">
+        <button type="button" id="tourPrevBtn" class="btn-add" data-i18n="tourPrev">Anterior</button>
+        <button type="button" id="tourNextBtn" class="btn-export" data-i18n="tourNext">Siguiente</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="gif-decoder.js"></script>
+<script src="compositor.js"></script>
+<script src="voice-fx.js"></script>
+<script src="exporter.js"></script>
+<script src="metadata-inspector.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

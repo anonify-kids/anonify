@@ -1,0 +1,5 @@
+/* Copyright 2026 Adolfo Mallenco. PolyForm Strict 1.0.0, ver LICENSE. */
+.guia-pasos { list-style: none; margin: 0; padding: 0; }
+.guia-pasos li { margin: 0 0 2.2rem; }
+.guia-pasos img { display: block; width: 100%; height: auto; margin-top: .7rem; border-radius: 14px; }
+.guia-abrir { display: inline-block; padding: .7rem 1.4rem; border-radius: 12px; background: #00d2d3; color: #06282b; font-weight: 700; text-decoration: none; }
