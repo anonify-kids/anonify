@@ -545,3 +545,25 @@ Object.assign(window.TAPA_I18N.DICT["cs"], {
  "logNote": "Slouží pouze k opravě chyb. Nic se neodesílá: zůstávají ve vašem zařízení, pokud je sami nezkopírujete."
 });
 Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleTapHint": "Chybí obličej? Klepněte na něj na fotce."});
+
+Object.assign(window.TAPA_I18N.DICT["cs"], {
+ "hideFromHereTxt": "Skrýt odtud",
+ "hideFromHere": "Odtud už nezakrývat",
+ "showFromHereTxt": "Zobrazit odtud",
+ "showFromHere": "Odtud znovu zakrývat",
+ "hiddenRangesLabelTxt": "Skryté úseky",
+ "hiddenRangesLabel": "Nezakryté úseky",
+ "hiddenHereTxt": "V tomto úseku skryto",
+ "hiddenHere": "V tomto úseku nezakryto",
+ "hideGapTxt": "Skrýt tento úsek",
+ "hideGap": "Tento úsek nezakrývat",
+ "showGapTxt": "Zobrazit tento úsek",
+ "showGap": "Tento úsek zakrýt",
+ "gapStartLabelTxt": "Skrýt od (s)",
+ "gapStartLabel": "Nezakryto od (s)",
+ "gapEndLabelTxt": "Zobrazit v (s)",
+ "gapEndLabel": "Znovu zakrýt od (s)",
+ "projNote": "Vše se ukládá v prohlížeči nebo do místního souboru .json, včetně obrázků a GIFů. Video ani fotka nejsou součástí projektu a nikdy se nenahrávají."
+});
+
+Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleHideAll":"Zakrýt vše"});

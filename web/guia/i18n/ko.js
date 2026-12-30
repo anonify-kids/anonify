@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["ko"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["ko"].guide.steps[2][1] = "얼굴을 놓칠 수도 있습니다. 사진에서는 얼굴을 탭하면 가려집니다. 동영상에서는 ‘고급’에서 직접 고치세요.";

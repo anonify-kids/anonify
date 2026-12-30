@@ -550,3 +550,25 @@ Object.assign(window.TAPA_I18N.DICT["el"], {
  "logNote": "Χρησιμοποιούνται μόνο για τη διόρθωση σφαλμάτων. Δεν αποστέλλεται τίποτα: παραμένουν στη συσκευή σας, εκτός αν τα αντιγράψετε εσείς."
 });
 Object.assign(window.TAPA_I18N.DICT["el"], {"simpleTapHint": "Λείπει κάποιο πρόσωπο; Πατήστε το στη φωτογραφία."});
+
+Object.assign(window.TAPA_I18N.DICT["el"], {
+ "hideFromHereTxt": "Απόκρυψη από εδώ",
+ "hideFromHere": "Διακοπή κάλυψης από εδώ",
+ "showFromHereTxt": "Εμφάνιση από εδώ",
+ "showFromHere": "Κάλυψη ξανά από εδώ",
+ "hiddenRangesLabelTxt": "Κρυφά τμήματα",
+ "hiddenRangesLabel": "Ακάλυπτα τμήματα",
+ "hiddenHereTxt": "Κρυφό εδώ",
+ "hiddenHere": "Ακάλυπτο σε αυτό το τμήμα",
+ "hideGapTxt": "Απόκρυψη τμήματος",
+ "hideGap": "Να μείνει ακάλυπτο αυτό το τμήμα",
+ "showGapTxt": "Εμφάνιση τμήματος",
+ "showGap": "Κάλυψη αυτού του τμήματος",
+ "gapStartLabelTxt": "Απόκρυψη από (δ)",
+ "gapStartLabel": "Ακάλυπτο από (δ)",
+ "gapEndLabelTxt": "Εμφάνιση σε (δ)",
+ "gapEndLabel": "Κάλυψη ξανά στο (δ)",
+ "projNote": "Όλα αποθηκεύονται στο πρόγραμμα περιήγησης ή σε τοπικό αρχείο .json, συμπεριλαμβανομένων εικόνων και GIF. Το βίντεο ή η φωτογραφία δεν περιλαμβάνεται στο έργο και δεν ανεβαίνει ποτέ."
+});
+
+Object.assign(window.TAPA_I18N.DICT["el"], {"simpleFaceHidden":"Καλυμμένο"});

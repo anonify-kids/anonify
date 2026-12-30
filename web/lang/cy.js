@@ -539,3 +539,23 @@ Object.assign(window.TAPA_I18N.DICT["cy"], {
  "logNote": "Dim ond i drwsio gwallau y maent yn cael eu defnyddio. Ni anfonir dim: maent yn aros ar eich dyfais, oni bai eich bod yn eu copïo eich hun."
 });
 Object.assign(window.TAPA_I18N.DICT["cy"], {"simpleTapHint": "Wyneb ar goll? Tapiwch ef yn y llun."});
+
+Object.assign(window.TAPA_I18N.DICT["cy"], {
+ "hideFromHereTxt": "Cuddio o fan hyn",
+ "hideFromHere": "Stopio cuddio o fan hyn",
+ "showFromHereTxt": "Dangos o fan hyn",
+ "showFromHere": "Cuddio eto o fan hyn",
+ "hiddenRangesLabelTxt": "Bylchau cudd",
+ "hiddenRangesLabel": "Rhannau heb eu cuddio",
+ "hiddenHereTxt": "Cudd yn y bwlch hwn",
+ "hiddenHere": "Heb ei guddio yn y rhan hon",
+ "hideGapTxt": "Cuddio’r bwlch hwn",
+ "hideGap": "Peidio â chuddio’r rhan hon",
+ "showGapTxt": "Dangos y bwlch hwn",
+ "showGap": "Cuddio’r rhan hon",
+ "gapStartLabelTxt": "Cuddio o (e)",
+ "gapStartLabel": "Heb ei guddio o (e)",
+ "gapEndLabelTxt": "Dangos yn (e)",
+ "gapEndLabel": "Cuddio eto ar (e)",
+ "projNote": "Mae popeth yn cael ei gadw yn eich porwr neu mewn ffeil .json leol, gan gynnwys delweddau a GIF. Nid yw’r fideo na’r llun yn rhan o’r prosiect, ac nid ydynt byth yn cael eu huwchlwytho."
+});

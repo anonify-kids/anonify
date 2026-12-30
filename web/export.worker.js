@@ -8,7 +8,7 @@ const MB = self.Mediabunny;
 const Comp = self.TapaCompositor;
 const VoiceFx = self.TapaVoiceFx;
 const Exp = self.TapaExporter;
-const WORKER_VER = '1.38';
+const WORKER_VER = '1.40';
 let aacEncLoaded = false;
 async function ensureAacEncoder() {
   if (!aacEncLoaded) {

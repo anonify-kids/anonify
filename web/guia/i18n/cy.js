@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["cy"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["cy"].guide.steps[2][1] = "Gall ambell wyneb gael ei golli. Mewn llun, tapiwch ef i’w guddio. Mewn fideo, cywirwch â llaw ym modd “Uwch”.";

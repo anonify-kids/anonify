@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["id"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["id"].guide.steps[2][1] = "Bisa saja ada wajah yang terlewat. Di foto, ketuk wajah itu untuk menutupinya. Di video, perbaiki secara manual di “Lanjutan”.";

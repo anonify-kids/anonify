@@ -540,3 +540,25 @@ Object.assign(window.TAPA_I18N.DICT["nb"], {
  "logNote": "Brukes bare til å rette feil. Ingenting sendes: de blir på enheten din, med mindre du kopierer dem selv."
 });
 Object.assign(window.TAPA_I18N.DICT["nb"], {"simpleTapHint": "Mangler et ansikt? Trykk på det i bildet."});
+
+Object.assign(window.TAPA_I18N.DICT["nb"], {
+ "hideFromHereTxt": "Skjul herfra",
+ "hideFromHere": "Slutt å dekke til herfra",
+ "showFromHereTxt": "Vis herfra",
+ "showFromHere": "Dekk til igjen herfra",
+ "hiddenRangesLabelTxt": "Skjulte deler",
+ "hiddenRangesLabel": "Deler som ikke er dekket til",
+ "hiddenHereTxt": "Skjult i denne delen",
+ "hiddenHere": "Ikke dekket til i denne delen",
+ "hideGapTxt": "Skjul denne delen",
+ "hideGap": "Ikke dekk til denne delen",
+ "showGapTxt": "Vis denne delen",
+ "showGap": "Dekk til denne delen",
+ "gapStartLabelTxt": "Skjul fra (s)",
+ "gapStartLabel": "Ikke dekket til fra (s)",
+ "gapEndLabelTxt": "Vis ved (s)",
+ "gapEndLabel": "Dekk til igjen fra (s)",
+ "projNote": "Alt lagres i nettleseren din eller i en lokal .json-fil, inkludert bilder og GIF. Videoen eller bildet er ikke med i prosjektet og blir aldri lastet opp."
+});
+
+Object.assign(window.TAPA_I18N.DICT["nb"], {"simpleHideAll":"Dekk alle","simpleFaceHidden":"Dekket"});

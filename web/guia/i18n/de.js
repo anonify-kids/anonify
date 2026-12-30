@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["de"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["de"].guide.steps[2][1] = "Ein Gesicht kann übersehen werden. Tippe es auf einem Foto an, um es zu verdecken. In einem Video korrigierst du es von Hand im Modus „Erweitert“.";

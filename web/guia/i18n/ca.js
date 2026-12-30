@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["ca"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["ca"].guide.steps[2][1] = "Es pot escapar alguna cara. En una foto, toca-la per tapar-la. En un vídeo, corregeix-ho a mà a «Avançat».";

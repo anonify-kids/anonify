@@ -538,3 +538,23 @@ Object.assign(window.TAPA_I18N.DICT["fr"], {
  "logNote": "Elles servent uniquement à corriger des bugs. Rien n’est envoyé : elles restent sur votre appareil, sauf si vous les copiez vous-même."
 });
 Object.assign(window.TAPA_I18N.DICT["fr"], {"simpleTapHint": "Un visage manque ? Touchez-le sur la photo."});
+
+Object.assign(window.TAPA_I18N.DICT["fr"], {
+ "hideFromHereTxt": "Masquer à partir d’ici",
+ "hideFromHere": "Ne plus masquer à partir d’ici",
+ "showFromHereTxt": "Afficher à partir d’ici",
+ "showFromHere": "Masquer à nouveau à partir d’ici",
+ "hiddenRangesLabelTxt": "Plages masquées",
+ "hiddenRangesLabel": "Passages non masqués",
+ "hiddenHereTxt": "Masqué sur cette plage",
+ "hiddenHere": "Non masqué dans ce passage",
+ "hideGapTxt": "Masquer cette plage",
+ "hideGap": "Ne pas masquer ce passage",
+ "showGapTxt": "Afficher cette plage",
+ "showGap": "Masquer ce passage",
+ "gapStartLabelTxt": "Masquer dès (s)",
+ "gapStartLabel": "Non masqué à partir de (s)",
+ "gapEndLabelTxt": "Afficher à (s)",
+ "gapEndLabel": "Masquer à nouveau à (s)",
+ "projNote": "Tout est enregistré dans votre navigateur ou dans un fichier local .json, y compris les images et GIFs. La vidéo ou la photo n’est pas incluse dans le projet et n’est jamais envoyée."
+});

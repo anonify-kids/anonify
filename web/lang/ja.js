@@ -538,3 +538,26 @@ Object.assign(window.TAPA_I18N.DICT["ja"], {
  "logNote": "不具合の修正にのみ使います。何も送信されず、ご自身でコピーしない限り端末内に残ります。"
 });
 Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleTapHint": "顔が漏れていますか？写真をタップしてください。"});
+
+Object.assign(window.TAPA_I18N.DICT["ja"], {
+ "hideFromHereTxt": "ここから非表示",
+ "hideFromHere": "ここから隠さない",
+ "showFromHereTxt": "ここから表示",
+ "showFromHere": "ここからまた隠す",
+ "hiddenRangesLabelTxt": "非表示の区間",
+ "hiddenRangesLabel": "隠していない区間",
+ "hiddenHereTxt": "この区間は非表示",
+ "hiddenHere": "この区間は隠れていません",
+ "hideGapTxt": "この区間を非表示",
+ "hideGap": "この区間を隠さない",
+ "showGapTxt": "この区間を表示",
+ "showGap": "この区間を隠す",
+ "gapStartLabelTxt": "非表示開始 (秒)",
+ "gapStartLabel": "隠すのをやめる時刻 (秒)",
+ "gapEndLabelTxt": "表示再開 (秒)",
+ "gapEndLabel": "また隠す時刻 (秒)",
+ "projNote": "画像やGIFを含め、すべてブラウザーまたはローカルの .json ファイルに保存されます。動画や写真はプロジェクトに含まれず、アップロードされることもありません。",
+ "simpleTapHint": "隠れていない顔がありますか？写真の顔をタップしてください。"
+});
+
+Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleFaceHidden":"隠し済み"});

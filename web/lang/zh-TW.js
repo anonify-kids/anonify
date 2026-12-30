@@ -554,3 +554,24 @@ Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
  "logNote": "僅用於修復錯誤。不會傳送任何內容：除非你自己複製，否則只保留在你的裝置上。"
 });
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"simpleTapHint": "漏了臉孔？點擊照片上的位置。"});
+
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
+ "hideFromHereTxt": "從此處隱藏",
+ "hideFromHere": "從這裡停止遮擋",
+ "showFromHereTxt": "從此處顯示",
+ "showFromHere": "從這裡重新遮擋",
+ "hiddenRangesLabelTxt": "已隱藏區間",
+ "hiddenRangesLabel": "未遮擋的片段",
+ "hiddenHereTxt": "此區間已隱藏",
+ "hiddenHere": "此片段未遮擋",
+ "hideGapTxt": "隱藏此區間",
+ "hideGap": "不遮擋此片段",
+ "showGapTxt": "顯示此區間",
+ "showGap": "遮擋此片段",
+ "gapStartLabelTxt": "隱藏開始 (秒)",
+ "gapStartLabel": "停止遮擋時間 (秒)",
+ "gapEndLabelTxt": "恢復顯示 (秒)",
+ "gapEndLabel": "重新遮擋時間 (秒)"
+});
+
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"projNote":"所有內容（包含圖片與 GIF）都儲存在瀏覽器或本機 .json 檔案中。影片或照片不包含在專案中，也絕不會上傳。"});

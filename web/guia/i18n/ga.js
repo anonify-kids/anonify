@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["ga"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["ga"].guide.steps[2][1] = "D’fhéadfadh aghaidh a bheith caillte. I ngrianghraf, tapáil í chun í a chlúdach. I bhfíseán, ceartaigh de láimh é sa mhód “Ardleibhéal”.";

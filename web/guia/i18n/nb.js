@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["nb"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["nb"].guide.steps[2][1] = "Et ansikt kan bli oversett. På et bilde trykker du på det for å dekke det til. I en video retter du det for hånd i «Avansert».";

@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["nl-BE"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["nl-BE"].guide.steps[2][1] = "Er kan een gezicht gemist worden. Tik er op een foto op om het af te dekken. In een video pas je het met de hand aan in ‘Geavanceerd’.";

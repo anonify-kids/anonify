@@ -553,3 +553,23 @@ Object.assign(window.TAPA_I18N.DICT["nl-BE"], {
  "logNote": "Deze dienen alleen om fouten op te lossen. Er wordt niets verzonden: ze blijven op je toestel, tenzij je ze zelf kopieert."
 });
 Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"simpleTapHint": "Een gezicht gemist? Tik erop in de foto."});
+
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {
+ "hideFromHereTxt": "Vanaf hier verbergen",
+ "hideFromHere": "Vanaf hier niet meer afdekken",
+ "showFromHereTxt": "Vanaf hier tonen",
+ "showFromHere": "Vanaf hier opnieuw afdekken",
+ "hiddenRangesLabelTxt": "Verborgen delen",
+ "hiddenRangesLabel": "Niet-afgedekte stukken",
+ "hiddenHereTxt": "Verborgen in dit deel",
+ "hiddenHere": "Niet afgedekt in dit stuk",
+ "hideGapTxt": "Dit deel verbergen",
+ "hideGap": "Dit stuk niet afdekken",
+ "showGapTxt": "Dit deel tonen",
+ "showGap": "Dit stuk afdekken",
+ "gapStartLabelTxt": "Verbergen vanaf (s)",
+ "gapStartLabel": "Niet afgedekt vanaf (s)",
+ "gapEndLabelTxt": "Tonen vanaf (s)",
+ "gapEndLabel": "Opnieuw afdekken vanaf (s)",
+ "projNote": "Alles wordt bewaard in je browser of in een lokaal .json-bestand, inclusief afbeeldingen en GIF’s. De video of foto zit niet in het project en wordt nooit geüpload."
+});

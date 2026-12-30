@@ -546,3 +546,23 @@ Object.assign(window.TAPA_I18N.DICT["eu"], {
  "logNote": "Akatsak konpontzeko bakarrik balio dute. Ez da ezer bidaltzen: zure gailuan geratzen dira, zuk zeuk kopiatu ezean."
 });
 Object.assign(window.TAPA_I18N.DICT["eu"], {"simpleTapHint": "Aurpegi bat falta da? Ukitu argazkian."});
+
+Object.assign(window.TAPA_I18N.DICT["eu"], {
+ "hideFromHereTxt": "Ezkutatu hemendik",
+ "hideFromHere": "Utzi estaltzeari hemendik aurrera",
+ "showFromHereTxt": "Erakutsi hemendik",
+ "showFromHere": "Estali berriro hemendik aurrera",
+ "hiddenRangesLabelTxt": "Tarte ezkutuak",
+ "hiddenRangesLabel": "Estali gabeko zatiak",
+ "hiddenHereTxt": "Ezkutuan tarte honetan",
+ "hiddenHere": "Zati honetan estali gabe",
+ "hideGapTxt": "Ezkutatu tarte hau",
+ "hideGap": "Utzi zati hau estali gabe",
+ "showGapTxt": "Erakutsi tarte hau",
+ "showGap": "Estali zati hau",
+ "gapStartLabelTxt": "Ezkutatu noiztik (s)",
+ "gapStartLabel": "Estali gabe noiztik (s)",
+ "gapEndLabelTxt": "Erakutsi noiz (s)",
+ "gapEndLabel": "Estali berriro noiz (s)",
+ "projNote": "Dena zure nabigatzailean edo tokiko .json fitxategi batean gordetzen da, irudiak eta GIFak barne. Bideoa edo argazkia ez da proiektuan sartzen, eta ez da inoiz igotzen."
+});

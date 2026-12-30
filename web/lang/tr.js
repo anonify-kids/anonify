@@ -544,3 +544,25 @@ Object.assign(window.TAPA_I18N.DICT["tr"], {
  "logNote": "Yalnızca hataları düzeltmek için kullanılır. Hiçbir şey gönderilmez: siz kopyalamadığınız sürece cihazınızda kalır."
 });
 Object.assign(window.TAPA_I18N.DICT["tr"], {"simpleTapHint": "Bir yüz eksik mi? Fotoğrafta üzerine dokunun."});
+
+Object.assign(window.TAPA_I18N.DICT["tr"], {
+ "hideFromHereTxt": "Buradan gizle",
+ "hideFromHere": "Buradan itibaren kapatmayı bırak",
+ "showFromHereTxt": "Buradan göster",
+ "showFromHere": "Buradan itibaren yeniden kapat",
+ "hiddenRangesLabelTxt": "Gizli aralıklar",
+ "hiddenRangesLabel": "Kapatılmayan bölümler",
+ "hiddenHereTxt": "Bu aralıkta gizli",
+ "hiddenHere": "Bu bölümde kapatılmıyor",
+ "hideGapTxt": "Bu aralığı gizle",
+ "hideGap": "Bu bölümü açıkta bırak",
+ "showGapTxt": "Bu aralığı göster",
+ "showGap": "Bu bölümü kapat",
+ "gapStartLabelTxt": "Gizle başlangıç (sn)",
+ "gapStartLabel": "Kapatma bitişi (sn)",
+ "gapEndLabelTxt": "Göster başlangıç (sn)",
+ "gapEndLabel": "Yeniden kapatma (sn)",
+ "projNote": "Görseller ve GIF’ler dahil her şey tarayıcınızda veya yerel bir .json dosyasında saklanır. Video veya fotoğraf projeye dahil edilmez ve hiçbir yere yüklenmez."
+});
+
+Object.assign(window.TAPA_I18N.DICT["tr"], {"simpleHideAll":"Tümünü kapat","simpleFaceHidden":"Kapalı","gapStartLabel":"Kapatmayı bırak (s)"});

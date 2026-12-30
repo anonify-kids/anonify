@@ -544,3 +544,25 @@ Object.assign(window.TAPA_I18N.DICT["sv"], {
  "logNote": "Används bara för att rätta fel. Inget skickas: de stannar på din enhet, om du inte kopierar dem själv."
 });
 Object.assign(window.TAPA_I18N.DICT["sv"], {"simpleTapHint": "Saknas ett ansikte? Tryck på det i bilden."});
+
+Object.assign(window.TAPA_I18N.DICT["sv"], {
+ "hideFromHereTxt": "Dölj härifrån",
+ "hideFromHere": "Sluta täcka härifrån",
+ "showFromHereTxt": "Visa härifrån",
+ "showFromHere": "Täck igen härifrån",
+ "hiddenRangesLabelTxt": "Dolda avsnitt",
+ "hiddenRangesLabel": "Delar som inte är täckta",
+ "hiddenHereTxt": "Dold i detta avsnitt",
+ "hiddenHere": "Inte täckt i den här delen",
+ "hideGapTxt": "Dölj detta avsnitt",
+ "hideGap": "Täck inte den här delen",
+ "showGapTxt": "Visa detta avsnitt",
+ "showGap": "Täck den här delen",
+ "gapStartLabelTxt": "Dölj från (s)",
+ "gapStartLabel": "Inte täckt från (s)",
+ "gapEndLabelTxt": "Visa vid (s)",
+ "gapEndLabel": "Täck igen från (s)",
+ "projNote": "Allt sparas i webbläsaren eller i en lokal .json-fil, inklusive bilder och GIF. Videon eller bilden ingår inte i projektet och laddas aldrig upp."
+});
+
+Object.assign(window.TAPA_I18N.DICT["sv"], {"simpleHideAll":"Täck alla","simpleFaceHidden":"Täckt"});

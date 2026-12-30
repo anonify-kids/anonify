@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["pl"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["pl"].guide.steps[2][1] = "Jakaś twarz może zostać pominięta. Na zdjęciu dotknij jej, aby ją zakryć. W filmie popraw to ręcznie w trybie „Zaawansowany”.";

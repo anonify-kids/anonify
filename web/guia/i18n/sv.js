@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["sv"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["sv"].guide.steps[2][1] = "Ett ansikte kan missas. På en bild trycker du på det för att täcka det. I en video rättar du det för hand i ”Avancerat”.";

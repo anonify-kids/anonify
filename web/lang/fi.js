@@ -548,3 +548,24 @@ Object.assign(window.TAPA_I18N.DICT["fi"], {
  "logNote": "Näitä käytetään vain vikojen korjaamiseen. Mitään ei lähetetä: ne pysyvät laitteellasi, ellet kopioi niitä itse."
 });
 Object.assign(window.TAPA_I18N.DICT["fi"], {"simpleTapHint": "Puuttuuko kasvot? Napauta niitä kuvassa."});
+
+Object.assign(window.TAPA_I18N.DICT["fi"], {
+ "hideFromHereTxt": "Piilota tästä",
+ "hideFromHere": "Lopeta peittäminen tästä",
+ "showFromHereTxt": "Näytä tästä",
+ "showFromHere": "Peitä taas tästä",
+ "hiddenRangesLabelTxt": "Piilotetut jaksot",
+ "hiddenRangesLabel": "Peittämättömät kohdat",
+ "hiddenHereTxt": "Piilotettu tässä jaksossa",
+ "hiddenHere": "Ei peitetty tässä kohdassa",
+ "hideGapTxt": "Piilota tämä jakso",
+ "hideGap": "Jätä tämä kohta peittämättä",
+ "showGapTxt": "Näytä tämä jakso",
+ "showGap": "Peitä tämä kohta",
+ "gapStartLabelTxt": "Piilota alk. (s)",
+ "gapStartLabel": "Peittämättä alkaen (s)",
+ "gapEndLabelTxt": "Näytä alk. (s)",
+ "gapEndLabel": "Peitä taas alkaen (s)",
+ "projNote": "Kaikki tallennetaan selaimeesi tai paikalliseen .json-tiedostoon, mukaan lukien kuvat ja GIF-animaatiot. Video tai kuva ei sisälly projektiin, eikä sitä lähetetä minnekään.",
+ "simpleTapHint": "Puuttuuko kasvoja? Napauta niitä kuvassa."
+});

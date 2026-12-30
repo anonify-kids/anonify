@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["en"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["en"].guide.steps[2][1] = "A face can be missed. In a photo, tap it to cover it. In a video, fix it by hand in “Advanced”.";

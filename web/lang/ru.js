@@ -540,3 +540,25 @@ Object.assign(window.TAPA_I18N.DICT["ru"], {
  "logNote": "Нужны только для исправления ошибок. Ничего не отправляется: они остаются на вашем устройстве, если вы сами их не скопируете."
 });
 Object.assign(window.TAPA_I18N.DICT["ru"], {"simpleTapHint": "Пропущено лицо? Коснитесь его на фото."});
+
+Object.assign(window.TAPA_I18N.DICT["ru"], {
+ "hideFromHereTxt": "Скрыть отсюда",
+ "hideFromHere": "Перестать закрывать отсюда",
+ "showFromHereTxt": "Показать отсюда",
+ "showFromHere": "Снова закрывать отсюда",
+ "hiddenRangesLabelTxt": "Скрытые отрезки",
+ "hiddenRangesLabel": "Незакрытые участки",
+ "hiddenHereTxt": "Скрыто на этом отрезке",
+ "hiddenHere": "Не закрыто на этом участке",
+ "hideGapTxt": "Скрыть этот отрезок",
+ "hideGap": "Не закрывать этот участок",
+ "showGapTxt": "Показать этот отрезок",
+ "showGap": "Закрыть этот участок",
+ "gapStartLabelTxt": "Скрыть с (с)",
+ "gapStartLabel": "Не закрыто с (с)",
+ "gapEndLabelTxt": "Показать с (с)",
+ "gapEndLabel": "Снова закрыть с (с)",
+ "projNote": "Всё сохраняется в браузере или в локальном файле .json, включая изображения и GIF. Видео или фото не входит в проект и никогда никуда не отправляется."
+});
+
+Object.assign(window.TAPA_I18N.DICT["ru"], {"simpleHideAll":"Закрыть всех","simpleFaceHidden":"Закрыто"});

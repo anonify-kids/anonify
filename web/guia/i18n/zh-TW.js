@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["zh-TW"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["zh-TW"].guide.steps[2][1] = "可能會漏掉某張臉。在照片中，點一下那張臉即可遮擋。在影片中，請在「進階」模式下手動修正。";

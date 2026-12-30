@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["fr"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["fr"].guide.steps[2][1] = "Un visage peut être oublié. Sur une photo, touchez-le pour le masquer. Sur une vidéo, corrigez à la main en mode « Avancé ».";

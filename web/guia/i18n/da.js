@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["da"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["da"].guide.steps[2][1] = "Et ansigt kan blive overset. På et billede trykker du på det for at dække det. I en video retter du det manuelt i “Avanceret”.";

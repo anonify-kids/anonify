@@ -1493,6 +1493,47 @@
 .video-track.con-tira .ico { color: #fff; filter: drop-shadow(0 0 1px #000); }
 .aviso-caras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-height: 38dvh; overflow-y: auto; }
 .face-box.is-aviso { border-width: 4px; border-style: solid; animation: caraAviso .7s ease-in-out infinite alternate; }
+.dedo-size-btns { position: absolute; transform: translate(-50%, 6px); display: flex; gap: 6px; pointer-events: auto; z-index: 3; }
+.dedo-size-btns.is-above { transform: translate(-50%, calc(-100% - 6px)); }
+.dedo-size-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.75); background: rgba(15, 23, 42, 0.88); color: #fff; font-size: 22px; font-weight: 700; line-height: 1; padding: 0; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+
+/* Fila desplegable de caras dudosas: mismo fondo que los botones de debajo y flecha propia */
+.face-doubt { width: 100%; }
+.face-doubt summary {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--r-btn, 14px);
+  border: 1px solid var(--line);
+  background: var(--raise);
+  color: #fbbf24;
+  font-size: calc(13px * var(--tscale));
+  font-weight: 650;
+  line-height: 1.25;
+}
+:root[data-theme="light"] .face-doubt summary { color: #b45309; }
+.face-doubt summary::-webkit-details-marker { display: none; }
+.face-doubt summary::marker { content: ''; }
+.face-doubt summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-right: 2.2px solid currentColor;
+  border-bottom: 2.2px solid currentColor;
+  transform: rotate(45deg);
+}
+.face-doubt[open] summary { margin-bottom: 10px; }
+.face-doubt[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.face-doubt summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @keyframes caraAviso { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .9); } to { box-shadow: 0 0 0 9px rgba(255, 255, 255, .35); } }
 .layer-chip.con-cara canvas { pointer-events: none; }
 .layer-chips.dos-filas .layer-chip { justify-self: start; }

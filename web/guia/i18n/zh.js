@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["zh"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["zh"].guide.steps[2][1] = "可能会漏掉某张脸。在照片中，点一下那张脸即可遮挡。在视频中，请在“高级”模式下手动修正。";

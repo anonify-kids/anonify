@@ -538,3 +538,23 @@ Object.assign(window.TAPA_I18N.DICT["vi"], {
  "logNote": "Chỉ dùng để sửa lỗi. Không có gì được gửi đi: chúng nằm lại trên thiết bị của bạn, trừ khi bạn tự sao chép."
 });
 Object.assign(window.TAPA_I18N.DICT["vi"], {"simpleTapHint": "Bỏ sót khuôn mặt? Chạm vào khuôn mặt trên ảnh."});
+
+Object.assign(window.TAPA_I18N.DICT["vi"], {
+ "hideFromHereTxt": "Ẩn từ đây",
+ "hideFromHere": "Ngừng che từ đây",
+ "showFromHereTxt": "Hiện từ đây",
+ "showFromHere": "Che lại từ đây",
+ "hiddenRangesLabelTxt": "Đoạn đã ẩn",
+ "hiddenRangesLabel": "Các đoạn không che",
+ "hiddenHereTxt": "Đang ẩn ở đoạn này",
+ "hiddenHere": "Không che trong đoạn này",
+ "hideGapTxt": "Ẩn đoạn này",
+ "hideGap": "Không che đoạn này",
+ "showGapTxt": "Hiện đoạn này",
+ "showGap": "Che đoạn này",
+ "gapStartLabelTxt": "Ẩn từ (giây)",
+ "gapStartLabel": "Không che từ (giây)",
+ "gapEndLabelTxt": "Hiện lúc (giây)",
+ "gapEndLabel": "Che lại từ (giây)",
+ "projNote": "Mọi thứ được lưu trong trình duyệt hoặc tệp .json cục bộ, bao gồm ảnh và GIF. Video hoặc ảnh không nằm trong dự án và không bao giờ được tải lên."
+});

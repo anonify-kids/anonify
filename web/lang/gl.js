@@ -553,3 +553,23 @@ Object.assign(window.TAPA_I18N.DICT["gl"], {
  "logNote": "Só serven para arranxar fallos. Non se envía nada: quedan no teu dispositivo, a non ser que os copies ti."
 });
 Object.assign(window.TAPA_I18N.DICT["gl"], {"simpleTapHint": "Falta unha cara? Tócaa na foto."});
+
+Object.assign(window.TAPA_I18N.DICT["gl"], {
+ "hideFromHereTxt": "Ocultar desde aquí",
+ "hideFromHere": "Deixar de tapar desde aquí",
+ "showFromHereTxt": "Mostrar desde aquí",
+ "showFromHere": "Volver tapar desde aquí",
+ "hiddenRangesLabelTxt": "Tramos ocultos",
+ "hiddenRangesLabel": "Tramos sen tapar",
+ "hiddenHereTxt": "Oculta neste tramo",
+ "hiddenHere": "Sen tapar neste tramo",
+ "hideGapTxt": "Ocultar este tramo",
+ "hideGap": "Destapar este tramo",
+ "showGapTxt": "Mostrar este tramo",
+ "showGap": "Tapar este tramo",
+ "gapStartLabelTxt": "Ocultar desde (s)",
+ "gapStartLabel": "Sen tapar desde (s)",
+ "gapEndLabelTxt": "Mostrar en (s)",
+ "gapEndLabel": "Volver tapar en (s)",
+ "projNote": "Todo se garda no teu navegador ou nun arquivo local .json, incluídas imaxes e GIFs. O vídeo ou a foto non se inclúen no proxecto e nunca se soben."
+});

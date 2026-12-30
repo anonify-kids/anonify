@@ -537,3 +537,24 @@ Object.assign(window.TAPA_I18N.DICT["th"], {
  "logNote": "ใช้สำหรับแก้ไขข้อผิดพลาดเท่านั้น ไม่มีการส่งอะไรออกไป ข้อมูลจะอยู่บนเครื่องของคุณ เว้นแต่คุณจะคัดลอกเอง"
 });
 Object.assign(window.TAPA_I18N.DICT["th"], {"simpleTapHint": "มีใบหน้าตกหล่นไหม? แตะที่ใบหน้าในรูป"});
+
+Object.assign(window.TAPA_I18N.DICT["th"], {
+ "hideFromHereTxt": "ซ่อนจากตรงนี้",
+ "hideFromHere": "หยุดปิดบังตั้งแต่ตรงนี้",
+ "showFromHereTxt": "แสดงจากตรงนี้",
+ "showFromHere": "ปิดบังอีกครั้งตั้งแต่ตรงนี้",
+ "hiddenRangesLabelTxt": "ช่วงที่ซ่อน",
+ "hiddenRangesLabel": "ช่วงที่ไม่ได้ปิดบัง",
+ "hiddenHereTxt": "ซ่อนอยู่ในช่วงนี้",
+ "hiddenHere": "ไม่ได้ปิดบังในช่วงนี้",
+ "hideGapTxt": "ซ่อนช่วงนี้",
+ "hideGap": "ไม่ปิดบังช่วงนี้",
+ "showGapTxt": "แสดงช่วงนี้",
+ "showGap": "ปิดบังช่วงนี้",
+ "gapStartLabelTxt": "ซ่อนตั้งแต่ (วิ)",
+ "gapStartLabel": "ไม่ปิดบังตั้งแต่ (วิ)",
+ "gapEndLabelTxt": "แสดงเมื่อ (วิ)",
+ "gapEndLabel": "ปิดบังอีกครั้งที่ (วิ)"
+});
+
+Object.assign(window.TAPA_I18N.DICT["th"], {"projNote":"ทุกอย่างจะถูกบันทึกในเบราว์เซอร์หรือไฟล์ .json ในเครื่อง รวมทั้งรูปภาพและ GIF วิดีโอหรือรูปภาพจะไม่รวมอยู่ในโปรเจกต์และจะไม่ถูกอัปโหลด"});

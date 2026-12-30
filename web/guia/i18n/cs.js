@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["cs"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["cs"].guide.steps[2][1] = "Některý obličej může uniknout. Na fotce na něj klepněte a zakryje se. Ve videu to opravte ručně v režimu „Pokročilý“.";

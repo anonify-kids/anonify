@@ -507,3 +507,23 @@ Object.assign(window.TAPA_I18N.DICT["pt-BR"], {
  "tourStep5Body": "Em vídeo, o que cobre um rosto se move com ele. Em «{A}», toque em uma camada para mudá-la, por exemplo de emoji para desfoque. Ela continuará seguindo o mesmo rosto."
 });
 Object.assign(window.TAPA_I18N.DICT["pt-BR"], {"simpleTapHint": "Faltou um rosto? Toque nele na foto."});
+
+Object.assign(window.TAPA_I18N.DICT["pt-BR"], {
+ "hideFromHereTxt": "Ocultar a partir daqui",
+ "hideFromHere": "Parar de cobrir a partir daqui",
+ "showFromHereTxt": "Mostrar a partir daqui",
+ "showFromHere": "Cobrir de novo a partir daqui",
+ "hiddenRangesLabelTxt": "Trechos ocultos",
+ "hiddenRangesLabel": "Trechos sem cobrir",
+ "hiddenHereTxt": "Oculta neste trecho",
+ "hiddenHere": "Sem cobrir neste trecho",
+ "hideGapTxt": "Ocultar este trecho",
+ "hideGap": "Deixar este trecho descoberto",
+ "showGapTxt": "Mostrar este trecho",
+ "showGap": "Cobrir este trecho",
+ "gapStartLabelTxt": "Ocultar a partir de (s)",
+ "gapStartLabel": "Sem cobrir desde (s)",
+ "gapEndLabelTxt": "Mostrar em (s)",
+ "gapEndLabel": "Cobrir de novo em (s)",
+ "projNote": "Tudo fica salvo no seu navegador ou em um arquivo local .json, incluindo imagens e GIFs. O vídeo ou a foto não são incluídos no projeto e nunca são enviados."
+});

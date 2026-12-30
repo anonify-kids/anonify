@@ -547,3 +547,23 @@ Object.assign(window.TAPA_I18N.DICT["hi"], {
  "logNote": "ये केवल ख़राबियाँ ठीक करने के काम आते हैं। कुछ भी भेजा नहीं जाता: जब तक आप स्वयं कॉपी न करें, ये आपके डिवाइस पर ही रहते हैं।"
 });
 Object.assign(window.TAPA_I18N.DICT["hi"], {"simpleTapHint": "कोई चेहरा छूट गया? फ़ोटो में उस पर टैप करें।"});
+
+Object.assign(window.TAPA_I18N.DICT["hi"], {
+ "hideFromHereTxt": "यहाँ से छिपाएं",
+ "hideFromHere": "यहाँ से ढकना बंद करें",
+ "showFromHereTxt": "यहाँ से दिखाएं",
+ "showFromHere": "यहाँ से फिर ढकें",
+ "hiddenRangesLabelTxt": "छिपे भाग",
+ "hiddenRangesLabel": "बिना ढके हिस्से",
+ "hiddenHereTxt": "इस भाग में छिपा है",
+ "hiddenHere": "इस हिस्से में ढका नहीं है",
+ "hideGapTxt": "यह भाग छिपाएं",
+ "hideGap": "इस हिस्से को बिना ढके छोड़ें",
+ "showGapTxt": "यह भाग दिखाएं",
+ "showGap": "इस हिस्से को ढकें",
+ "gapStartLabelTxt": "कब से छिपाएँ (से.)",
+ "gapStartLabel": "ढकना बंद (से.)",
+ "gapEndLabelTxt": "कब दिखाएँ (से.)",
+ "gapEndLabel": "फिर से ढकना (से.)",
+ "projNote": "इमेज और GIF सहित सब कुछ आपके ब्राउज़र या लोकल .json फ़ाइल में सहेजा जाता है। वीडियो या फ़ोटो प्रोजेक्ट में शामिल नहीं होते और कभी अपलोड नहीं होते।"
+});

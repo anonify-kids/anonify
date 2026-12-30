@@ -542,3 +542,23 @@ Object.assign(window.TAPA_I18N.DICT["ro"], {
  "logNote": "Folosesc doar la remedierea erorilor. Nu se trimite nimic: rămân pe dispozitivul tău, dacă nu le copiezi tu."
 });
 Object.assign(window.TAPA_I18N.DICT["ro"], {"simpleTapHint": "Lipsește o față? Atinge-o în fotografie."});
+
+Object.assign(window.TAPA_I18N.DICT["ro"], {
+ "hideFromHereTxt": "Ascunde de aici",
+ "hideFromHere": "Nu mai acoperi de aici",
+ "showFromHereTxt": "Arată de aici",
+ "showFromHere": "Acoperă din nou de aici",
+ "hiddenRangesLabelTxt": "Porțiuni ascunse",
+ "hiddenRangesLabel": "Porțiuni neacoperite",
+ "hiddenHereTxt": "Ascuns aici",
+ "hiddenHere": "Neacoperit în această porțiune",
+ "hideGapTxt": "Ascunde acest segment",
+ "hideGap": "Lasă neacoperită această porțiune",
+ "showGapTxt": "Arată acest segment",
+ "showGap": "Acoperă această porțiune",
+ "gapStartLabelTxt": "Ascunde de la (s)",
+ "gapStartLabel": "Neacoperit de la (s)",
+ "gapEndLabelTxt": "Arată la (s)",
+ "gapEndLabel": "Acoperă din nou la (s)",
+ "projNote": "Totul se salvează în browser sau într-un fișier local .json, inclusiv imagini și GIF-uri. Videoclipul sau fotografia nu este inclusă în proiect și nu se încarcă niciodată."
+});

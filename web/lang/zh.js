@@ -541,3 +541,24 @@ Object.assign(window.TAPA_I18N.DICT["zh"], {
  "logNote": "仅用于修复故障。不会发送任何内容：除非你自己复制，否则只保留在你的设备上。"
 });
 Object.assign(window.TAPA_I18N.DICT["zh"], {"simpleTapHint": "漏了人脸？点击照片上的位置。"});
+
+Object.assign(window.TAPA_I18N.DICT["zh"], {
+ "hideFromHereTxt": "从此处隐藏",
+ "hideFromHere": "从这里停止遮挡",
+ "showFromHereTxt": "从此处显示",
+ "showFromHere": "从这里重新遮挡",
+ "hiddenRangesLabelTxt": "已隐藏区间",
+ "hiddenRangesLabel": "未遮挡的片段",
+ "hiddenHereTxt": "此区间已隐藏",
+ "hiddenHere": "此片段未遮挡",
+ "hideGapTxt": "隐藏此区间",
+ "hideGap": "不遮挡此片段",
+ "showGapTxt": "显示此区间",
+ "showGap": "遮挡此片段",
+ "gapStartLabelTxt": "隐藏开始 (秒)",
+ "gapStartLabel": "停止遮挡时间 (秒)",
+ "gapEndLabelTxt": "恢复显示 (秒)",
+ "gapEndLabel": "重新遮挡时间 (秒)"
+});
+
+Object.assign(window.TAPA_I18N.DICT["zh"], {"projNote":"所有内容（包括图片和 GIF）都保存在浏览器或本地 .json 文件中。视频或照片不包含在项目中，也绝不会上传。"});

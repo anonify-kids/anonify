@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["ro"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["ro"].guide.steps[2][1] = "Poate scăpa vreo față. Într-o fotografie, atinge-o ca să o acoperi. Într-un videoclip, corectează manual în „Avansat”.";

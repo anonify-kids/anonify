@@ -538,3 +538,23 @@ Object.assign(window.TAPA_I18N.DICT["hu"], {
  "logNote": "Csak hibák javítására szolgálnak. Semmi sem kerül elküldésre: az eszközödön maradnak, hacsak nem másolod ki őket te magad."
 });
 Object.assign(window.TAPA_I18N.DICT["hu"], {"simpleTapHint": "Kimaradt egy arc? Koppints rá a fotón."});
+
+Object.assign(window.TAPA_I18N.DICT["hu"], {
+ "hideFromHereTxt": "Elrejtés innen",
+ "hideFromHere": "Innentől ne takarja el",
+ "showFromHereTxt": "Megjelenítés innen",
+ "showFromHere": "Innentől újra takarja el",
+ "hiddenRangesLabelTxt": "Rejtett szakaszok",
+ "hiddenRangesLabel": "Takaratlan részek",
+ "hiddenHereTxt": "Rejtve ezen a szakaszon",
+ "hiddenHere": "Ebben a részben nincs eltakarva",
+ "hideGapTxt": "Szakasz elrejtése",
+ "hideGap": "Ez a rész ne legyen eltakarva",
+ "showGapTxt": "Szakasz megjelenítése",
+ "showGap": "Ez a rész legyen eltakarva",
+ "gapStartLabelTxt": "Elrejtés ettől (mp)",
+ "gapStartLabel": "Nincs eltakarva ettől (mp)",
+ "gapEndLabelTxt": "Megjelenítés ekkor (mp)",
+ "gapEndLabel": "Újra eltakarva ettől (mp)",
+ "projNote": "Minden a böngésződben vagy egy helyi .json fájlban tárolódik, a képeket és GIF-eket is beleértve. A videó vagy a fotó nem része a projektnek, és soha nem töltődik fel."
+});

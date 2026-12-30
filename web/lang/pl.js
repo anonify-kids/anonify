@@ -543,3 +543,24 @@ Object.assign(window.TAPA_I18N.DICT["pl"], {
  "logNote": "Służą wyłącznie do naprawiania błędów. Nic nie jest wysyłane: zostają na twoim urządzeniu, chyba że je skopiujesz."
 });
 Object.assign(window.TAPA_I18N.DICT["pl"], {"simpleTapHint": "Brakuje twarzy? Stuknij ją na zdjęciu."});
+
+Object.assign(window.TAPA_I18N.DICT["pl"], {
+ "hideFromHereTxt": "Ukryj odtąd",
+ "hideFromHere": "Przestań zakrywać od tego miejsca",
+ "showFromHereTxt": "Pokaż odtąd",
+ "showFromHere": "Zakryj ponownie od tego miejsca",
+ "hiddenRangesLabelTxt": "Ukryte fragmenty",
+ "hiddenRangesLabel": "Niezakryte fragmenty",
+ "hiddenHereTxt": "Ukryte w tym miejscu",
+ "hiddenHere": "Niezakryte w tym fragmencie",
+ "hideGapTxt": "Ukryj ten fragment",
+ "hideGap": "Nie zakrywaj tego fragmentu",
+ "showGapTxt": "Pokaż ten fragment",
+ "showGap": "Zakryj ten fragment",
+ "gapStartLabelTxt": "Ukryj od (s)",
+ "gapStartLabel": "Niezakryte od (s)",
+ "gapEndLabelTxt": "Pokaż od (s)",
+ "gapEndLabel": "Zakryj ponownie od (s)",
+ "projNote": "Wszystko zapisuje się w przeglądarce lub w lokalnym pliku .json, w tym obrazy i GIF-y. Film ani zdjęcie nie są częścią projektu i nigdy nie są przesyłane.",
+ "simpleTapHint": "Brakuje twarzy? Dotknij tego miejsca na zdjęciu."
+});

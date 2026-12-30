@@ -499,3 +499,25 @@ window.TAPA_I18N.DICT["gd"] = {
   "logNote": "Chan eil iad seo ach airson mearachdan a chàradh. Cha tèid dad a chur: fanaidh iad air an inneal agad, mura dèan thu lethbhreac dhiubh thu fhèin."
 };
 Object.assign(window.TAPA_I18N.DICT["gd"], {"simpleTapHint": "Aodann a dhìth? Thoir gnogag air san dealbh."});
+
+Object.assign(window.TAPA_I18N.DICT["gd"], {
+ "hideFromHereTxt": "Falaich às a seo",
+ "hideFromHere": "Sguir den chòmhdach on a sheo",
+ "showFromHereTxt": "Seall às a seo",
+ "showFromHere": "Còmhdaich a-rithist on a sheo",
+ "hiddenRangesLabelTxt": "Earrannan falaichte",
+ "hiddenRangesLabel": "Pìosan gun chòmhdach",
+ "hiddenHereTxt": "Falaichte san earrann seo",
+ "hiddenHere": "Gun chòmhdach sa phìos seo",
+ "hideGapTxt": "Falaich an earrann seo",
+ "hideGap": "Fàg am pìos seo gun chòmhdach",
+ "showGapTxt": "Seall an earrann seo",
+ "showGap": "Còmhdaich am pìos seo",
+ "gapStartLabelTxt": "Falaich bho (s)",
+ "gapStartLabel": "Gun chòmhdach o (s)",
+ "gapEndLabelTxt": "Seall aig (s)",
+ "gapEndLabel": "Còmhdaich a-rithist aig (s)",
+ "projNote": "Thèid a h-uile càil a shàbhaladh nad bhrabhsair no ann am faidhle ionadail .json, a’ gabhail a-steach dealbhan agus GIFan. Chan eil a’ bhidio no an dealbh sa phròiseact agus cha tèid an luchdadh suas uair sam bith."
+});
+
+Object.assign(window.TAPA_I18N.DICT["gd"], {"simpleFaceHidden":"Còmhdaichte"});

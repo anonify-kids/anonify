@@ -563,3 +563,25 @@ Object.assign(window.TAPA_I18N.DICT["ga"], {
  "logNote": "Ní úsáidtear iad seo ach chun fabhtanna a dheisiú. Ní sheoltar aon rud: fanann siad ar do ghléas, mura gcóipeálann tú féin iad."
 });
 Object.assign(window.TAPA_I18N.DICT["ga"], {"simpleTapHint": "Aghaidh ar iarraidh? Tapáil í sa ghrianghraf."});
+
+Object.assign(window.TAPA_I18N.DICT["ga"], {
+ "hideFromHereTxt": "Folaigh ón áit seo",
+ "hideFromHere": "Stop an clúdach ón áit seo",
+ "showFromHereTxt": "Taispeáin ón áit seo",
+ "showFromHere": "Clúdaigh arís ón áit seo",
+ "hiddenRangesLabelTxt": "Bearnaí folaithe",
+ "hiddenRangesLabel": "Codanna gan chlúdach",
+ "hiddenHereTxt": "Folaithe sa bhearna seo",
+ "hiddenHere": "Gan chlúdach sa chuid seo",
+ "hideGapTxt": "Folaigh an bhearna seo",
+ "hideGap": "Fág an chuid seo gan chlúdach",
+ "showGapTxt": "Taispeáin an bhearna seo",
+ "showGap": "Clúdaigh an chuid seo",
+ "gapStartLabelTxt": "Folaigh ó (s)",
+ "gapStartLabel": "Gan chlúdach ó (s)",
+ "gapEndLabelTxt": "Taispeáin ag (s)",
+ "gapEndLabel": "Clúdaigh arís ag (s)",
+ "projNote": "Sábháiltear gach rud i do bhrabhsálaí nó i gcomhad áitiúil .json, íomhánna agus GIF san áireamh. Níl an físeán ná an grianghraf sa tionscadal agus ní uaslódáiltear riamh iad."
+});
+
+Object.assign(window.TAPA_I18N.DICT["ga"], {"simpleHideAll":"Clúdaigh uile","simpleFaceHidden":"Clúdaithe"});

@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["eu"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["eu"].guide.steps[2][1] = "Aurpegiren batek ihes egin dezake. Argazki batean, ukitu estaltzeko. Bideo batean, zuzendu eskuz «Aurreratua» moduan.";

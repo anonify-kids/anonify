@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["pt-BR"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["pt-BR"].guide.steps[2][1] = "Algum rosto pode escapar. Em uma foto, toque nele para cobrir. Em um vídeo, corrija à mão em “Avançado”.";

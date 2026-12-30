@@ -543,3 +543,25 @@ Object.assign(window.TAPA_I18N.DICT["ar"], {
  "logNote": "تُستخدم فقط لإصلاح الأعطال. لا يُرسل أي شيء: تبقى على جهازك ما لم تنسخها بنفسك."
 });
 Object.assign(window.TAPA_I18N.DICT["ar"], {"simpleTapHint": "هل فات وجه؟ اضغط عليه في الصورة."});
+
+Object.assign(window.TAPA_I18N.DICT["ar"], {
+ "hideFromHereTxt": "إخفاء من هنا",
+ "hideFromHere": "إيقاف التغطية من هنا",
+ "showFromHereTxt": "إظهار من هنا",
+ "showFromHere": "التغطية من جديد من هنا",
+ "hiddenRangesLabelTxt": "فترات مخفية",
+ "hiddenRangesLabel": "أجزاء غير مغطاة",
+ "hiddenHereTxt": "مخفية في هذه الفترة",
+ "hiddenHere": "غير مغطى في هذا الجزء",
+ "hideGapTxt": "إخفاء هذه الفترة",
+ "hideGap": "ترك هذا الجزء دون تغطية",
+ "showGapTxt": "إظهار هذه الفترة",
+ "showGap": "تغطية هذا الجزء",
+ "gapStartLabelTxt": "إخفاء من (ث)",
+ "gapStartLabel": "دون تغطية من (ث)",
+ "gapEndLabelTxt": "إظهار عند (ث)",
+ "gapEndLabel": "التغطية من جديد عند (ث)",
+ "projNote": "يُحفظ كل شيء في متصفحك أو في ملف ‎.json محلي بما في ذلك الصور وملفات GIF. لا يُضمَّن الفيديو أو الصورة في المشروع، ولا يُرفعان أبدًا."
+});
+
+Object.assign(window.TAPA_I18N.DICT["ar"], {"simpleHideAll":"تغطية الكل"});

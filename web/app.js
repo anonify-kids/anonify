@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.38';
+const APP_VER = '1.40';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -95,6 +95,10 @@ function escapeHtml(s) {
 const $ = (id) => document.getElementById(id);
 const I18N = window.TAPA_I18N;
 function tr(key, vars) { return I18N ? I18N.t(key, vars) : key; }
+const GAP_KEYS = ['hideFromHere', 'showFromHere', 'hiddenRangesLabel', 'hiddenHere', 'hideGap', 'showGap', 'gapStartLabel', 'gapEndLabel'];
+// En texto «Ocultar» es correcto; en las capas que tapan hay que decir si queda tapado
+const gapKey = (key, l) => (l && l.type === 'text' && GAP_KEYS.includes(key) ? key + 'Txt' : key);
+const ojoKey = (l) => (l.type === 'text' ? (l.off ? 'showLayer' : 'hideLayer') : l.type === 'voice' ? (l.off ? 'showGap' : 'hideGap') : (l.off ? 'faceCover' : 'faceUncover'));
 function layersWordForCount(n) {
   if (I18N && I18N.getLang() === 'gd' && typeof Intl !== 'undefined' && Intl.PluralRules) {
     try {
@@ -711,7 +715,7 @@ function updateLayerZoom() {
     const q = W / (zoomCropLock.W || W); sx = zoomCropLock.sx * q; sy = zoomCropLock.sy * q; sw = zoomCropLock.sw * q; sh = zoomCropLock.sh * q;
   }
   layerZoomWrap.classList.toggle('is-off', !!l && !inRange);
-  if (previewOffLabel) previewOffLabel.textContent = inHidden ? tr('hiddenHere') : tr('outOfRange');
+  if (previewOffLabel) previewOffLabel.textContent = inHidden ? tr(gapKey('hiddenHere', l)) : tr('outOfRange');
   const ctx = layerZoomCtx;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
@@ -1243,10 +1247,7 @@ function handleFaceKindSegClick(e) {
 }
 if (faceKindSeg) faceKindSeg.addEventListener('click', handleFaceKindSegClick);
 if (simpleKindSeg) simpleKindSeg.addEventListener('click', handleFaceKindSegClick);
-if (facesAllBtn) facesAllBtn.onclick = () => {
-  coverPeople(people.slice(), true);
-  if (people.some((p) => !p.sure) && faceDoubtBox) faceDoubtBox.open = true;
-};
+if (facesAllBtn) facesAllBtn.onclick = () => coverPeople(people.slice(), true);
 if (facesNoneBtn) facesNoneBtn.onclick = () => coverPeople(people.slice(), false);
 if (facesAgainBtn) facesAgainBtn.onclick = () => findPeople();
 function setFacesOpen(on) {
@@ -2103,22 +2104,20 @@ let activeAfterCardKind = null;
 let activeAfterCardMsgKey = '';
 let activeAfterCardCounted = false;
 let activeAfterCardCopied = false;
-function todayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
-}
+let afterExportCount = 0;
 function loadAfterExportState() {
-  const def = { e: 0, s: 0, c: 0, d: '' };
+  const def = { s: 0, c: 0 };
   try {
     const raw = localStorage.getItem(AFTER_EXPORT_KEY);
     if (!raw) return def;
     const obj = JSON.parse(raw);
     if (!obj || typeof obj !== 'object') return def;
-    return {
-      e: Math.max(0, Math.floor(Number(obj.e) || 0)),
-      s: Math.max(0, Math.floor(Number(obj.s) || 0)),
-      c: Math.max(0, Math.floor(Number(obj.c) || 0)),
-      d: typeof obj.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(obj.d) ? obj.d : ''
+    const clean = {
+      s: Math.min(3, Math.max(0, Math.floor(Number(obj.s) || 0))),
+      c: Math.min(3, Math.max(0, Math.floor(Number(obj.c) || 0)))
     };
+    if ('e' in obj || 'd' in obj) saveAfterExportState(clean);
+    return clean;
   } catch (e) {
     return def;
   }
@@ -2126,10 +2125,8 @@ function loadAfterExportState() {
 function saveAfterExportState(st) {
   try {
     localStorage.setItem(AFTER_EXPORT_KEY, JSON.stringify({
-      e: st.e,
-      s: st.s,
-      c: st.c,
-      d: st.d
+      s: Math.min(3, Math.max(0, Math.floor(Number(st.s) || 0))),
+      c: Math.min(3, Math.max(0, Math.floor(Number(st.c) || 0)))
     }));
   } catch (e) {}
 }
@@ -2182,23 +2179,20 @@ function recordAfterCardTouch(kind) {
   if (!kind || activeAfterCardCounted) return;
   activeAfterCardCounted = true;
   const st = loadAfterExportState();
-  if (kind === 'share') st.s += 1;
-  else if (kind === 'coffee') st.c += 1;
-  st.d = todayIsoDate();
+  if (kind === 'share') st.s = Math.min(3, st.s + 1);
+  else if (kind === 'coffee') st.c = Math.min(3, st.c + 1);
   saveAfterExportState(st);
 }
 function onExportSaved() {
   if (exportCardHandled || exportHadFaceWarn) return;
   exportCardHandled = true;
   const st = loadAfterExportState();
-  st.e += 1;
-  st.d = todayIsoDate();
-  saveAfterExportState(st);
+  afterExportCount += 1;
   if (afterCardShownSession) return;
   const canShare = st.s < 3;
-  const canCoffee = st.e >= 3 && st.c < 3;
+  const canCoffee = afterExportCount >= 3 && st.c < 3;
   let kind = null;
-  if (st.e === 1) {
+  if (afterExportCount === 1) {
     if (canShare) kind = 'share';
   } else {
     const r = Math.random();
@@ -2343,17 +2337,41 @@ function clearResult() {
     deleteOpfsFile(oldName);
   }
 }
-async function cleanupOrphanOpfsFiles() {
+const opfsLocks = new Map();
+function holdOpfsLock(name) {
+  if (!name || opfsLocks.has(name) || !navigator.locks || typeof navigator.locks.request !== 'function') return Promise.resolve();
+  return new Promise((done) => {
+    navigator.locks.request(name, () => new Promise((release) => {
+      opfsLocks.set(name, release);
+      done();
+    })).catch(() => done());
+  });
+}
+function releaseOpfsLock(name) {
+  const rel = name && opfsLocks.get(name);
+  if (rel) { opfsLocks.delete(name); rel(); }
+}
+async function cleanupOrphanOpfsFiles(forceAll) {
   try {
     if (!navigator.storage || typeof navigator.storage.getDirectory !== 'function') return;
     const dir = await navigator.storage.getDirectory();
     if (typeof dir.entries !== 'function') return;
+    const held = new Set();
+    if (!forceAll && navigator.locks && typeof navigator.locks.query === 'function') {
+      try {
+        const info = await navigator.locks.query();
+        (info && info.held || []).forEach((lk) => { if (lk && lk.name) held.add(lk.name); });
+      } catch (e) {}
+    }
     const toRemove = [];
     for await (const [name] of dir.entries()) {
       if (name && name.startsWith('anonify_out_') && name.endsWith('.mp4')) toRemove.push(name);
     }
     for (const name of toRemove) {
-      if (name !== lastOpfsFileName) { try { await dir.removeEntry(name); } catch (e) {} }
+      if (forceAll || (name !== lastOpfsFileName && !held.has(name))) {
+        try { await dir.removeEntry(name); } catch (e) {}
+        if (forceAll) releaseOpfsLock(name);
+      }
     }
   } catch (e) {}
 }
@@ -2751,10 +2769,12 @@ async function loadVideo(file) {
     renderSimpleUI();
     setProgress(tr('videoReady'), 100);
     setTimeout(() => { if (!exporting && !loading && !tracking) hideProgress(); }, 500);
-    if (uiMode === 'simple' && !layers.length) {
+    if (uiMode === 'simple') {
+      const tapa = layers.some((l) => l.type !== 'voice' && l.type !== 'text');
       setTimeout(() => {
-        if (videoLoaded && uiMode === 'simple' && !loading && !tracking && !exporting && !people.length && !layers.length) {
-          autoScan();
+        if (videoLoaded && uiMode === 'simple' && !loading && !tracking && !exporting && !people.length) {
+          if (tapa) findPeople({});
+          else autoScan();
         }
       }, 220);
     }
@@ -2910,10 +2930,12 @@ async function loadPhoto(file) {
     renderSimpleUI();
     setProgress(tr('photoReady'), 100);
     setTimeout(() => { if (!exporting && !loading && !tracking) hideProgress(); }, 450);
-    if (uiMode === 'simple' && !layers.length) {
+    if (uiMode === 'simple') {
+      const tapa = layers.some((l) => l.type !== 'voice' && l.type !== 'text');
       setTimeout(() => {
-        if (videoLoaded && isPhotoMode() && uiMode === 'simple' && !loading && !tracking && !exporting && !people.length && !layers.length) {
-          autoScan();
+        if (videoLoaded && isPhotoMode() && uiMode === 'simple' && !loading && !tracking && !exporting && !people.length) {
+          if (tapa) findPeople({});
+          else autoScan();
         }
       }, 180);
     }
@@ -6456,7 +6478,7 @@ function renderLayerList() {
       return b;
     };
     fila.append(sel,
-      boton(l.off ? ICON_EYE_OFF : ICON_EYE, l.off ? 'showLayer' : 'hideLayer', alternaCapa),
+      boton(l.off ? ICON_EYE_OFF : ICON_EYE, ojoKey(l), alternaCapa),
       boton('×', 'delete', () => removeLayer(id)));
     fila.onpointerenter = () => { const v = capa(); if (v && v.el) v.el.classList.add('is-hint'); };
     fila.onpointerleave = () => { const v = capa(); if (v && v.el) v.el.classList.remove('is-hint'); };
@@ -7290,7 +7312,7 @@ function openHoldMenu(id, x, y) {
   holdMenuOpen = true;
   holdMenu.innerHTML = '';
   const actions = [
-    [l.off ? 'showLayer' : 'hideLayer', () => { l.off = !l.off; repaintPreview(true); renderOverlays(); renderTimeline(); if (l.type === 'voice') { drawAudioWaveform(); restartPreviewAudioIfPlaying(); updateMuteHintUI(); } if (typeof openPane !== 'undefined' && openPane === 'faces') renderPeople(); pushHistory(); }]
+    [ojoKey(l), () => { l.off = !l.off; repaintPreview(true); renderOverlays(); renderTimeline(); if (l.type === 'voice') { drawAudioWaveform(); restartPreviewAudioIfPlaying(); updateMuteHintUI(); } if (typeof openPane !== 'undefined' && openPane === 'faces') renderPeople(); pushHistory(); }]
   ];
   if (videoLoaded && duration > 0 && curTime > l.start + 0.1 && curTime < l.end - 0.1) {
     actions.push(['splitLayer', () => splitLayer(id)]);
@@ -7756,6 +7778,13 @@ function renderVisRanges() {
     return;
   }
   visSection.classList.remove('hidden');
+  ['hiddenRangesLabel', 'gapStartLabel', 'gapEndLabel'].forEach((base) => {
+    const k = gapKey(base, l);
+    visSection.querySelectorAll('[data-i18n="' + base + '"], [data-i18n="' + base + 'Txt"]').forEach((el) => {
+      el.setAttribute('data-i18n', k);
+      el.textContent = tr(k);
+    });
+  });
 
   const lost = Array.isArray(l.lostRanges) ? l.lostRanges.filter((r) => r && r.length >= 2 && r[1] > r[0]) : [];
   if (lostGapsBlock && lostGapsList) {
@@ -7772,7 +7801,7 @@ function renderVisRanges() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.innerHTML = hidden ? ICON_EYE : ICON_EYE_OFF;
-      btn.title = tr(hidden ? 'showGap' : 'hideGap');
+      btn.title = tr(gapKey(hidden ? 'showGap' : 'hideGap', l));
       btn.setAttribute('aria-label', btn.title);
       btn.onclick = (e) => {
         e.stopPropagation();
@@ -7812,8 +7841,8 @@ function renderVisRanges() {
       const del = document.createElement('button');
       del.type = 'button';
       del.textContent = '×';
-      del.title = tr('showGap');
-      del.setAttribute('aria-label', tr('showGap'));
+      del.title = tr(gapKey('showGap', l));
+      del.setAttribute('aria-label', tr(gapKey('showGap', l)));
       del.onclick = (e) => {
         e.stopPropagation();
         if (exporting || tracking || loading) return;
@@ -7842,12 +7871,12 @@ function updateVisAndSplitControls(busy) {
   const inHidden = canVis && isTimeInHiddenRange(active, curTime);
   const canHideNow = canVis && (inHidden || (curTime >= active.start - 0.02 && curTime <= active.end - 0.08));
   const canGapNow = canVis && !inHidden && (active.end - active.start >= 0.15) && curTime >= active.start - 0.02 && curTime <= active.end - 0.02;
-  const key = (inHidden ? '1' : '0') + '|' + (canHideNow ? '1' : '0') + '|' + (canGapNow ? '1' : '0');
+  const key = (active ? active.type : '') + '|' + (inHidden ? '1' : '0') + '|' + (canHideNow ? '1' : '0') + '|' + (canGapNow ? '1' : '0');
   if (hideToggleBtn && key !== lastVisBtnKey) {
     lastVisBtnKey = key;
     hideToggleBtn.classList.toggle('is-active', inHidden);
     hideToggleBtn.setAttribute('aria-pressed', inHidden ? 'true' : 'false');
-    if (hideToggleLabel) hideToggleLabel.textContent = tr(inHidden ? 'showFromHere' : 'hideFromHere');
+    if (hideToggleLabel) hideToggleLabel.textContent = tr(gapKey(inHidden ? 'showFromHere' : 'hideFromHere', active));
     const svg = hideToggleBtn.querySelector('svg');
     if (svg) {
       svg.innerHTML = inHidden
@@ -9096,6 +9125,8 @@ function facePoint(f, t) {
   };
 }
 const SAME_LOOK = 0.65;
+// Las máscaras automáticas tapan un poco más que la cara, porque al moverse pueden ir algo por detrás
+const MASCARA_EXTRA = 1.15;
 let people = [];
 let scanState = 'idle';
 const medidas = (m) => (m ? { duration: m.duration, width: m.width, height: m.height } : null);
@@ -9169,7 +9200,10 @@ function sincronizaDedo() {
   });
 }
 function tapaDedo(cx, cy, anchoPx) {
-  const punto = { time: 0, x: cx, y: cy, size: clamp(44 / anchoPx, 0.03, 0.6), rot: 0 };
+  const sizes = people.filter((p) => !p.manual && p.tracks && p.tracks[0] && p.tracks[0].raw && p.tracks[0].raw[0])
+    .map((p) => p.tracks[0].raw[0].size).sort((a, b) => a - b);
+  const med = sizes.length ? (sizes.length % 2 ? sizes[(sizes.length - 1) / 2] : (sizes[sizes.length / 2 - 1] + sizes[sizes.length / 2]) / 2) : 0;
+  const punto = { time: 0, x: cx, y: cy, size: clamp(Math.max(44 / anchoPx, med * MASCARA_EXTRA), 0.03, 0.6), rot: 0 };
   const f = { cx: cx, cy: cy, fw: punto.size / 1.5, score: 1 };
   const k = { x: cx, y: cy, fw: f.fw, t: 0, missed: 0, lost: [], raw: [punto], shots: [], sure: true };
   addShot(k, photoCanvas, f, 0);
@@ -9248,7 +9282,7 @@ function matchFaces(tracks, faces, canvas, t) {
   const live = tracks.filter((k) => t - k.t <= 1.5);
   const pairs = [];
   live.forEach((k) => faces.forEach((f) => {
-    const lim = Math.max(0.04, k.fw * (1.3 + k.missed * 0.4));
+    const lim = Math.max(0.04, k.fw * (t - k.t > 0.6 ? 1.5 : 1.3 + k.missed * 0.4));
     const d = trackDist(f, k), sd = Math.abs(Math.log(f.fw / k.fw));
     if (d <= lim && sd <= 0.9) pairs.push({ k: k, f: f, c: d / lim + 0.4 * sd });
   }));
@@ -9312,14 +9346,34 @@ function lookOf(k) {
   return h.map((v) => v / tot);
 }
 
+const HUECO_MAX = 5;
+const entrePuntos = (p, q) => Math.hypot(q.x - p.x, ((q.y - p.y) * dispH) / dispW);
+// La cara vuelve enseguida y cerca de donde se perdió
+function vuelveCerca(a, b) {
+  const p = a.raw[a.raw.length - 1], q = b.raw[0], hueco = q.time - p.time;
+  return hueco > 0 && hueco <= HUECO_MAX && entrePuntos(p, q) <= Math.max(p.size, q.size) && Math.abs(Math.log(q.size / p.size)) <= 0.7;
+}
+function buscaPuentes(list) {
+  list.forEach((a) => {
+    a.puente = null;
+    let min = Infinity;
+    list.forEach((b) => {
+      if (a === b || !vuelveCerca(a, b)) return;
+      const d = entrePuntos(a.raw[a.raw.length - 1], b.raw[0]);
+      if (d < min) { min = d; a.puente = { ...b.raw[0] }; }
+    });
+  });
+}
 function groupPeople(list) {
+  buscaPuentes(list);
   const out = [];
-  list.sort((a, b) => b.raw.length - a.raw.length).forEach((k) => {
+  list.sort((a, b) => a.raw[0].time - b.raw[0].time).forEach((k) => {
     k.look = lookOf(k);
     k.kfs = buildFaceKeyframes(k.raw, k.lost);
     let best = null, bs = SAME_LOOK;
     out.forEach((p) => {
       if (p.tracks.some((q) => k.raw[0].time <= q.t + 0.1 && k.t >= q.raw[0].time - 0.1)) return;
+      if (!p.tracks.some((q) => vuelveCerca(q, k) || vuelveCerca(k, q))) return;
       const s = Math.max(...p.tracks.map((q) => q.look.reduce((m, v, i) => m + Math.min(v, k.look[i]), 0)));
       if (s > bs) { bs = s; best = p; }
     });
@@ -9583,6 +9637,10 @@ async function findPeople(opts) {
     apunta('caras a la vista tras tapar: ' + people.map((p) => p.tracks.reduce((n, k) => n + expuestos(k).length, 0)).join(', '));
     if (uiMode === 'pro') setFacesOpen(people.length > 0);
     else renderPeople();
+    if (people.some((p) => !p.sure)) {
+      if (faceDoubtBox) faceDoubtBox.open = true;
+      if (simpleDoubtBox) simpleDoubtBox.open = true;
+    }
     resetSimpleScrollTop();
     const incomplete = scanStats.total > 0 && (scanStats.missed / scanStats.total) > 0.05;
     if (!people.length) {
@@ -9590,8 +9648,6 @@ async function findPeople(opts) {
       else showStatus(tr(keep.length ? 'coverAllNone' : 'facesNone'));
     } else if (incomplete) {
       showStatus(escapeHtml(tr('reviewIncomplete', { analyzed: scanStats.analyzed, total: scanStats.total })), 'err');
-    } else if (opts.autoCoverSure) {
-      if (people.some((p) => !p.sure) && simpleDoubtBox) simpleDoubtBox.open = true;
     }
   });
   if (scanState === 'busy') scanState = 'idle';
@@ -9600,7 +9656,7 @@ async function findPeople(opts) {
 
 async function autoScan() {
   const d = pendingDraft, m = d && d.videoMeta;
-  if (m && m.width === dispW && m.height === dispH && Math.abs(m.duration - duration) < 0.05) {
+  if (!isPhotoMode() && m && m.width === dispW && m.height === dispH && Math.abs(m.duration - duration) < 0.05) {
     const n = d.layers.length;
     const c = await showChoiceDialog(tr('draftFoundText', { n: n, layersWord: layersWordForCount(n) }), 'draftDiscardBtn', 'draftRestoreBtn');
     if (c === 'ok') { draftRestoreBtn.click(); return; }
@@ -9644,7 +9700,7 @@ function coverPeople(list, on, rehacer) {
     p.tracks.forEach((k) => {
       if (trackIsCovered(k, p.id) && !(rehacer && expuestos(k).length)) return;
       const t0 = k.raw[0].time, t1 = k.t;
-      const dentro = (l) => Math.min(l.end, t1) - Math.max(l.start, t0) > (l.end - l.start) / 2;
+      const dentro = (l) => { const fin = Math.min(l.end, t1 + 0.3); return Math.min(fin, t1) - Math.max(l.start, t0) > (fin - l.start) / 2; };
       const quita = layers.filter((l) => l.person === p.id && ((l.off && l.end >= t0 && l.start <= t1) || (rehacer && dentro(l))));
       const previa = quita.find((l) => !l.off && l.type === 'censor');
       quita.forEach(dropLayer);
@@ -9660,6 +9716,17 @@ function coverPeople(list, on, rehacer) {
       }
       l.keyframes = k.kfs.map((q) => ({ time: q.time, x: q.x, y: q.y, size: q.size, rot: 0 }));
       l.lostRanges = k.lost.length ? k.lost.map((r) => r.slice()) : null;
+      if (k.puente && !isPhotoMode()) {
+        const u = k.raw[k.raw.length - 1], v = k.puente;
+        [0.25, 0.75].forEach((r) => l.keyframes.push({ time: +(u.time + (v.time - u.time) * r).toFixed(3), x: u.x + (v.x - u.x) * r, y: u.y + (v.y - u.y) * r, size: clamp((u.size + (v.size - u.size) * r) * 1.25, 0.03, 1.2), rot: 0 }));
+        l.keyframes.push({ time: v.time, x: v.x, y: v.y, size: v.size, rot: 0 });
+        l.end = +Math.min(duration, v.time).toFixed(3);
+        l.lostRanges = (l.lostRanges || []).concat([[k.t, v.time]]);
+      }
+      if (!p.manual) {
+        l.pos.size = clamp(l.pos.size * MASCARA_EXTRA, 0.03, 1.2);
+        l.keyframes.forEach((q) => { q.size = clamp(q.size * MASCARA_EXTRA, 0.03, 1.2); });
+      }
       l.person = p.id;
       setLayerKind(l, faceKind);
       if (previa && l.type === 'censor') ['censorMode', 'censorShape', 'censorStrength'].forEach((c) => { l[c] = previa[c]; });
@@ -9916,11 +9983,7 @@ if (simpleRescanBtn) simpleRescanBtn.onclick = () => findPeople({ autoCoverSure:
 if (simpleToggleAllBtn) {
   simpleToggleAllBtn.onclick = () => {
     const anyCovered = people.some((p) => personCoverState(p) !== 'none');
-    if (anyCovered) coverPeople(people.slice(), false);
-    else {
-      coverPeople(people.slice(), true);
-      if (people.some((p) => !p.sure) && simpleDoubtBox) simpleDoubtBox.open = true;
-    }
+    coverPeople(people.slice(), !anyCovered);
   };
 }
 if (simpleExportBtn) simpleExportBtn.onclick = () => { if (!renderBtn.disabled) renderBtn.click(); };
@@ -9968,7 +10031,6 @@ function renderPeople() {
   faceGridDoubt.replaceChildren(...doubt.map((p, i) => faceTile(p, sure.length + i)));
   faceDoubtBox.classList.toggle('hidden', !doubt.length);
   faceDoubtTitle.textContent = tr('facesDoubt', { n: doubt.length });
-  if (!sure.length && doubt.length) faceDoubtBox.open = true;
   renderSimpleUI();
   renderFaceBoxes();
 }
@@ -9996,7 +10058,7 @@ function renderFaceBoxes() {
     const toggle = (e) => { e.preventDefault(); e.stopPropagation(); coverPeople([p], !cov, true); };
     b.type = 'button';
     b.className = 'face-box' + (cov ? ' is-covered' : '') + (p.sure ? '' : ' is-doubt') + (p.id === caraAviso ? ' is-aviso' : '');
-    Object.assign(b.style, { left: s.x * 100 + '%', top: s.y * 100 + '%', width: s.size * 100 + '%', aspectRatio: '1 / 1.3', borderColor: col });
+    Object.assign(b.style, { left: s.x * 100 + '%', top: s.y * 100 + '%', width: (p.manual ? s.size : clamp(s.size * MASCARA_EXTRA, 0.03, 1.2)) * 100 + '%', aspectRatio: '1 / 1.3', borderColor: col });
     b.setAttribute('aria-label', tr(cov ? 'faceUncover' : 'faceCover'));
     b.onpointerdown = (e) => {
       if (e.button > 0) return;
@@ -10021,6 +10083,47 @@ function renderFaceBoxes() {
     };
     b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') toggle(e); };
     faceBoxes.appendChild(b);
+    if (showSimple && isPhotoMode() && p.manual && cov && lMan) {
+      const bar = document.createElement('div');
+      bar.className = 'dedo-size-btns';
+      const boxH = s.size * 1.3 * (dispW / dispH);
+      const topPct = s.y * 100 + boxH * 50;
+      if (topPct > 84) {
+        bar.style.top = Math.max(2, s.y * 100 - boxH * 50) + '%';
+        bar.classList.add('is-above');
+      } else {
+        bar.style.top = Math.min(98, topPct) + '%';
+      }
+      bar.style.left = clamp(s.x * 100, 14, 86) + '%';
+      const escala = (f) => {
+        if (exporting || tracking || loading) return;
+        const l = layers.find((v) => v.person === p.id && !v.off);
+        if (!l) return;
+        const next = clamp(l.pos.size * f, 0.03, 1.2);
+        const base = l.type === 'emoji' ? next / 1.35 : next;
+        l.pos.size = next;
+        l.keyframes.forEach((q) => { q.size = next; });
+        const pk = p.tracks[0];
+        pk.raw[0].size = base;
+        pk.kfs[0].size = base;
+        pk.fw = base / 1.5;
+        repaintPreview(true);
+        renderTimeline();
+        renderFaceBoxes();
+        pushHistory();
+      };
+      [['−', 0.85], ['+', 1.15]].forEach(([txt, factor]) => {
+        const sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'dedo-size-btn';
+        sb.textContent = txt;
+        sb.setAttribute('aria-label', tr('size'));
+        sb.onpointerdown = (e) => { e.stopPropagation(); };
+        sb.onclick = (e) => { e.preventDefault(); e.stopPropagation(); escala(factor); };
+        bar.appendChild(sb);
+      });
+      faceBoxes.appendChild(bar);
+    }
   });
 }
 
@@ -10338,6 +10441,7 @@ async function deleteOpfsFile(name) {
     const dir = await navigator.storage.getDirectory();
     await dir.removeEntry(name);
   } catch (e) {}
+  releaseOpfsLock(name);
 }
 
 async function openPageOpfsTarget(name) {
@@ -10557,6 +10661,7 @@ async function startLocalExport(includeAudio) {
   const t0 = performance.now();
   setProgress(tr('exportPrep'), 0);
   let result = null;
+  let opfsName = null;
   let audioFallbackMsg = '';
   apunta('exportar: audio ' + !!includeAudio + ', capas ' + layers.map((l) => l.type).join(' '));
   try {
@@ -10579,7 +10684,8 @@ async function startLocalExport(includeAudio) {
       (even(dispW) * even(dispH) * clamp(fps || 30, 15, 60) * 0.14 / 8) * Math.max(0.1, duration)
     );
     const useOpfs = (estOutBytes > 150 * 1024 * 1024 || QS.get('opfs') === '1') && !!(navigator.storage && typeof navigator.storage.getDirectory === 'function');
-    const opfsName = useOpfs ? ('anonify_out_' + Date.now() + '.mp4') : null;
+    opfsName = useOpfs ? ('anonify_out_' + Date.now() + '.mp4') : null;
+    if (opfsName) await holdOpfsLock(opfsName);
     perfMetrics.exportWorkerUsed = false;
     while (!result) {
       try {
@@ -10696,6 +10802,7 @@ async function startLocalExport(includeAudio) {
       blob = outFile;
       lastOpfsFileName = result.opfsName;
     } else {
+      if (opfsName) releaseOpfsLock(opfsName);
       blob = new Blob([result.buffer], { type: 'video/mp4' });
     }
     if (hasActiveVoice) {
@@ -10761,6 +10868,7 @@ async function startLocalExport(includeAudio) {
       if (b) b.onclick = (e) => { e.stopPropagation(); abreDiario(); };
     }
   } finally {
+    if (opfsName && lastOpfsFileName !== opfsName) releaseOpfsLock(opfsName);
     exporting = false;
     exportWasBackgrounded = false;
     wakeVisibleWait();
@@ -11188,6 +11296,7 @@ renderBtn.onclick = async () => {
   const vis = faltan.length;
   exportHadFaceWarn = vis > 0;
   if (vis && !(await confirmaCaras(faltan))) return;
+  if (layers.some((l) => !l.off && l.type === 'censor' && (l.censorMode === 'blur' || l.censorMode === 'pixel') && l.censorStrength < LOW_STRENGTH_WARN) && !(await showConfirmDialog(tr('lowStrengthWarn')))) return;
   if (isPhotoMode()) {
     const g = collectExportGaps();
     if (g.total && !(await showConfirmDialog(tr('exportGapsWarn', { n: g.total })))) return;
@@ -14007,7 +14116,7 @@ $('wipeBtn').onclick = async () => {
     try { const q = indexedDB.deleteDatabase(PROJ_DB_NAME); q.onsuccess = q.onerror = q.onblocked = ok; } catch (e) { ok(); }
   });
   lastOpfsFileName = null;
-  await cleanupOrphanOpfsFiles();
+  await cleanupOrphanOpfsFiles(true);
   try { for (const k of await caches.keys()) { if (k.startsWith('anonify-')) await caches.delete(k); } } catch (e) {}
   try { const r = await navigator.serviceWorker.getRegistration(); if (r) await r.unregister(); } catch (e) {}
   location.reload();

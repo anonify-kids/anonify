@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["ja"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["ja"].guide.steps[2][1] = "顔が見落とされることがあります。写真では、その顔をタップすると隠せます。動画では「詳細」で手動で直してください。";

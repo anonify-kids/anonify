@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["pt"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["pt"].guide.steps[2][1] = "Pode escapar alguma cara. Numa foto, toque nela para a tapar. Num vídeo, corrija à mão em «Avançado».";

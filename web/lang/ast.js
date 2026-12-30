@@ -581,3 +581,23 @@ Object.assign(window.TAPA_I18N.DICT["ast"], {
  "logNote": "Namás sirven p’arreglar fallos. Nun s’unvia nada: queden nel to preséu, sacante que los copies tú."
 });
 Object.assign(window.TAPA_I18N.DICT["ast"], {"simpleTapHint": "¿Falta una cara? Tócala na semeya."});
+
+Object.assign(window.TAPA_I18N.DICT["ast"], {
+ "hideFromHereTxt": "Anubrir dende equí",
+ "hideFromHere": "Dexar de tapar dende equí",
+ "showFromHereTxt": "Amosar dende equí",
+ "showFromHere": "Volver a tapar dende equí",
+ "hiddenRangesLabelTxt": "Tramos anubríos",
+ "hiddenRangesLabel": "Tramos ensin tapar",
+ "hiddenHereTxt": "Anubrida nesti tramu",
+ "hiddenHere": "Ensin tapar nesti tramu",
+ "hideGapTxt": "Anubrir esti tramu",
+ "hideGap": "Destapar esti tramu",
+ "showGapTxt": "Amosar esti tramu",
+ "showGap": "Tapar esti tramu",
+ "gapStartLabelTxt": "Anubrir dende (s)",
+ "gapStartLabel": "Ensin tapar dende (s)",
+ "gapEndLabelTxt": "Amosar en (s)",
+ "gapEndLabel": "Volver a tapar en (s)",
+ "projNote": "Too guárdase nel to navegador o nun ficheru llocal .json, incluyendo imáxenes y GIFs. El videu o la semeya nun s’inclúin nel proyeutu y enxamás se xuben."
+});

@@ -534,3 +534,25 @@ Object.assign(window.TAPA_I18N.DICT["en"], {
  "logNote": "These are only used to fix bugs. Nothing is sent: they stay on your device unless you copy them yourself."
 });
 Object.assign(window.TAPA_I18N.DICT["en"], {"simpleTapHint": "Missed a face? Tap it in the photo."});
+
+Object.assign(window.TAPA_I18N.DICT["en"], {
+ "hideFromHereTxt": "Hide from here",
+ "hideFromHere": "Stop covering from here",
+ "showFromHereTxt": "Show from here",
+ "showFromHere": "Cover again from here",
+ "hiddenRangesLabelTxt": "Hidden gaps",
+ "hiddenRangesLabel": "Uncovered parts",
+ "hiddenHereTxt": "Hidden in this gap",
+ "hiddenHere": "Not covered in this part",
+ "hideGapTxt": "Hide this gap",
+ "hideGap": "Uncover this part",
+ "showGapTxt": "Show this gap",
+ "showGap": "Cover this part",
+ "gapStartLabelTxt": "Hide from (s)",
+ "gapStartLabel": "Uncovered from (s)",
+ "gapEndLabelTxt": "Show at (s)",
+ "gapEndLabel": "Cover again at (s)",
+ "projNote": "Everything is saved in your browser or a local .json file, including images and GIFs. Your video or photo is not included in the project and is never uploaded.",
+ "simpleHideAll": "Cover all",
+ "simpleFaceHidden": "Covered"
+});

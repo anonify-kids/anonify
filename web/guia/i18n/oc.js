@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["oc"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["oc"].guide.steps[2][1] = "Se pòt escapar bèra cara. En ua fòto, tòca-la entà tapar-la. En un vidèo, corregís-lo a man en «Avançat».";

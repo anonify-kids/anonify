@@ -538,3 +538,23 @@ Object.assign(window.TAPA_I18N.DICT["it"], {
  "logNote": "Servono solo a risolvere eventuali errori. Non viene inviato nulla: restano sul tuo dispositivo, a meno che non li copi tu."
 });
 Object.assign(window.TAPA_I18N.DICT["it"], {"simpleTapHint": "Manca un volto? Toccalo nella foto."});
+
+Object.assign(window.TAPA_I18N.DICT["it"], {
+ "hideFromHereTxt": "Nascondi da qui",
+ "hideFromHere": "Smetti di coprire da qui",
+ "showFromHereTxt": "Mostra da qui",
+ "showFromHere": "Copri di nuovo da qui",
+ "hiddenRangesLabelTxt": "Tratti nascosti",
+ "hiddenRangesLabel": "Parti non coperte",
+ "hiddenHereTxt": "Nascosto in questo tratto",
+ "hiddenHere": "Non coperto in questa parte",
+ "hideGapTxt": "Nascondi questo tratto",
+ "hideGap": "Lascia scoperta questa parte",
+ "showGapTxt": "Mostra questo tratto",
+ "showGap": "Copri questa parte",
+ "gapStartLabelTxt": "Nascondi da (s)",
+ "gapStartLabel": "Non coperto da (s)",
+ "gapEndLabelTxt": "Mostra a (s)",
+ "gapEndLabel": "Copri di nuovo a (s)",
+ "projNote": "Tutto viene salvato nel browser o in un file locale .json, incluse immagini e GIF. Il video o la foto non sono inclusi nel progetto e non vengono mai caricati."
+});

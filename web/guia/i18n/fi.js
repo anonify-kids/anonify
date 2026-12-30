@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["fi"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["fi"].guide.steps[2][1] = "Jotkin kasvot voivat jäädä huomaamatta. Kuvassa peität ne napauttamalla. Videossa korjaa ne käsin tilassa ”Edistynyt”.";

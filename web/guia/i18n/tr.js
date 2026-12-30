@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["tr"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["tr"].guide.steps[2][1] = "Bir yüz gözden kaçabilir. Fotoğrafta kapatmak için ona dokunun. Videoda “Gelişmiş” modunda elle düzeltin.";

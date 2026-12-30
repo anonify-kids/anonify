@@ -606,3 +606,23 @@ Object.assign(window.TAPA_I18N.DICT["oc"], {
  "logNote": "Sonque servissen entà arreglar errors. Non s’envia arren: demoren en tòn dispositiu, sauvo se les còpies tu."
 });
 Object.assign(window.TAPA_I18N.DICT["oc"], {"simpleTapHint": "Manca ua cara? Tòca-la ena fòto."});
+
+Object.assign(window.TAPA_I18N.DICT["oc"], {
+ "hideFromHereTxt": "Amagar des de ací",
+ "hideFromHere": "Deishar de tapar des d’ací",
+ "showFromHereTxt": "Mostrar des de ací",
+ "showFromHere": "Tornar a tapar des d’ací",
+ "hiddenRangesLabelTxt": "Tròces amagats",
+ "hiddenRangesLabel": "Trams sense tapar",
+ "hiddenHereTxt": "Amagada en aguest tròç",
+ "hiddenHere": "Sense tapar en aguest tram",
+ "hideGapTxt": "Amagar aguest tròç",
+ "hideGap": "Destapar aguest tram",
+ "showGapTxt": "Mostrar aguest tròç",
+ "showGap": "Tapar aguest tram",
+ "gapStartLabelTxt": "Amagar des de (s)",
+ "gapStartLabel": "Sense tapar des de (s)",
+ "gapEndLabelTxt": "Mostrar en (s)",
+ "gapEndLabel": "Tornar a tapar en (s)",
+ "projNote": "Tot se sauve en tòn navegador o en un fichèr locau .json, includides imatges e GIFs. Eth vidèo o era fòto non s’includissen en projècte e non se pugen jamès."
+});

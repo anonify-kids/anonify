@@ -542,3 +542,25 @@ Object.assign(window.TAPA_I18N.DICT["da"], {
  "logNote": "Bruges kun til at rette fejl. Intet sendes: de bliver på din enhed, medmindre du selv kopierer dem."
 });
 Object.assign(window.TAPA_I18N.DICT["da"], {"simpleTapHint": "Mangler et ansigt? Tryk på det på billedet."});
+
+Object.assign(window.TAPA_I18N.DICT["da"], {
+ "hideFromHereTxt": "Skjul herfra",
+ "hideFromHere": "Stop med at dække herfra",
+ "showFromHereTxt": "Vis herfra",
+ "showFromHere": "Dæk igen herfra",
+ "hiddenRangesLabelTxt": "Skjulte dele",
+ "hiddenRangesLabel": "Udækkede stykker",
+ "hiddenHereTxt": "Skjult i dette stykke",
+ "hiddenHere": "Ikke dækket i dette stykke",
+ "hideGapTxt": "Skjul dette stykke",
+ "hideGap": "Dæk ikke dette stykke",
+ "showGapTxt": "Vis dette stykke",
+ "showGap": "Dæk dette stykke",
+ "gapStartLabelTxt": "Skjul fra (s)",
+ "gapStartLabel": "Ikke dækket fra (s)",
+ "gapEndLabelTxt": "Vis ved (s)",
+ "gapEndLabel": "Dæk igen fra (s)",
+ "projNote": "Alt gemmes i din browser eller i en lokal .json-fil, inklusive billeder og GIF’er. Videoen eller billedet er ikke med i projektet og bliver aldrig uploadet."
+});
+
+Object.assign(window.TAPA_I18N.DICT["da"], {"simpleHideAll":"Dæk alle","simpleFaceHidden":"Dækket"});

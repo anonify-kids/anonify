@@ -541,3 +541,23 @@ Object.assign(window.TAPA_I18N.DICT["de"], {
  "logNote": "Sie dienen nur zur Fehlerbehebung. Es wird nichts gesendet: Sie bleiben auf deinem Gerät, es sei denn, du kopierst sie selbst."
 });
 Object.assign(window.TAPA_I18N.DICT["de"], {"simpleTapHint": "Ein Gesicht fehlt? Tippe im Foto darauf."});
+
+Object.assign(window.TAPA_I18N.DICT["de"], {
+ "hideFromHereTxt": "Ab hier ausblenden",
+ "hideFromHere": "Ab hier nicht mehr verdecken",
+ "showFromHereTxt": "Ab hier anzeigen",
+ "showFromHere": "Ab hier wieder verdecken",
+ "hiddenRangesLabelTxt": "Ausgeblendet",
+ "hiddenRangesLabel": "Nicht verdeckte Abschnitte",
+ "hiddenHereTxt": "Hier ausgeblendet",
+ "hiddenHere": "In diesem Abschnitt nicht verdeckt",
+ "hideGapTxt": "Bereich ausblenden",
+ "hideGap": "Diesen Abschnitt nicht verdecken",
+ "showGapTxt": "Bereich anzeigen",
+ "showGap": "Diesen Abschnitt verdecken",
+ "gapStartLabelTxt": "Ausblenden ab (s)",
+ "gapStartLabel": "Nicht verdeckt ab (s)",
+ "gapEndLabelTxt": "Anzeigen ab (s)",
+ "gapEndLabel": "Wieder verdecken ab (s)",
+ "projNote": "Alles wird in deinem Browser oder einer lokalen .json-Datei gespeichert, einschließlich Bildern und GIFs. Das Video oder Foto ist nicht im Projekt enthalten und wird nie hochgeladen."
+});

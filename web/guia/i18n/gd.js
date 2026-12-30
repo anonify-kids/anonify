@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["gd"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["gd"].guide.steps[2][1] = "Faodaidh aodann a dhol seachad. Ann an dealbh, thoir gnogag air gus a chòmhdach. Ann am bhidio, càraich e le làimh ann an «Adhartach».";

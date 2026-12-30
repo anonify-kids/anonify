@@ -563,3 +563,23 @@ Object.assign(window.TAPA_I18N.DICT["he"], {
  "logNote": "משמשים רק לתיקון תקלות. שום דבר לא נשלח: הם נשארים במכשיר שלכם, אלא אם תעתיקו אותם בעצמכם."
 });
 Object.assign(window.TAPA_I18N.DICT["he"], {"simpleTapHint": "פנים חסרים? הקישו עליהם בתמונה."});
+
+Object.assign(window.TAPA_I18N.DICT["he"], {
+ "hideFromHereTxt": "הסתר מכאן",
+ "hideFromHere": "הפסקת הכיסוי מכאן",
+ "showFromHereTxt": "הצג מכאן",
+ "showFromHere": "כיסוי מחדש מכאן",
+ "hiddenRangesLabelTxt": "קטעים מוסתרים",
+ "hiddenRangesLabel": "קטעים ללא כיסוי",
+ "hiddenHereTxt": "מוסתר בקטע זה",
+ "hiddenHere": "ללא כיסוי בקטע הזה",
+ "hideGapTxt": "הסתר קטע זה",
+ "hideGap": "השארת הקטע הזה ללא כיסוי",
+ "showGapTxt": "הצג קטע זה",
+ "showGap": "כיסוי הקטע הזה",
+ "gapStartLabelTxt": "הסתר מ־ (שנ׳)",
+ "gapStartLabel": "תחילת הקטע ללא כיסוי (שנ׳)",
+ "gapEndLabelTxt": "הצג ב־ (שנ׳)",
+ "gapEndLabel": "חידוש הכיסוי (שנ׳)",
+ "projNote": "הכול נשמר בדפדפן או בקובץ .json מקומי, כולל תמונות וקובצי GIF. הסרטון או התמונה לא נכללים בפרויקט ולעולם לא מועלים."
+});

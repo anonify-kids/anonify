@@ -537,3 +537,23 @@ Object.assign(window.TAPA_I18N.DICT["ko"], {
  "logNote": "오류 수정에만 사용됩니다. 아무것도 전송되지 않으며, 직접 복사하지 않는 한 기기 안에만 남습니다."
 });
 Object.assign(window.TAPA_I18N.DICT["ko"], {"simpleTapHint": "빠진 얼굴이 있나요? 사진에서 탭하세요."});
+
+Object.assign(window.TAPA_I18N.DICT["ko"], {
+ "hideFromHereTxt": "여기서부터 숨기기",
+ "hideFromHere": "여기부터 가리지 않기",
+ "showFromHereTxt": "여기서부터 표시",
+ "showFromHere": "여기부터 다시 가리기",
+ "hiddenRangesLabelTxt": "숨긴 구간",
+ "hiddenRangesLabel": "가리지 않은 구간",
+ "hiddenHereTxt": "이 구간에서 숨김",
+ "hiddenHere": "이 구간은 가려지지 않음",
+ "hideGapTxt": "이 구간 숨기기",
+ "hideGap": "이 구간 가리지 않기",
+ "showGapTxt": "이 구간 표시",
+ "showGap": "이 구간 가리기",
+ "gapStartLabelTxt": "숨김 시작 (초)",
+ "gapStartLabel": "가리기 중단 (초)",
+ "gapEndLabelTxt": "표시 시작 (초)",
+ "gapEndLabel": "다시 가리기 (초)",
+ "projNote": "이미지와 GIF를 포함한 모든 내용이 브라우저 또는 로컬 .json 파일에 저장됩니다. 동영상이나 사진은 프로젝트에 포함되지 않으며 절대 업로드되지 않습니다."
+});

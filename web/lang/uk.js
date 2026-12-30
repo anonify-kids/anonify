@@ -544,3 +544,25 @@ Object.assign(window.TAPA_I18N.DICT["uk"], {
  "logNote": "Потрібні лише для виправлення помилок. Нічого не надсилається: вони залишаються на вашому пристрої, якщо ви самі їх не скопіюєте."
 });
 Object.assign(window.TAPA_I18N.DICT["uk"], {"simpleTapHint": "Пропущено обличчя? Торкніться його на фото."});
+
+Object.assign(window.TAPA_I18N.DICT["uk"], {
+ "hideFromHereTxt": "Сховати звідси",
+ "hideFromHere": "Припинити закривати звідси",
+ "showFromHereTxt": "Показати звідси",
+ "showFromHere": "Знову закривати звідси",
+ "hiddenRangesLabelTxt": "Приховані відрізки",
+ "hiddenRangesLabel": "Незакриті ділянки",
+ "hiddenHereTxt": "Сховано тут",
+ "hiddenHere": "Не закрито на цій ділянці",
+ "hideGapTxt": "Сховати цей відрізок",
+ "hideGap": "Не закривати цю ділянку",
+ "showGapTxt": "Показати цей відрізок",
+ "showGap": "Закрити цю ділянку",
+ "gapStartLabelTxt": "Сховати з (с)",
+ "gapStartLabel": "Не закрито з (с)",
+ "gapEndLabelTxt": "Показати з (с)",
+ "gapEndLabel": "Знову закрити з (с)",
+ "projNote": "Усе зберігається у браузері або в локальному файлі .json, включно із зображеннями та GIF. Відео або фото не входить до проєкту й ніколи нікуди не надсилається."
+});
+
+Object.assign(window.TAPA_I18N.DICT["uk"], {"simpleHideAll":"Закрити всіх","simpleFaceHidden":"Закрито"});

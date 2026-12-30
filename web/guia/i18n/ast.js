@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["ast"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["ast"].guide.steps[2][1] = "Pue escapase dalguna cara. Nuna semeya, tócala pa tapala. Nun videu, corríxilo a mano en «Avanzáu».";

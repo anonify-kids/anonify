@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["hu"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["hu"].guide.steps[2][1] = "Egy-egy arc kimaradhat. Fotón koppints rá, és eltakarja. Videón javítsd kézzel „Haladó” módban.";

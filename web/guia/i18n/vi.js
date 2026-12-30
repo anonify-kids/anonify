@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["vi"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["vi"].guide.steps[2][1] = "Có thể sót một khuôn mặt. Với ảnh, hãy chạm vào khuôn mặt đó để che. Với video, hãy sửa thủ công trong “Nâng cao”.";

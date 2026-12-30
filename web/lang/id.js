@@ -536,3 +536,23 @@ Object.assign(window.TAPA_I18N.DICT["id"], {
  "logNote": "Hanya digunakan untuk memperbaiki gangguan. Tidak ada yang dikirim: data tetap di perangkat Anda, kecuali Anda menyalinnya sendiri."
 });
 Object.assign(window.TAPA_I18N.DICT["id"], {"simpleTapHint": "Ada wajah terlewat? Ketuk di foto."});
+
+Object.assign(window.TAPA_I18N.DICT["id"], {
+ "hideFromHereTxt": "Sembunyikan dari sini",
+ "hideFromHere": "Berhenti menutupi dari sini",
+ "showFromHereTxt": "Tampilkan dari sini",
+ "showFromHere": "Tutupi lagi dari sini",
+ "hiddenRangesLabelTxt": "Bagian tersembunyi",
+ "hiddenRangesLabel": "Bagian yang tidak ditutupi",
+ "hiddenHereTxt": "Tersembunyi di sini",
+ "hiddenHere": "Tidak ditutupi di bagian ini",
+ "hideGapTxt": "Sembunyikan bagian ini",
+ "hideGap": "Jangan tutupi bagian ini",
+ "showGapTxt": "Tampilkan bagian ini",
+ "showGap": "Tutupi bagian ini",
+ "gapStartLabelTxt": "Sembunyi dari (dtk)",
+ "gapStartLabel": "Tidak ditutupi mulai (dtk)",
+ "gapEndLabelTxt": "Tampil di (dtk)",
+ "gapEndLabel": "Tutupi lagi pada (dtk)",
+ "projNote": "Semua disimpan di browser atau file .json lokal, termasuk gambar dan GIF. Video atau foto tidak disertakan dalam proyek dan tidak pernah diunggah."
+});

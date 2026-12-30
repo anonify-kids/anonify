@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.38';
+  var LANG_VER = '1.40';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },
@@ -581,6 +581,26 @@
   Object.assign(DICT.es, {
  "logTitle": "Datos técnicos",
  "logNote": "Solo sirven para arreglar fallos. No se envía nada: se quedan en tu dispositivo, a no ser que los copies tú."
+});
+
+  Object.assign(DICT.es, {
+ "hideFromHereTxt": "Ocultar desde aquí",
+ "hideFromHere": "Dejar de tapar desde aquí",
+ "showFromHereTxt": "Mostrar desde aquí",
+ "showFromHere": "Volver a tapar desde aquí",
+ "hiddenRangesLabelTxt": "Tramos ocultos",
+ "hiddenRangesLabel": "Tramos sin tapar",
+ "hiddenHereTxt": "Oculta en este tramo",
+ "hiddenHere": "Sin tapar en este tramo",
+ "hideGapTxt": "Ocultar este tramo",
+ "hideGap": "Destapar este tramo",
+ "showGapTxt": "Mostrar este tramo",
+ "showGap": "Tapar este tramo",
+ "gapStartLabelTxt": "Ocultar desde (s)",
+ "gapStartLabel": "Sin tapar desde (s)",
+ "gapEndLabelTxt": "Mostrar en (s)",
+ "gapEndLabel": "Volver a tapar en (s)",
+ "projNote": "Todo se guarda en tu navegador o en un archivo local .json, incluidas imágenes y GIFs. El vídeo o la foto no se incluyen en el proyecto y nunca se suben."
 });
 
   var EXTRA = {};

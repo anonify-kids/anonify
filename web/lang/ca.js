@@ -535,3 +535,23 @@ Object.assign(window.TAPA_I18N.DICT["ca"], {
  "logNote": "Només serveixen per arreglar errors. No s’envia res: es queden al teu dispositiu, tret que les copiïs tu."
 });
 Object.assign(window.TAPA_I18N.DICT["ca"], {"simpleTapHint": "Falta una cara? Toca-la a la foto."});
+
+Object.assign(window.TAPA_I18N.DICT["ca"], {
+ "hideFromHereTxt": "Amaga des d'aquí",
+ "hideFromHere": "Deixa de tapar des d’aquí",
+ "showFromHereTxt": "Mostra des d'aquí",
+ "showFromHere": "Torna a tapar des d’aquí",
+ "hiddenRangesLabelTxt": "Trams ocults",
+ "hiddenRangesLabel": "Trams sense tapar",
+ "hiddenHereTxt": "Oculta en aquest tram",
+ "hiddenHere": "Sense tapar en aquest tram",
+ "hideGapTxt": "Amaga aquest tram",
+ "hideGap": "Destapa aquest tram",
+ "showGapTxt": "Mostra aquest tram",
+ "showGap": "Tapa aquest tram",
+ "gapStartLabelTxt": "Amaga des de (s)",
+ "gapStartLabel": "Sense tapar des de (s)",
+ "gapEndLabelTxt": "Mostra a (s)",
+ "gapEndLabel": "Torna a tapar a (s)",
+ "projNote": "Tot es desa al teu navegador o en un fitxer local .json, incloses imatges i GIFs. El vídeo o la foto no s’inclouen en el projecte i no es pugen mai."
+});

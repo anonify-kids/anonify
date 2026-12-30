@@ -36,3 +36,5 @@ window.TAPA_DOC_PACKS["it"] = {
   ]
  }
 };
+
+window.TAPA_DOC_PACKS["it"].guide.steps[2][1] = "Qualche volto può sfuggire. In una foto, toccalo per coprirlo. In un video, correggilo a mano in «Avanzato».";
