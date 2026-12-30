@@ -561,3 +561,5 @@ Object.assign(window.TAPA_I18N.DICT["ja"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleFaceHidden":"隠し済み"});
+
+Object.assign(window.TAPA_I18N.DICT["ja"], {"timeLeft":"残り時間","timeElapsed":"経過時間"});

@@ -562,3 +562,5 @@ Object.assign(window.TAPA_I18N.DICT["ro"], {
  "gapEndLabel": "Acoperă din nou la (s)",
  "projNote": "Totul se salvează în browser sau într-un fișier local .json, inclusiv imagini și GIF-uri. Videoclipul sau fotografia nu este inclusă în proiect și nu se încarcă niciodată."
 });
+
+Object.assign(window.TAPA_I18N.DICT["ro"], {"timeLeft":"Timp rămas","timeElapsed":"Timp scurs"});

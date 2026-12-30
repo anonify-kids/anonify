@@ -527,3 +527,5 @@ Object.assign(window.TAPA_I18N.DICT["pt-BR"], {
  "gapEndLabel": "Cobrir de novo em (s)",
  "projNote": "Tudo fica salvo no seu navegador ou em um arquivo local .json, incluindo imagens e GIFs. O vídeo ou a foto não são incluídos no projeto e nunca são enviados."
 });
+
+Object.assign(window.TAPA_I18N.DICT["pt-BR"], {"timeLeft":"Tempo restante","timeElapsed":"Tempo decorrido"});

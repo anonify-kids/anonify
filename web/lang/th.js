@@ -558,3 +558,5 @@ Object.assign(window.TAPA_I18N.DICT["th"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["th"], {"projNote":"ทุกอย่างจะถูกบันทึกในเบราว์เซอร์หรือไฟล์ .json ในเครื่อง รวมทั้งรูปภาพและ GIF วิดีโอหรือรูปภาพจะไม่รวมอยู่ในโปรเจกต์และจะไม่ถูกอัปโหลด"});
+
+Object.assign(window.TAPA_I18N.DICT["th"], {"timeLeft":"เวลาที่เหลือ","timeElapsed":"เวลาที่ผ่านไป"});

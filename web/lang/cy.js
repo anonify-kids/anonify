@@ -559,3 +559,5 @@ Object.assign(window.TAPA_I18N.DICT["cy"], {
  "gapEndLabel": "Cuddio eto ar (e)",
  "projNote": "Mae popeth yn cael ei gadw yn eich porwr neu mewn ffeil .json leol, gan gynnwys delweddau a GIF. Nid yw’r fideo na’r llun yn rhan o’r prosiect, ac nid ydynt byth yn cael eu huwchlwytho."
 });
+
+Object.assign(window.TAPA_I18N.DICT["cy"], {"timeLeft":"Amser ar ôl","timeElapsed":"Amser a aeth heibio"});

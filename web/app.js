@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.40';
+const APP_VER = '1.46';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -2032,12 +2032,14 @@ function setProgress(text, pct) {
   const p = clamp(Math.round(pct), 0, 100);
   progressPct.textContent = p + '%';
   progressFill.style.width = p + '%';
+  pintaVistaExp(text, p);
 }
 function hideProgress() {
   progressWrap.classList.add('hidden');
   cancelBtn.classList.add('hidden');
   exportThumbCanvas.classList.add('hidden');
   if (progressNote) progressNote.classList.add('hidden');
+  paraCrono();
 }
 function situaAvisos() {
   const shell = document.querySelector('.shell');
@@ -8229,7 +8231,7 @@ async function isFaceModelCached() {
   if (!('caches' in window)) return false;
   try {
     const mlCache = await caches.open(ML_CACHE_NAME);
-    const matchAny = async (url) => (await mlCache.match(url)) || (await caches.match(url));
+    const matchAny = async (url) => mlCache.match(url);
     let mpReady = !!(faceDetectors.far && faceDetectors.near);
     if (!mpReady) {
       const bundleUrl = new URL('mediapipe/vision_bundle.js', location.href).href;
@@ -8270,7 +8272,7 @@ async function fetchAndCacheWithProgress(rawUrl, onBytes, fallbackMime, signal) 
   if ('caches' in window) {
     try {
       mlCache = await caches.open(ML_CACHE_NAME);
-      const cached = (await mlCache.match(url)) || (await caches.match(url));
+      const cached = await mlCache.match(url);
       if (cached) {
         if (onBytes) onBytes(0, 0, true);
         return;
@@ -8593,7 +8595,11 @@ function smoothTrackPoints(raw) {
       });
     }
   }
-  return out;
+  // Quita el temblor, pero si la cara se mueve deprisa manda la posición real
+  return out.map((p, i) => {
+    const q = raw[i], r = clamp((entrePuntos(p, q) / Math.max(0.03, q.size) - 0.03) / 0.06, 0, 1);
+    return { ...p, x: p.x + (q.x - p.x) * r, y: p.y + (q.y - p.y) * r };
+  });
 }
 
 function simplifyTrackRDP(pts, epsPos, epsSize) {
@@ -8768,6 +8774,7 @@ async function scanVideoFrames(from, to, step, progressKey, onFrame) {
           if (now - lastUi >= 80 || done >= times.length) {
             lastUi = now;
             setProgress(tr(progressKey, { cur: done, total: times.length }), 10 + (done / times.length) * 89);
+            if (progressKey !== 'facesChecking') cronoPaso(done, times.length);
             await sleep(0);
           }
           nRes = await nextPromise;
@@ -8822,6 +8829,7 @@ async function detectOnBackend(st, canvas, full, nearList, dw, dh) {
 async function runFaceJob(job) {
   closeFrameReader();
   tracking = true;
+  iniciaCrono();
   trackCancelRequested = false;
   setBusyUI(true);
   showStatus('');
@@ -8910,9 +8918,27 @@ function tolerancesFor(raw) {
   const mid = sizes[Math.floor(sizes.length / 2)] || 0.2;
   return { epsPos: Math.min(tol.epsPos, mid * 0.15), epsSize: Math.min(tol.epsSize, mid * 0.2) };
 }
+// Un tamaño suelto muy distinto de los de al lado no cuenta
+function tamanoEstable(raw) {
+  return raw.map((p) => {
+    const s = raw.filter((q) => Math.abs(q.time - p.time) <= 0.6).map((q) => q.size).sort((a, b) => a - b), m = s[s.length >> 1];
+    return { ...p, size: clamp(p.size, m * 0.8, m * 1.25) };
+  });
+}
+// Si la cara se mueve deprisa, la máscara crece un poco, como mucho un 20 %
+function creceConPrisa(pts) {
+  return pts.map((p, i) => {
+    let v = 0;
+    [pts[i - 1], pts[i + 1]].forEach((q) => {
+      const dt = q ? Math.abs(q.time - p.time) : 1;
+      if (dt < 0.35) v = Math.max(v, entrePuntos(p, q) / Math.max(0.05, dt));
+    });
+    return { ...p, size: clamp(p.size * (1 + clamp((v * 0.1) / p.size - 0.1, 0, 0.2)), 0.03, 1.2) };
+  });
+}
 function buildFaceKeyframes(raw, lost) {
   const tol = tolerancesFor(raw);
-  return simplifyTrackRDP(padLostGaps(smoothBySegments(raw), lost), tol.epsPos, tol.epsSize);
+  return simplifyTrackRDP(padLostGaps(creceConPrisa(smoothBySegments(tamanoEstable(raw))), lost), tol.epsPos, tol.epsSize);
 }
 
 async function trackActiveLayerFace() {
@@ -9321,9 +9347,10 @@ function verifyTrack(st, k, opts) {
     if (d) { hits++; sum += d.score; }
   }));
   k.confirm = n ? hits / n : 0;
+  k.nota = sum / Math.max(1, hits);
   k.sure = singleFrame
-    ? (k.confirm >= 0.4 && sum / Math.max(1, hits) >= 0.55)
-    : (k.confirm >= 0.6 && sum / Math.max(1, hits) >= 0.6 && k.raw.length >= 4);
+    ? (k.confirm >= 0.4 && k.nota >= 0.55)
+    : (k.confirm >= 0.6 && k.nota >= 0.6 && k.raw.length >= 4);
   return hits > 0;
 }
 
@@ -9383,8 +9410,9 @@ function groupPeople(list) {
   out.forEach((p, idx) => {
     if (p.colorIdx === undefined) p.colorIdx = idx;
     p.first = Math.min(...p.tracks.map((k) => k.raw[0].time));
+    p.mejor = Math.max(0, ...p.tracks.map((k) => k.confirm || 0));
   });
-  return out.sort((a, b) => b.sure - a.sure || a.first - b.first);
+  return out.sort((a, b) => b.sure - a.sure || (a.sure ? a.first - b.first : b.mejor - a.mejor || a.first - b.first));
 }
 
 function firmaCapas() {
@@ -9439,6 +9467,7 @@ function enlazaCapas() {
     });
     if (mejor) {
       mejor.person = p.id;
+      k.capa = mejor.id;
       libres.splice(libres.indexOf(mejor), 1);
     } else {
       // Tapada entre varias capas o por una que ya es de otra persona
@@ -9486,9 +9515,10 @@ async function verifyTrackBackend(st, k, opts) {
       const hits = res.hits || 0, sum = res.sum || 0, n = res.n || 0;
       perfMetrics.detectMsTotal += res.ms || 0;
       k.confirm = n ? hits / n : 0;
+      k.nota = sum / Math.max(1, hits);
       k.sure = singleFrame
-        ? (k.confirm >= 0.4 && sum / Math.max(1, hits) >= 0.55)
-        : (k.confirm >= 0.6 && sum / Math.max(1, hits) >= 0.6 && k.raw.length >= 4);
+        ? (k.confirm >= 0.4 && k.nota >= 0.55)
+        : (k.confirm >= 0.6 && k.nota >= 0.6 && k.raw.length >= 4);
       return hits > 0;
     } catch (err) {
       if (trackCancelRequested) throw new Error('__CANCEL__');
@@ -9545,6 +9575,77 @@ async function sentidoDe(st, minimo, recorre) {
   apunta('sentido: ' + s.map((v) => v.toFixed(1)).join(' / ') + ', giro ' + g * 90);
   return g;
 }
+const MINI_TOPE = 48 * 1024 * 1024;
+function creaMinis(paso) {
+  const n = Math.ceil((duration - firstTs) / paso) + 2;
+  const k = Math.min(1, 360 / Math.max(dispW, dispH), Math.sqrt(MINI_TOPE / (2 * n * dispW * dispH)));
+  const w = Math.max(2, Math.round(dispW * k)), h = Math.max(2, Math.round(dispH * k));
+  const c = makeCanvas(w, h), x = c.getContext('2d', { willReadFrequently: true }), lista = [];
+  return {
+    lista: lista,
+    guarda(src, t) {
+      x.drawImage(src, 0, 0, w, h);
+      lista.push(self.TapaSeguidor.empaqueta(x.getImageData(0, 0, w, h).data, w, h, +t.toFixed(3)));
+    },
+    cierra() { lista.length = 0; c.width = 0; c.height = 0; }
+  };
+}
+// Donde no se ve la cara, la máscara sigue a la cabeza, hacia atrás y hacia delante
+async function sigueCabezas(personas, fr) {
+  if (fr.length < 2) return;
+  const W = fr[0].w, H = fr[0].h, t0 = performance.now(), tope = measuredSlow ? 8000 : 15000;
+  const donde = new Map(fr.map((f, i) => [f.t, i])), vistas = fr.map(() => []);
+  people.forEach((p) => p.tracks.forEach((k) => k.raw.forEach((q) => {
+    const i = donde.get(q.time);
+    if (i !== undefined) vistas[i].push({ k: k, x: q.x * W, y: q.y * H, ancho: q.size * W });
+  })));
+  const tareas = [];
+  personas.forEach((p) => {
+    const mejor = Math.max(0, ...p.tracks.map((k) => k.confirm || 0));
+    p.mejor = mejor;
+    p.tracks.forEach((k) => tareas.push({ k: k, sure: !!p.sure, mejor: mejor }));
+  });
+  tareas.sort((a, b) => b.sure - a.sure || b.mejor - a.mejor || b.k.raw.length - a.k.raw.length);
+  for (const { k, mejor } of tareas) {
+    k.antes = [];
+    k.despues = [];
+    k.finAntes = k.finDespues = 'tiempo';
+    k.parAntes = k.parDespues = null;
+    k.camAntes = k.camDespues = false;
+    const seg = mejor >= 0.5 ? 30 : 10;
+    for (const dir of [-1, 1]) {
+      if (trackCancelRequested) throw new Error('__CANCEL__');
+      const q = dir < 0 ? k.raw[0] : k.raw[k.raw.length - 1], i0 = donde.get(q.time);
+      if (i0 === undefined || performance.now() - t0 > tope) continue;
+      const r = self.TapaSeguidor.sigue(fr, i0, dir, { x: q.x * W, y: q.y * H, ancho: q.size * W }, {
+        segundos: seg,
+        choca: (i, x, y, ancho) => vistas[i].some((v) => v.k !== k && Math.hypot(v.x - x, v.y - y) < ancho * 0.35),
+        tapada: (i, x, y) => vistas[i].some((v) => v.k !== k && Math.abs(v.x - x) < v.ancho * 0.5 && Math.abs(v.y - y) < v.ancho * 0.7)
+      });
+      let pts = r.puntos.map((p) => ({ time: p.t, x: clamp(p.x / W, 0, 1), y: clamp(p.y / H, 0, 1), size: clamp(q.size * 1.05 * clamp(p.ancho / (q.size * W), 0.95, 1.15), 0.03, 1.2), rot: 0 }));
+      if (dir < 0) pts.reverse();
+      if (pts.length > 2) pts = buildFaceKeyframes(pts, []);
+      // El margen de 0,3 s acompaña a la cámara
+      const borde = (dir < 0 ? pts[0] : pts[pts.length - 1]) || q, mas = [];
+      let j = donde.get(borde.time), x = borde.x * W, y = borde.y * H;
+      while (j !== undefined && fr[j + dir] && Math.abs(fr[j + dir].t - borde.time) <= 0.31) {
+        const g = self.TapaSeguidor.camara(fr[j], fr[j + dir]);
+        x += g.dx;
+        y += g.dy;
+        j += dir;
+        mas.push({ time: fr[j].t, x: clamp(x / W, 0, 1), y: clamp(y / H, 0, 1), size: borde.size, rot: 0 });
+      }
+      if (mas.some((p) => Math.abs(p.x - borde.x) + Math.abs(p.y - borde.y) > 0.04)) {
+        pts = dir < 0 ? mas.reverse().concat(pts) : pts.concat(mas);
+        k[dir < 0 ? 'camAntes' : 'camDespues'] = true;
+      }
+      if (dir < 0) { k.antes = pts; k.finAntes = r.fin; k.parAntes = r.parecido; }
+      else { k.despues = pts; k.finDespues = r.fin; k.parDespues = r.parecido; }
+      await sleep(0);
+    }
+  }
+  apunta('seguir cabezas: ' + tareas.length + ' caras en ' + Math.round(performance.now() - t0) + ' ms');
+}
 async function findPeople(opts) {
   opts = opts || {};
   const photoModeNow = isPhotoMode() && !!photoCanvas;
@@ -9556,6 +9657,9 @@ async function findPeople(opts) {
     const tracks = [];
     let scanStats = null;
     let giro = 0;
+    const paso = duration <= 30 ? 0.1 : (measuredSlow ? 0.17 : 0.14);
+    const minis = !photoModeNow ? creaMinis(paso) : null;
+    try {
     if (photoModeNow) {
       setProgress(tr('facesChecking'), 35);
       const pScale = Math.min(1, 2560 / Math.max(photoCanvas.width, photoCanvas.height));
@@ -9584,11 +9688,12 @@ async function findPeople(opts) {
     } else {
       let idx = 0;
       giro = await sentidoDe(st, 1.5, async (mira) => {
-        const paso = Math.max(0.2, (duration - firstTs) / 2);
-        await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
+        const pasoG = Math.max(0.2, (duration - firstTs) / 2);
+        await scanVideoFrames(firstTs + pasoG / 2, duration, pasoG, 'facesChecking', mira);
       });
       giroMedia = giro;
-      scanStats = await scanVideoFrames(firstTs, duration, measuredSlow ? 0.17 : 0.14, 'scanProgress', async (canvas, t) => {
+      scanStats = await scanVideoFrames(firstTs, duration, paso, 'scanProgress', async (canvas, t) => {
+        if (minis) minis.guarda(canvas, t);
         const doFull = idx++ % 2 === 0;
         let faces = doFull ? await buscaCaras(st, canvas, true, [], giro) : (measuredSlow && tracks.length > 1 ? await buscaCaras(st, canvas, 'rapido', [], giro) : []);
         if (giro && doFull) faces = mergeFaces(faces.concat(await detectOnBackend(st, canvas, 'rapido', [])));
@@ -9623,17 +9728,42 @@ async function findPeople(opts) {
     const prevKeep = people.filter((p) => personCoverState(p) !== 'none');
     const prevKeepSet = new Set(prevKeep);
     people.filter((p) => !prevKeepSet.has(p)).forEach((p) => p.tracks.forEach((k) => k.shots.forEach((s) => { if (s.c) { s.c.width = 0; s.c.height = 0; } })));
-    if (prevKeep.length) people = prevKeep.concat(groupPeople(keep.filter(isNew)));
-    else {
-      people = groupPeople(keep);
+    let nuevas;
+    if (prevKeep.length) {
+      nuevas = groupPeople(keep.filter(isNew));
+      people = prevKeep.concat(nuevas);
+    } else {
+      nuevas = groupPeople(keep);
+      people = nuevas;
       enlazaCapas();
     }
+    if (minis && nuevas.length) {
+      setProgress(tr('facesChecking'), 95);
+      await sigueCabezas(nuevas, minis.lista);
+    }
+    if (!photoModeNow) nuevas.forEach(unePistas);
     scanState = 'done';
     apunta('caras: ' + people.length + ', ' + perfMetrics.detectFrames + ' analisis, ' + (perfMetrics.detectFrames ? (perfMetrics.detectMsTotal / perfMetrics.detectFrames).toFixed(0) : '?') + ' ms cada uno, ' + (perfMetrics.facesWorkerUsed ? 'worker' : 'pagina') + ', ' + getCachedMpDelegate());
     hideProgress();
     if (opts.autoCoverSure && people.length) {
       coverPeople(people.slice(), true);
     }
+    people.forEach((p, i) => p.tracks.forEach((k) => {
+      const l = layers.find((v) => v.id === k.capa) || layers.find((v) => v.person === p.id && !v.off);
+      const tIni = k.desde !== undefined ? k.desde : (l ? l.start : null);
+      const tFin = k.hasta !== undefined ? k.hasta : (l ? l.end : null);
+      const covTxt = (tIni !== null && tFin !== null) ? (tIni.toFixed(2) + '-' + tFin.toFixed(2) + 's') : 'sin-capa';
+      const tam = l ? (l.keyframes.length ? l.keyframes : [l.pos]).map((q) => q.size) : [];
+      const tamTxt = tam.length ? ', tam ' + Math.round(Math.min(...tam) * 100) + '-' + Math.round(Math.max(...tam) * 100) + '%' : '';
+      apunta('cara ' + (i + 1) + ': ' + (p.sure ? 'segura' : 'dudosa') +
+        ', vista ' + k.raw[0].time.toFixed(2) + '-' + k.t.toFixed(2) + 's' +
+        ', ' + k.raw.length + ' pts' +
+        ', comp ' + Math.round((k.confirm || 0) * 100) + '%' +
+        ', nota ' + Math.round((k.nota || 0) * 100) + '%' +
+        ', tapada ' + covTxt + tamTxt +
+        ', finAntes ' + (k.finAntes || '-') + (k.parAntes != null ? ' (' + k.parAntes.toFixed(2) + ')' : '') +
+        ', finDespues ' + (k.finDespues || '-') + (k.parDespues != null ? ' (' + k.parDespues.toFixed(2) + ')' : ''));
+    }));
     apunta('caras a la vista tras tapar: ' + people.map((p) => p.tracks.reduce((n, k) => n + expuestos(k).length, 0)).join(', '));
     if (uiMode === 'pro') setFacesOpen(people.length > 0);
     else renderPeople();
@@ -9648,6 +9778,9 @@ async function findPeople(opts) {
       else showStatus(tr(keep.length ? 'coverAllNone' : 'facesNone'));
     } else if (incomplete) {
       showStatus(escapeHtml(tr('reviewIncomplete', { analyzed: scanStats.analyzed, total: scanStats.total })), 'err');
+    }
+    } finally {
+      if (minis) minis.cierra();
     }
   });
   if (scanState === 'busy') scanState = 'idle';
@@ -9686,6 +9819,97 @@ function setLayerKind(l, kind) {
   }
   if (!toEmoji) l.censorMode = kind;
 }
+// En los huecos junta los recorridos de la misma persona
+function unePistas(p) {
+  const ks = p.tracks.slice().sort((a, b) => a.raw[0].time - b.raw[0].time);
+  const ult = (k) => k.raw[k.raw.length - 1];
+  const atras = ks.map((k) => (k.antes || []).concat(k.raw[0]));
+  const adelante = ks.map((k) => [ult(k)].concat(k.despues || []));
+  const mezcla = (a, b, r, g) => ({ x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r, size: (a.size + (b.size - a.size) * r) * g });
+  const en = (l, t) => {
+    if (t < l[0].time - 0.001 || t > l[l.length - 1].time + 0.001) return null;
+    let i = 0;
+    while (i < l.length - 2 && l[i + 1].time < t) i++;
+    const a = l[i], b = l[i + 1] || a;
+    return mezcla(a, b, b.time > a.time ? clamp((t - a.time) / (b.time - a.time), 0, 1) : 0, 1);
+  };
+  const punto = (t, m) => ({ time: +t.toFixed(3), x: m.x, y: m.y, size: clamp(m.size, 0.03, 1.2), rot: 0 });
+  const simple = (l) => (l.length > 2 ? buildFaceKeyframes(l, []) : l);
+  for (let n = 0; n + 1 < ks.length; n++) {
+    const A = ks[n], B = ks[n + 1], t0 = ult(A).time, t1 = B.raw[0].time, medio = (t0 + t1) / 2;
+    // Cada recorrido se comprueba donde sí se vio la cara, a los dos lados del hueco
+    const pasa = (l, t, q) => {
+      const m = en(l, t);
+      return !m ? 0 : Math.hypot(m.x - q.x, ((m.y - q.y) * dispH) / dispW / 1.3) <= 0.6 * Math.max(m.size, q.size) ? 1 : -1;
+    };
+    const rutas = adelante.slice(0, n + 1).map((l) => ({ l: l, de: l[0].time }))
+      .concat(atras.slice(n + 1).map((l) => ({ l: l, de: l[l.length - 1].time })));
+    rutas.forEach((r) => {
+      const a = pasa(r.l, t0, ult(A)), b = pasa(r.l, t1, B.raw[0]);
+      r.bien = a > 0 && b > 0;
+      r.mal = a < 0 || b < 0;
+      // Un recorrido fiable se corrige para que pase justo por donde se vio la cara
+      if (r.bien) {
+        const p = en(r.l, t0), q = en(r.l, t1);
+        r.o0 = { x: ult(A).x - p.x, y: ult(A).y - p.y };
+        r.o1 = { x: B.raw[0].x - q.x, y: B.raw[0].y - q.y };
+      }
+    });
+    const fiables = rutas.filter((r) => r.bien).length;
+    const puente = A.puente && Math.abs(A.puente.time - t1) < 0.01;
+    if (!fiables && !puente && t1 - t0 > 2.6) {
+      // Nadie sabe dónde está la cabeza: se tapa 1 s a cada lado y en medio no hay capa
+      A.despues = simple(adelante[n].slice(1).filter((q) => q.time <= t0 + 1));
+      B.antes = simple(atras[n + 1].slice(0, -1).filter((q) => q.time >= t1 - 1));
+      A.finDespues = B.finAntes = 'perdida';
+      apunta('hueco ' + t0.toFixed(2) + '-' + t1.toFixed(2) + 's: ' + fiables + ' de ' + rutas.length + ' recorridos fiables, sin capa');
+      continue;
+    }
+    const mediana = (l) => l.map((q) => q.size).sort((a, b) => a - b)[l.length >> 1];
+    const sA = mediana(A.raw.slice(-5)), sB = mediana(B.raw.slice(0, 5));
+    const pasos = Math.max(2, Math.ceil((t1 - t0) / 0.1)), pts = [];
+    for (let i = 0; i <= pasos; i++) {
+      const t = t0 + ((t1 - t0) * i) / pasos;
+      // Manda el recorrido fiable y, si no, el que viene de más cerca. El que se fue a otro sitio solo vale en su mitad
+      const c = rutas.filter((r) => !r.mal || Math.abs(t - r.de) <= (t1 - t0) / 2 + 0.01)
+        .map((r) => ({ m: en(r.l, t), bien: r.bien, lejos: Math.abs(t - r.de), r: r })).filter((q) => q.m)
+        .sort((a, b) => b.bien - a.bien || a.lejos - b.lejos);
+      // El tamaño va del último visto al siguiente. El seguidor no lo cambia
+      const u = i / pasos, r = c.length ? c[0].r : null;
+      const m = r ? {
+        x: clamp(c[0].m.x + (r.bien ? r.o0.x + (r.o1.x - r.o0.x) * u : 0), 0, 1),
+        y: clamp(c[0].m.y + (r.bien ? r.o0.y + (r.o1.y - r.o0.y) * u : 0), 0, 1),
+        size: 1.15 * (sA + (sB - sA) * u)
+      } : null;
+      pts.push(!fiables && puente && i > 0 && i < pasos ? null : m && punto(t, m));
+    }
+    let ia = 0, ib = pasos;
+    while (ia < pasos && pts[ia + 1]) ia++;
+    while (ib > 0 && pts[ib - 1]) ib--;
+    let usadoPuente = false;
+    if (ia < ib && puente) {
+      for (let i = ia + 1; i < ib; i++) pts[i] = punto(t0 + ((t1 - t0) * i) / pasos, mezcla(pts[ia], pts[ib], (i - ia) / (ib - ia), 1.15));
+      ia = pasos;
+      usadoPuente = true;
+    }
+    const lleno = ia >= ib;
+    const corte = lleno ? medio : (pts[ib].time - pts[ia].time <= 0.6 ? (pts[ia].time + pts[ib].time) / 2 : null);
+    // En el relevo las dos capas comparten los mismos dos puntos: mientras coinciden, están en el mismo sitio
+    const lista = creceConPrisa(pts.filter(Boolean)), r0 = corte - 0.02, r1 = corte + 0.02;
+    const rel = corte === null ? [] : [punto(r0, en(lista, r0)), punto(r1, en(lista, r1))];
+    const deA = lleno ? pts.slice(1) : pts.slice(1, ia + 1), deB = lleno ? pts.slice(0, -1) : pts.slice(ib, -1);
+    A.despues = simple(corte === null ? deA : deA.filter((q) => q.time < r0 - 0.01)).concat(rel);
+    B.antes = rel.concat(simple(corte === null ? deB : deB.filter((q) => q.time > r1 + 0.01)));
+    if (corte !== null) {
+      A.hasta = rel[1].time;
+      B.desde = rel[0].time;
+      A.finDespues = B.finAntes = 'relevo';
+      if (!fiables && !puente) A.dudaFin = B.dudaIni = true;
+    }
+    const accion = usadoPuente ? 'puente' : (fiables ? 'sigue' : (corte !== null ? 'relevo' : 'sin capa'));
+    apunta('hueco ' + t0.toFixed(2) + '-' + t1.toFixed(2) + 's: ' + fiables + ' de ' + rutas.length + ' recorridos fiables, ' + accion);
+  }
+}
 function coverPeople(list, on, rehacer) {
   if (exporting) return;
   list.forEach((p) => {
@@ -9701,7 +9925,7 @@ function coverPeople(list, on, rehacer) {
       if (trackIsCovered(k, p.id) && !(rehacer && expuestos(k).length)) return;
       const t0 = k.raw[0].time, t1 = k.t;
       const dentro = (l) => { const fin = Math.min(l.end, t1 + 0.3); return Math.min(fin, t1) - Math.max(l.start, t0) > (fin - l.start) / 2; };
-      const quita = layers.filter((l) => l.person === p.id && ((l.off && l.end >= t0 && l.start <= t1) || (rehacer && dentro(l))));
+      const quita = layers.filter((l) => l.person === p.id && ((l.off && l.end >= t0 && l.start <= t1) || (rehacer && (l.id === k.capa || dentro(l)))));
       const previa = quita.find((l) => !l.off && l.type === 'censor');
       quita.forEach(dropLayer);
       const l = createLayer('censor', { size: k.kfs[0].size, censorAspect: 1.3, skipHistory: true, noSelect: true });
@@ -9716,17 +9940,42 @@ function coverPeople(list, on, rehacer) {
       }
       l.keyframes = k.kfs.map((q) => ({ time: q.time, x: q.x, y: q.y, size: q.size, rot: 0 }));
       l.lostRanges = k.lost.length ? k.lost.map((r) => r.slice()) : null;
-      if (k.puente && !isPhotoMode()) {
-        const u = k.raw[k.raw.length - 1], v = k.puente;
-        [0.25, 0.75].forEach((r) => l.keyframes.push({ time: +(u.time + (v.time - u.time) * r).toFixed(3), x: u.x + (v.x - u.x) * r, y: u.y + (v.y - u.y) * r, size: clamp((u.size + (v.size - u.size) * r) * 1.25, 0.03, 1.2), rot: 0 }));
-        l.keyframes.push({ time: v.time, x: v.x, y: v.y, size: v.size, rot: 0 });
-        l.end = +Math.min(duration, v.time).toFixed(3);
-        l.lostRanges = (l.lostRanges || []).concat([[k.t, v.time]]);
+      if (!isPhotoMode()) {
+        const copia = (q) => ({ time: q.time, x: q.x, y: q.y, size: q.size, rot: 0 });
+        if (k.antes && k.antes.length) {
+          l.keyframes = k.antes.map(copia).concat(l.keyframes);
+          l.start = k.camAntes ? k.antes[0].time : +Math.max(0, k.antes[0].time - 0.3).toFixed(3);
+        }
+        if (k.despues && k.despues.length) {
+          l.keyframes = l.keyframes.concat(k.despues.map(copia));
+          l.end = k.camDespues ? k.despues[k.despues.length - 1].time : +Math.min(duration, k.despues[k.despues.length - 1].time + 0.3).toFixed(3);
+        }
+      }
+      if (k.desde !== undefined) l.start = k.desde;
+      if (k.hasta !== undefined) l.end = k.hasta;
+      if (k.puente && k.hasta === undefined && !isPhotoMode()) {
+        const u = l.keyframes[l.keyframes.length - 1], v = k.puente;
+        if (u && u.time < v.time - 0.05) {
+          [0.25, 0.75].forEach((r) => l.keyframes.push({ time: +(u.time + (v.time - u.time) * r).toFixed(3), x: u.x + (v.x - u.x) * r, y: u.y + (v.y - u.y) * r, size: clamp((u.size + (v.size - u.size) * r) * 1.25, 0.03, 1.2), rot: 0 }));
+          l.keyframes.push({ time: v.time, x: v.x, y: v.y, size: v.size, rot: 0 });
+          l.end = +Math.min(duration, v.time).toFixed(3);
+          l.lostRanges = (l.lostRanges || []).concat([[u.time, v.time]]);
+        }
       }
       if (!p.manual) {
         l.pos.size = clamp(l.pos.size * MASCARA_EXTRA, 0.03, 1.2);
         l.keyframes.forEach((q) => { q.size = clamp(q.size * MASCARA_EXTRA, 0.03, 1.2); });
       }
+      const enBorde = (q) => q && (q.x - q.size * 0.6 <= 0.02 || q.x + q.size * 0.6 >= 0.98 || q.y - q.size * 0.78 <= 0.02 || q.y + q.size * 0.78 >= 0.98);
+      if (!isPhotoMode() && p.sure && l.end - l.start > 0.35) {
+        if (k.dudaFin || (!k.puente && (k.finDespues === 'perdida' || k.finDespues === 'vuelta') && !enBorde(l.keyframes[l.keyframes.length - 1]))) {
+          l.lostRanges = (l.lostRanges || []).concat([[+(l.end - 0.3).toFixed(3), l.end]]);
+        }
+        if (k.dudaIni || ((k.finAntes === 'perdida' || k.finAntes === 'vuelta') && !enBorde(l.keyframes[0]))) {
+          l.lostRanges = (l.lostRanges || []).concat([[l.start, +(l.start + 0.3).toFixed(3)]]);
+        }
+      }
+      k.capa = l.id;
       l.person = p.id;
       setLayerKind(l, faceKind);
       if (previa && l.type === 'censor') ['censorMode', 'censorShape', 'censorStrength'].forEach((c) => { l[c] = previa[c]; });
@@ -10606,6 +10855,87 @@ function setResultModalKind(kind) {
   if (resultFilenameExt) resultFilenameExt.textContent = lastResultExt;
 }
 
+var crono = { t0: 0, hist: [], pinta: 0, queda: null };
+var cronoLinea = document.createElement('div');
+cronoLinea.className = 'crono-linea hidden';
+progressNote.insertAdjacentElement('beforebegin', cronoLinea);
+var vistaExp = (function () {
+  const d = document.createElement('div');
+  d.className = 'export-view hidden';
+  d.setAttribute('role', 'dialog');
+  d.setAttribute('aria-modal', 'true');
+  d.setAttribute('aria-labelledby', 'exportViewText');
+  d.innerHTML = '<div class="ev-video"></div><div class="ev-panel" tabindex="-1"><div class="ev-fila"><span id="exportViewText"></span><b class="ev-pct"></b></div><div class="ev-barra"><i></i></div><div class="ev-tiempos"><div><span></span><b></b></div><div><span></span><b></b></div></div><p class="ev-nota"></p><button type="button" class="ev-cancelar"></button></div>';
+  document.body.appendChild(d);
+  const q = (s) => d.querySelector(s), c = d.querySelectorAll('.ev-tiempos > div');
+  q('.ev-video').appendChild(exportThumbCanvas);
+  q('.ev-cancelar').onclick = () => cancelBtn.click();
+  return { caja: d, panel: q('.ev-panel'), texto: q('#exportViewText'), pct: q('.ev-pct'), barra: q('.ev-barra i'), t1: c[0].firstChild, queda: c[0].lastChild, t2: c[1].firstChild, pasado: c[1].lastChild, nota: q('.ev-nota'), cancelar: q('.ev-cancelar'), foco: null };
+})();
+function abreVistaExp() {
+  const v = vistaExp;
+  iniciaCrono();
+  v.t1.textContent = tr('timeLeft');
+  v.t2.textContent = tr('timeElapsed');
+  v.queda.textContent = v.pasado.textContent = '…';
+  v.nota.textContent = progressNote.textContent;
+  v.cancelar.textContent = cancelBtn.textContent.trim();
+  v.foco = document.activeElement;
+  v.caja.classList.remove('hidden');
+  if (appShell) appShell.inert = true;
+  v.panel.focus({ preventScroll: true });
+}
+function cierraVistaExp() {
+  const v = vistaExp;
+  if (v.caja.classList.contains('hidden')) return;
+  v.caja.classList.add('hidden');
+  if (appShell) appShell.inert = false;
+  if (v.foco && v.foco.focus) v.foco.focus({ preventScroll: true });
+}
+function pintaVistaExp(texto, pct) {
+  if (!vistaExp || !exporting) return;
+  const p = clamp(Math.round(Number(pct) || 0), 0, 100);
+  vistaExp.texto.textContent = texto;
+  vistaExp.pct.textContent = p + '%';
+  vistaExp.barra.style.width = p + '%';
+}
+function duraTxt(s) {
+  const u = (n, unidad) => {
+    try { return new Intl.NumberFormat(document.documentElement.lang || 'es', { style: 'unit', unit: unidad, unitDisplay: 'short' }).format(n); }
+    catch (e) { return n + (unidad === 'minute' ? ' min' : ' s'); }
+  };
+  const t = Math.max(0, Math.round(s)), m = Math.floor(t / 60), r = t % 60;
+  return m ? u(m, 'minute') + (r && m < 10 ? ' ' + u(r, 'second') : '') : u(r, 'second');
+}
+function iniciaCrono() { crono = { t0: performance.now(), hist: [], pinta: 0, queda: null }; }
+function paraCrono() {
+  if (!crono) return;
+  crono.t0 = 0;
+  cronoLinea.classList.add('hidden');
+}
+// Calcula lo que falta con el ritmo de los últimos 6 segundos
+function cronoPaso(hechos, total) {
+  if (!crono || !crono.t0 || !(total > 0)) return;
+  const t = performance.now(), h = crono.hist, u = h[h.length - 1];
+  if (u && (hechos < u.n || t - u.t > 15000)) { h.length = 0; crono.queda = null; }
+  h.push({ t: t, n: hechos });
+  while (h.length > 2 && t - h[0].t > 6000) h.shift();
+  if (t - crono.pinta < 1000 && hechos < total) return;
+  const dt = (t - h[0].t) / 1000, dn = hechos - h[0].n;
+  let queda = hechos < total && dt >= 1.5 && dn > 0 ? ((total - hechos) * dt) / dn : null;
+  if (queda !== null && crono.queda !== null) queda = (queda + Math.max(0, crono.queda - (t - crono.pinta) / 1000)) / 2;
+  crono.pinta = t;
+  crono.queda = queda;
+  const r = queda === null ? '…' : '≈ ' + duraTxt(queda < 10 ? Math.max(1, Math.ceil(queda)) : queda < 60 ? Math.ceil(queda / 5) * 5 : Math.ceil(queda / 10) * 10);
+  const p = duraTxt((t - crono.t0) / 1000);
+  if (exporting) {
+    vistaExp.queda.textContent = r;
+    vistaExp.pasado.textContent = p;
+  } else {
+    cronoLinea.textContent = tr('timeLeft') + ': ' + r + ' · ' + tr('timeElapsed') + ': ' + p;
+    cronoLinea.classList.remove('hidden');
+  }
+}
 async function startLocalExport(includeAudio) {
   markExportStart();
   if (!videoLoaded || !videoFile || exporting || tracking) return;
@@ -10632,10 +10962,9 @@ async function startLocalExport(includeAudio) {
   if (isHiResActive) restoreBasePreviewRes();
   layerZoomCanvas.width = 1;
   layerZoomCanvas.height = 1;
-  const thumbH = 84;
-  const thumbAr = (dispW > 0 && dispH > 0) ? (dispW / dispH) : (16 / 9);
-  exportThumbCanvas.width = clamp(Math.round(thumbH * thumbAr), 44, 148);
-  exportThumbCanvas.height = thumbH;
+  const kv = Math.min(1, 640 / Math.max(dispW, dispH));
+  exportThumbCanvas.width = Math.max(2, Math.round(dispW * kv));
+  exportThumbCanvas.height = Math.max(2, Math.round(dispH * kv));
   exportThumbCtx.fillStyle = '#000';
   exportThumbCtx.fillRect(0, 0, exportThumbCanvas.width, exportThumbCanvas.height);
   exportThumbCanvas.classList.remove('hidden');
@@ -10643,6 +10972,7 @@ async function startLocalExport(includeAudio) {
 
   let frames = 0;
   let lastUi = 0;
+  let lastThumb = 0;
   const totalFrames = Math.max(1, frameCount);
   const onFrame = (ts, srcCanvas) => {
     frames++;
@@ -10653,17 +10983,22 @@ async function startLocalExport(includeAudio) {
     const pctTime = duration > 0 ? (ts / duration) * 100 : 0;
     const pct = Math.min(99, Math.max(pctFrames, pctTime * 0.98));
     setProgress(tr('exportFrameProgress', { cur: Math.min(frames, totalFrames), total: totalFrames }), pct);
-    if (srcCanvas) {
+    cronoPaso(Math.min(frames, totalFrames), totalFrames);
+    if (srcCanvas && (now - lastThumb >= 350 || frames >= totalFrames)) {
+      lastThumb = now;
       try { exportThumbCtx.drawImage(srcCanvas, 0, 0, exportThumbCanvas.width, exportThumbCanvas.height); } catch (e) {}
     }
   };
 
+  abreVistaExp();
   const t0 = performance.now();
   setProgress(tr('exportPrep'), 0);
   let result = null;
   let opfsName = null;
   let audioFallbackMsg = '';
   apunta('exportar: audio ' + !!includeAudio + ', capas ' + layers.map((l) => l.type).join(' '));
+  const tapan = layers.filter((l) => !l.off && l.type !== 'voice' && l.type !== 'text');
+  apunta('exportar: mascaras por fotograma ' + (tapan.reduce((s, l) => s + Math.max(0, Math.min(l.end, duration) - l.start), 0) / duration).toFixed(1) + ', codificador ' + (modoDeco === 'prefer-software' ? 'software' : 'chip'));
   try {
     let bgRetries = 0;
     let hwPref = modoDeco === 'prefer-software' ? 'prefer-software' : null;
@@ -10701,6 +11036,7 @@ async function startLocalExport(includeAudio) {
             onProgress(m) {
               frames = m.frames;
               setProgress(tr('exportFrameProgress', { cur: Math.min(frames, totalFrames), total: totalFrames }), m.pct);
+              cronoPaso(Math.min(frames, totalFrames), totalFrames);
               if (m.thumb) {
                 try { exportThumbCtx.drawImage(m.thumb, 0, 0, exportThumbCanvas.width, exportThumbCanvas.height); } catch (e) {}
                 try { m.thumb.close(); } catch (e) {}
@@ -10846,6 +11182,7 @@ async function startLocalExport(includeAudio) {
     lastResultHistSig = exportSig;
     syncResultStaleUI();
     renderResultMetaBox();
+    cierraVistaExp();
     openModalA11y(resultBox, downloadLink);
     hideProgress();
     const notes = (result.notes || []).map(formatExportNote);
@@ -10868,6 +11205,7 @@ async function startLocalExport(includeAudio) {
       if (b) b.onclick = (e) => { e.stopPropagation(); abreDiario(); };
     }
   } finally {
+    cierraVistaExp();
     if (opfsName && lastOpfsFileName !== opfsName) releaseOpfsLock(opfsName);
     exporting = false;
     exportWasBackgrounded = false;
@@ -11027,6 +11365,7 @@ async function exportPhotoAnimatedMp4(loops) {
   setProgress(tr('exportPrep'), 0);
   if (progressNote) progressNote.classList.remove('hidden');
   await requestWakeLock();
+  abreVistaExp();
   const t0 = performance.now();
   let expLayers = [];
   try {
@@ -11043,10 +11382,11 @@ async function exportPhotoAnimatedMp4(loops) {
       lastUi = now;
       const pct = Math.min(99, Math.round((count / Math.max(1, total)) * 100));
       setProgress(tr('exportFrameProgress', { cur: count, total: total }), pct);
+      cronoPaso(count, total);
       if (c && exportThumbCanvas) {
         exportThumbCanvas.classList.remove('hidden');
         try {
-          const s = Math.min(64 / c.width, 64 / c.height);
+          const s = Math.min(1, 640 / c.width, 640 / c.height);
           const tw = Math.max(2, Math.round(c.width * s));
           const th = Math.max(2, Math.round(c.height * s));
           exportThumbCanvas.width = tw;
@@ -11104,6 +11444,7 @@ async function exportPhotoAnimatedMp4(loops) {
     lastResultHistSig = exportSig;
     syncResultStaleUI();
     renderResultMetaBox();
+    cierraVistaExp();
     openModalA11y(resultBox, downloadLink);
     hideProgress();
     showStatus('');
@@ -11113,6 +11454,7 @@ async function exportPhotoAnimatedMp4(loops) {
     if (cancelRequested || (err && err.canceled) || (MB.ConversionCanceledError && err instanceof MB.ConversionCanceledError)) showStatus(tr('exportCancelled'));
     else showStatus(escapeHtml(tr('exportErr', { msg: formatExportError(err) })), 'err');
   } finally {
+    cierraVistaExp();
     expLayers.forEach((item) => {
       if ((item.type === 'emoji' || item.type === 'text') && item.media && item.media.source) {
         item.media.source.width = 0; item.media.source.height = 0;
@@ -12468,10 +12810,15 @@ function closeSettingsModalFn() {
 }
 
 settingsBtn.onclick = openSettingsModal;
+let cachesActivas = '?';
+async function leeCaches() {
+  try { if (window.caches) cachesActivas = (await caches.keys()).join(', ') || 'ninguna'; } catch (e) { cachesActivas = 'error'; }
+}
+leeCaches();
 function textoDiario() {
   const n = navigator, m = getMetricsSummary();
   delete m.voiceRanges;
-  let t = ['Anonify ' + APP_VER + ' (' + location.hostname + ')', n.userAgent,
+  let t = ['Anonify ' + APP_VER + ' (' + location.hostname + ')', 'cache ' + cachesActivas, n.userAgent,
     'nucleos ' + (n.hardwareConcurrency || '?') + ', memoria ' + (n.deviceMemory || '?') + ' GB, pantalla ' + screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1),
     'lento ' + measuredSlow + ', instalada ' + window.matchMedia('(display-mode: standalone)').matches + ', modo ' + uiMode,
     JSON.stringify(m), ''].concat(diario).join('\n');
@@ -12480,9 +12827,12 @@ function textoDiario() {
 }
 function copiaDiario() {
   const bien = () => showStatus(tr('metricsCopied'), 'ok');
-  try { navigator.clipboard.writeText(textoDiario()).then(bien, () => abreDiario()); } catch (e) { abreDiario(); }
+  leeCaches().then(() => {
+    try { navigator.clipboard.writeText(textoDiario()).then(bien, () => abreDiario()); } catch (e) { abreDiario(); }
+  });
 }
-function abreDiario() {
+async function abreDiario() {
+  await leeCaches();
   const pre = document.createElement('pre');
   pre.className = 'diario';
   pre.textContent = textoDiario();
@@ -12538,7 +12888,7 @@ async function startFaceModelPrecache() {
       ];
       for (const [u, pct] of aacFiles) {
         const absUrl = new URL(u, location.href).href;
-        const hit = (await mlCache.match(absUrl)) || (await caches.match(absUrl));
+        const hit = await mlCache.match(absUrl);
         if (!hit) {
           const resp = await fetch(absUrl);
           if (!resp || !resp.ok) throw new Error('AAC precache failed: ' + u);
@@ -14111,14 +14461,25 @@ $('wipeBtn').onclick = async () => {
   if (loading || exporting || tracking) return;
   closeSettingsModalFn();
   if (!(await showConfirmDialog(tr('wipeConfirm')))) return;
-  try { Object.keys(localStorage).forEach((k) => { if (k.startsWith('anonify_')) localStorage.removeItem(k); }); } catch (e) {}
-  await new Promise((ok) => {
-    try { const q = indexedDB.deleteDatabase(PROJ_DB_NAME); q.onsuccess = q.onerror = q.onblocked = ok; } catch (e) { ok(); }
-  });
+  clearTimeout(autoDraftTimer);
+  autoDraftTimer = null;
+  try { localStorage.clear(); } catch (e) {}
+  try { sessionStorage.clear(); } catch (e) {}
+  const dbs = new Set([PROJ_DB_NAME]);
+  try {
+    if (indexedDB.databases) {
+      for (const d of await indexedDB.databases()) if (d && d.name) dbs.add(d.name);
+    }
+  } catch (e) {}
+  for (const name of dbs) {
+    await new Promise((ok) => {
+      try { const q = indexedDB.deleteDatabase(name); q.onsuccess = q.onerror = q.onblocked = ok; } catch (e) { ok(); }
+    });
+  }
   lastOpfsFileName = null;
   await cleanupOrphanOpfsFiles(true);
-  try { for (const k of await caches.keys()) { if (k.startsWith('anonify-')) await caches.delete(k); } } catch (e) {}
-  try { const r = await navigator.serviceWorker.getRegistration(); if (r) await r.unregister(); } catch (e) {}
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) {}
+  try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
   location.reload();
 };
 applyTheme();

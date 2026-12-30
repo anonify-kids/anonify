@@ -567,3 +567,5 @@ Object.assign(window.TAPA_I18N.DICT["hi"], {
  "gapEndLabel": "फिर से ढकना (से.)",
  "projNote": "इमेज और GIF सहित सब कुछ आपके ब्राउज़र या लोकल .json फ़ाइल में सहेजा जाता है। वीडियो या फ़ोटो प्रोजेक्ट में शामिल नहीं होते और कभी अपलोड नहीं होते।"
 });
+
+Object.assign(window.TAPA_I18N.DICT["hi"], {"timeLeft":"बचा हुआ समय","timeElapsed":"बीता हुआ समय"});

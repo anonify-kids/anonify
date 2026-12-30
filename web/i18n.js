@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.40';
+  var LANG_VER = '1.46';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },
@@ -602,6 +602,8 @@
  "gapEndLabel": "Volver a tapar en (s)",
  "projNote": "Todo se guarda en tu navegador o en un archivo local .json, incluidas imágenes y GIFs. El vídeo o la foto no se incluyen en el proyecto y nunca se suben."
 });
+
+  Object.assign(DICT.es, {"timeLeft":"Tiempo restante","timeElapsed":"Tiempo transcurrido"});
 
   var EXTRA = {};
 

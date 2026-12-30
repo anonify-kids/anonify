@@ -562,3 +562,5 @@ Object.assign(window.TAPA_I18N.DICT["nl"], {
  "gapEndLabel": "Weer afdekken vanaf (s)",
  "projNote": "Alles wordt opgeslagen in je browser of een lokaal .json-bestand, inclusief afbeeldingen en GIF’s. De video of foto zit niet in het project en wordt nooit geüpload."
 });
+
+Object.assign(window.TAPA_I18N.DICT["nl"], {"timeLeft":"Resterende tijd","timeElapsed":"Verstreken tijd"});

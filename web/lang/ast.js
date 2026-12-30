@@ -601,3 +601,5 @@ Object.assign(window.TAPA_I18N.DICT["ast"], {
  "gapEndLabel": "Volver a tapar en (s)",
  "projNote": "Too guárdase nel to navegador o nun ficheru llocal .json, incluyendo imáxenes y GIFs. El videu o la semeya nun s’inclúin nel proyeutu y enxamás se xuben."
 });
+
+Object.assign(window.TAPA_I18N.DICT["ast"], {"timeLeft":"Tiempu que queda","timeElapsed":"Tiempu pasáu"});

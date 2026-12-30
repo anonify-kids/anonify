@@ -572,3 +572,5 @@ Object.assign(window.TAPA_I18N.DICT["el"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["el"], {"simpleFaceHidden":"Καλυμμένο"});
+
+Object.assign(window.TAPA_I18N.DICT["el"], {"timeLeft":"Χρόνος που απομένει","timeElapsed":"Χρόνος που πέρασε"});

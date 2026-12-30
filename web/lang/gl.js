@@ -573,3 +573,5 @@ Object.assign(window.TAPA_I18N.DICT["gl"], {
  "gapEndLabel": "Volver tapar en (s)",
  "projNote": "Todo se garda no teu navegador ou nun arquivo local .json, incluídas imaxes e GIFs. O vídeo ou a foto non se inclúen no proxecto e nunca se soben."
 });
+
+Object.assign(window.TAPA_I18N.DICT["gl"], {"timeLeft":"Tempo restante","timeElapsed":"Tempo transcorrido"});

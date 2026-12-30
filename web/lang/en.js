@@ -556,3 +556,5 @@ Object.assign(window.TAPA_I18N.DICT["en"], {
  "simpleHideAll": "Cover all",
  "simpleFaceHidden": "Covered"
 });
+
+Object.assign(window.TAPA_I18N.DICT["en"], {"timeLeft":"Time left","timeElapsed":"Time elapsed"});

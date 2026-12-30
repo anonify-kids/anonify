@@ -564,3 +564,5 @@ Object.assign(window.TAPA_I18N.DICT["da"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["da"], {"simpleHideAll":"Dæk alle","simpleFaceHidden":"Dækket"});
+
+Object.assign(window.TAPA_I18N.DICT["da"], {"timeLeft":"Tid tilbage","timeElapsed":"Tid gået"});

@@ -566,3 +566,5 @@ Object.assign(window.TAPA_I18N.DICT["sv"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["sv"], {"simpleHideAll":"Täck alla","simpleFaceHidden":"Täckt"});
+
+Object.assign(window.TAPA_I18N.DICT["sv"], {"timeLeft":"Tid kvar","timeElapsed":"Förfluten tid"});

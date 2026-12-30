@@ -1,5 +1,5 @@
 /* Copyright 2026 Adolfo Mallenco. PolyForm Strict 1.0.0, ver LICENSE. */
-const CACHE_NAME = 'anonify-local-v1.40';
+const CACHE_NAME = 'anonify-local-v1.46';
 const ROOT_PATH = new URL('./', self.location.href).pathname;
 const ML_CACHE_NAME = 'anonify-ml-v1';
 const ASSETS = [
@@ -13,6 +13,7 @@ const ASSETS = [
   './frames.worker.js',
   './export.worker.js',
   './faces.worker.js',
+  './seguidor.js',
   './i18n.js',
   './app.js',
   './gif-decoder.js',
@@ -158,7 +159,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k.startsWith('anonify-') && k !== CACHE_NAME && k !== ML_CACHE_NAME).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => (k.startsWith('anonify-') || k.startsWith('tapacaras-')) && k !== CACHE_NAME && k !== ML_CACHE_NAME).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

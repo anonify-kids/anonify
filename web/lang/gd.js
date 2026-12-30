@@ -521,3 +521,5 @@ Object.assign(window.TAPA_I18N.DICT["gd"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["gd"], {"simpleFaceHidden":"Còmhdaichte"});
+
+Object.assign(window.TAPA_I18N.DICT["gd"], {"timeLeft":"Ùine air fhàgail","timeElapsed":"Ùine a chaidh seachad"});

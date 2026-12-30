@@ -583,3 +583,5 @@ Object.assign(window.TAPA_I18N.DICT["he"], {
  "gapEndLabel": "חידוש הכיסוי (שנ׳)",
  "projNote": "הכול נשמר בדפדפן או בקובץ .json מקומי, כולל תמונות וקובצי GIF. הסרטון או התמונה לא נכללים בפרויקט ולעולם לא מועלים."
 });
+
+Object.assign(window.TAPA_I18N.DICT["he"], {"timeLeft":"זמן שנותר","timeElapsed":"זמן שעבר"});

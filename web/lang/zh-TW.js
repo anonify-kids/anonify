@@ -575,3 +575,5 @@ Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"projNote":"所有內容（包含圖片與 GIF）都儲存在瀏覽器或本機 .json 檔案中。影片或照片不包含在專案中，也絕不會上傳。"});
+
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"timeLeft":"剩餘時間","timeElapsed":"已用時間"});

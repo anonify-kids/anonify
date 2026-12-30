@@ -556,3 +556,5 @@ Object.assign(window.TAPA_I18N.DICT["id"], {
  "gapEndLabel": "Tutupi lagi pada (dtk)",
  "projNote": "Semua disimpan di browser atau file .json lokal, termasuk gambar dan GIF. Video atau foto tidak disertakan dalam proyek dan tidak pernah diunggah."
 });
+
+Object.assign(window.TAPA_I18N.DICT["id"], {"timeLeft":"Sisa waktu","timeElapsed":"Waktu berjalan"});

@@ -562,3 +562,5 @@ Object.assign(window.TAPA_I18N.DICT["ru"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ru"], {"simpleHideAll":"Закрыть всех","simpleFaceHidden":"Закрыто"});
+
+Object.assign(window.TAPA_I18N.DICT["ru"], {"timeLeft":"Осталось","timeElapsed":"Прошло"});

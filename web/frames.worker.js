@@ -4,7 +4,7 @@ try {
 } catch (e) {}
 importScripts('mediabunny.min.js');
 const MB = self.Mediabunny;
-const WORKER_VER = '1.40';
+const WORKER_VER = '1.46';
 let track = null;
 let input = null;
 const sinks = {};

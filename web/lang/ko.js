@@ -557,3 +557,5 @@ Object.assign(window.TAPA_I18N.DICT["ko"], {
  "gapEndLabel": "다시 가리기 (초)",
  "projNote": "이미지와 GIF를 포함한 모든 내용이 브라우저 또는 로컬 .json 파일에 저장됩니다. 동영상이나 사진은 프로젝트에 포함되지 않으며 절대 업로드되지 않습니다."
 });
+
+Object.assign(window.TAPA_I18N.DICT["ko"], {"timeLeft":"남은 시간","timeElapsed":"경과 시간"});

@@ -566,3 +566,5 @@ Object.assign(window.TAPA_I18N.DICT["eu"], {
  "gapEndLabel": "Estali berriro noiz (s)",
  "projNote": "Dena zure nabigatzailean edo tokiko .json fitxategi batean gordetzen da, irudiak eta GIFak barne. Bideoa edo argazkia ez da proiektuan sartzen, eta ez da inoiz igotzen."
 });
+
+Object.assign(window.TAPA_I18N.DICT["eu"], {"timeLeft":"Geratzen den denbora","timeElapsed":"Igarotako denbora"});

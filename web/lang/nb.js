@@ -562,3 +562,5 @@ Object.assign(window.TAPA_I18N.DICT["nb"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["nb"], {"simpleHideAll":"Dekk alle","simpleFaceHidden":"Dekket"});
+
+Object.assign(window.TAPA_I18N.DICT["nb"], {"timeLeft":"Tid igjen","timeElapsed":"Tid brukt"});

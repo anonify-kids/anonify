@@ -569,3 +569,5 @@ Object.assign(window.TAPA_I18N.DICT["fi"], {
  "projNote": "Kaikki tallennetaan selaimeesi tai paikalliseen .json-tiedostoon, mukaan lukien kuvat ja GIF-animaatiot. Video tai kuva ei sisälly projektiin, eikä sitä lähetetä minnekään.",
  "simpleTapHint": "Puuttuuko kasvoja? Napauta niitä kuvassa."
 });
+
+Object.assign(window.TAPA_I18N.DICT["fi"], {"timeLeft":"Aikaa jäljellä","timeElapsed":"Aikaa kulunut"});

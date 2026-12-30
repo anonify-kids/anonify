@@ -8,7 +8,7 @@ const MB = self.Mediabunny;
 const Comp = self.TapaCompositor;
 const VoiceFx = self.TapaVoiceFx;
 const Exp = self.TapaExporter;
-const WORKER_VER = '1.40';
+const WORKER_VER = '1.46';
 let aacEncLoaded = false;
 async function ensureAacEncoder() {
   if (!aacEncLoaded) {
@@ -132,6 +132,7 @@ self.onmessage = async (e) => {
   let opfsTarget = null;
   let completed = false;
   let lastUi = 0;
+  let lastThumb = 0;
   const totalFrames = Math.max(1, m.totalFrames || 1);
   const dur = m.duration || 0;
   const tw = Math.max(2, m.thumbW || 84);
@@ -173,7 +174,8 @@ self.onmessage = async (e) => {
         const pctTime = dur > 0 ? (ts / dur) * 100 : 0;
         const pct = Math.min(99, Math.max(pctFrames, pctTime * 0.98));
         let thumb = null;
-        if (thumbCtx && srcCanvas) {
+        if (thumbCtx && srcCanvas && (now - lastThumb >= 350 || frames >= totalFrames)) {
+          lastThumb = now;
           try {
             thumbCtx.drawImage(srcCanvas, 0, 0, tw, th);
             thumb = thumbCanvas.transferToImageBitmap();

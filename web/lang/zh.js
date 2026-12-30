@@ -562,3 +562,5 @@ Object.assign(window.TAPA_I18N.DICT["zh"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["zh"], {"projNote":"所有内容（包括图片和 GIF）都保存在浏览器或本地 .json 文件中。视频或照片不包含在项目中，也绝不会上传。"});
+
+Object.assign(window.TAPA_I18N.DICT["zh"], {"timeLeft":"剩余时间","timeElapsed":"已用时间"});

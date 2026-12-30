@@ -567,3 +567,5 @@ Object.assign(window.TAPA_I18N.DICT["cs"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleHideAll":"Zakrýt vše"});
+
+Object.assign(window.TAPA_I18N.DICT["cs"], {"timeLeft":"Zbývající čas","timeElapsed":"Uplynulý čas"});

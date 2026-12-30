@@ -626,3 +626,5 @@ Object.assign(window.TAPA_I18N.DICT["oc"], {
  "gapEndLabel": "Tornar a tapar en (s)",
  "projNote": "Tot se sauve en tòn navegador o en un fichèr locau .json, includides imatges e GIFs. Eth vidèo o era fòto non s’includissen en projècte e non se pugen jamès."
 });
+
+Object.assign(window.TAPA_I18N.DICT["oc"], {"timeLeft":"Temps restant","timeElapsed":"Temps passat"});

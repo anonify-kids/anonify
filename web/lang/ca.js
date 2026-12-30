@@ -555,3 +555,5 @@ Object.assign(window.TAPA_I18N.DICT["ca"], {
  "gapEndLabel": "Torna a tapar a (s)",
  "projNote": "Tot es desa al teu navegador o en un fitxer local .json, incloses imatges i GIFs. El vídeo o la foto no s’inclouen en el projecte i no es pugen mai."
 });
+
+Object.assign(window.TAPA_I18N.DICT["ca"], {"timeLeft":"Temps restant","timeElapsed":"Temps transcorregut"});

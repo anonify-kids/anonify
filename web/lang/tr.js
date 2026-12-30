@@ -566,3 +566,5 @@ Object.assign(window.TAPA_I18N.DICT["tr"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["tr"], {"simpleHideAll":"Tümünü kapat","simpleFaceHidden":"Kapalı","gapStartLabel":"Kapatmayı bırak (s)"});
+
+Object.assign(window.TAPA_I18N.DICT["tr"], {"timeLeft":"Kalan süre","timeElapsed":"Geçen süre"});

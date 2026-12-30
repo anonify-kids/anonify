@@ -32,6 +32,9 @@
     return null;
   }
 
+  // Si el vídeo solo está girado, no lo pases por otro lienzo: drawWithFit ya aplica el giro al pintar
+  const soloGiro = (s, o) => (s.displayWidth === o.width && s.displayHeight === o.height ? s.clone() : null);
+
   async function runConversion(MB, Comp, opts) {
     const file = opts.file;
     const dispW = opts.dispW;
@@ -49,6 +52,7 @@
     const wantVoiceProcess = voiceLayers.length > 0;
 
     const inp = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
+    if (typeof MB.registerVideoSampleTransformer === 'function') MB.registerVideoSampleTransformer(soloGiro);
     const useStream = !!(opfsTarget && opfsTarget.writable && typeof MB.StreamTarget === 'function');
     const format = useStream
       ? new MB.Mp4OutputFormat({ fastStart: false })
@@ -60,7 +64,7 @@
     const notes = [];
     let canvas = null;
     let frames = 0;
-    let drawMs = 0, layersMs = 0, thumbMs = 0;
+    let drawMs = 0, layersMs = 0, thumbMs = 0, pasoMs = 0;
     const execT0 = performance.now();
 
     const sourceOf = (l, t) => {
@@ -74,6 +78,7 @@
     try {
       const vt = await inp.getPrimaryVideoTrack();
       if (!vt) throw new ExportError('errNoVideoTrack');
+      const giro = await vt.getRotation();
       if (voiceLayers.length) {
         const finVideo = await vt.computeDuration();
         voiceLayers.forEach((l) => { if (l.end >= finVideo - 0.05) l.end = 1e6; });
@@ -174,7 +179,10 @@
                 onFrame(tIn, canvas, frames);
                 thumbMs += performance.now() - t2;
               }
-              return canvas;
+              const t3 = performance.now();
+              const sale = new MB.VideoSample(canvas, { timestamp: sample.timestamp, duration: sample.duration });
+              pasoMs += performance.now() - t3;
+              return sale;
             }
           };
         },
@@ -242,6 +250,8 @@
         drawMs: +drawMs.toFixed(1),
         layersMs: +layersMs.toFixed(1),
         thumbMs: +thumbMs.toFixed(1),
+        pasoMs: +pasoMs.toFixed(1),
+        giro: giro,
         frames: frames
       };
 

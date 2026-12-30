@@ -585,3 +585,5 @@ Object.assign(window.TAPA_I18N.DICT["ga"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ga"], {"simpleHideAll":"Clúdaigh uile","simpleFaceHidden":"Clúdaithe"});
+
+Object.assign(window.TAPA_I18N.DICT["ga"], {"timeLeft":"Am fágtha","timeElapsed":"Am caite"});

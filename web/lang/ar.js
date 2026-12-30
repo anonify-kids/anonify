@@ -565,3 +565,5 @@ Object.assign(window.TAPA_I18N.DICT["ar"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ar"], {"simpleHideAll":"تغطية الكل"});
+
+Object.assign(window.TAPA_I18N.DICT["ar"], {"timeLeft":"الوقت المتبقي","timeElapsed":"الوقت المنقضي"});

@@ -558,3 +558,5 @@ Object.assign(window.TAPA_I18N.DICT["fr"], {
  "gapEndLabel": "Masquer à nouveau à (s)",
  "projNote": "Tout est enregistré dans votre navigateur ou dans un fichier local .json, y compris les images et GIFs. La vidéo ou la photo n’est pas incluse dans le projet et n’est jamais envoyée."
 });
+
+Object.assign(window.TAPA_I18N.DICT["fr"], {"timeLeft":"Temps restant","timeElapsed":"Temps écoulé"});

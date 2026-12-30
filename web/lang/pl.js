@@ -564,3 +564,5 @@ Object.assign(window.TAPA_I18N.DICT["pl"], {
  "projNote": "Wszystko zapisuje się w przeglądarce lub w lokalnym pliku .json, w tym obrazy i GIF-y. Film ani zdjęcie nie są częścią projektu i nigdy nie są przesyłane.",
  "simpleTapHint": "Brakuje twarzy? Dotknij tego miejsca na zdjęciu."
 });
+
+Object.assign(window.TAPA_I18N.DICT["pl"], {"timeLeft":"Pozostało","timeElapsed":"Upłynęło"});

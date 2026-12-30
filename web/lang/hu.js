@@ -558,3 +558,5 @@ Object.assign(window.TAPA_I18N.DICT["hu"], {
  "gapEndLabel": "Újra eltakarva ettől (mp)",
  "projNote": "Minden a böngésződben vagy egy helyi .json fájlban tárolódik, a képeket és GIF-eket is beleértve. A videó vagy a fotó nem része a projektnek, és soha nem töltődik fel."
 });
+
+Object.assign(window.TAPA_I18N.DICT["hu"], {"timeLeft":"Hátralévő idő","timeElapsed":"Eltelt idő"});

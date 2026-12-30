@@ -558,3 +558,5 @@ Object.assign(window.TAPA_I18N.DICT["vi"], {
  "gapEndLabel": "Che lại từ (giây)",
  "projNote": "Mọi thứ được lưu trong trình duyệt hoặc tệp .json cục bộ, bao gồm ảnh và GIF. Video hoặc ảnh không nằm trong dự án và không bao giờ được tải lên."
 });
+
+Object.assign(window.TAPA_I18N.DICT["vi"], {"timeLeft":"Thời gian còn lại","timeElapsed":"Thời gian đã trôi qua"});

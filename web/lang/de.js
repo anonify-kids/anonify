@@ -561,3 +561,5 @@ Object.assign(window.TAPA_I18N.DICT["de"], {
  "gapEndLabel": "Wieder verdecken ab (s)",
  "projNote": "Alles wird in deinem Browser oder einer lokalen .json-Datei gespeichert, einschließlich Bildern und GIFs. Das Video oder Foto ist nicht im Projekt enthalten und wird nie hochgeladen."
 });
+
+Object.assign(window.TAPA_I18N.DICT["de"], {"timeLeft":"Verbleibende Zeit","timeElapsed":"Vergangene Zeit"});
