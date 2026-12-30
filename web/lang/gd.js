@@ -498,3 +498,4 @@ window.TAPA_I18N.DICT["gd"] = {
   "logTitle": "Dàta teicnigeach",
   "logNote": "Chan eil iad seo ach airson mearachdan a chàradh. Cha tèid dad a chur: fanaidh iad air an inneal agad, mura dèan thu lethbhreac dhiubh thu fhèin."
 };
+Object.assign(window.TAPA_I18N.DICT["gd"], {"simpleTapHint": "Aodann a dhìth? Thoir gnogag air san dealbh."});

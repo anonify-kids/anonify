@@ -541,3 +541,4 @@ Object.assign(window.TAPA_I18N.DICT["ro"], {
  "logTitle": "Date tehnice",
  "logNote": "Folosesc doar la remedierea erorilor. Nu se trimite nimic: rămân pe dispozitivul tău, dacă nu le copiezi tu."
 });
+Object.assign(window.TAPA_I18N.DICT["ro"], {"simpleTapHint": "Lipsește o față? Atinge-o în fotografie."});

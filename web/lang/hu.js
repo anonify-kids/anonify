@@ -537,3 +537,4 @@ Object.assign(window.TAPA_I18N.DICT["hu"], {
  "logTitle": "Műszaki adatok",
  "logNote": "Csak hibák javítására szolgálnak. Semmi sem kerül elküldésre: az eszközödön maradnak, hacsak nem másolod ki őket te magad."
 });
+Object.assign(window.TAPA_I18N.DICT["hu"], {"simpleTapHint": "Kimaradt egy arc? Koppints rá a fotón."});

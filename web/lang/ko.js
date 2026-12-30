@@ -536,3 +536,4 @@ Object.assign(window.TAPA_I18N.DICT["ko"], {
  "logTitle": "기술 데이터",
  "logNote": "오류 수정에만 사용됩니다. 아무것도 전송되지 않으며, 직접 복사하지 않는 한 기기 안에만 남습니다."
 });
+Object.assign(window.TAPA_I18N.DICT["ko"], {"simpleTapHint": "빠진 얼굴이 있나요? 사진에서 탭하세요."});

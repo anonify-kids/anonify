@@ -538,3 +538,4 @@ Object.assign(window.TAPA_I18N.DICT["cy"], {
  "logTitle": "Manylion technegol",
  "logNote": "Dim ond i drwsio gwallau y maent yn cael eu defnyddio. Ni anfonir dim: maent yn aros ar eich dyfais, oni bai eich bod yn eu copïo eich hun."
 });
+Object.assign(window.TAPA_I18N.DICT["cy"], {"simpleTapHint": "Wyneb ar goll? Tapiwch ef yn y llun."});

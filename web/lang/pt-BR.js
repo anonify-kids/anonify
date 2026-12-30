@@ -506,3 +506,4 @@ Object.assign(window.TAPA_I18N.DICT["pt-BR"], {
  "tourStep5Title": "5. Acompanhe o movimento",
  "tourStep5Body": "Em vídeo, o que cobre um rosto se move com ele. Em «{A}», toque em uma camada para mudá-la, por exemplo de emoji para desfoque. Ela continuará seguindo o mesmo rosto."
 });
+Object.assign(window.TAPA_I18N.DICT["pt-BR"], {"simpleTapHint": "Faltou um rosto? Toque nele na foto."});

@@ -544,3 +544,4 @@ Object.assign(window.TAPA_I18N.DICT["cs"], {
  "logTitle": "Technické údaje",
  "logNote": "Slouží pouze k opravě chyb. Nic se neodesílá: zůstávají ve vašem zařízení, pokud je sami nezkopírujete."
 });
+Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleTapHint": "Chybí obličej? Klepněte na něj na fotce."});

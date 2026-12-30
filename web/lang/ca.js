@@ -534,3 +534,4 @@ Object.assign(window.TAPA_I18N.DICT["ca"], {
  "logTitle": "Dades tècniques",
  "logNote": "Només serveixen per arreglar errors. No s’envia res: es queden al teu dispositiu, tret que les copiïs tu."
 });
+Object.assign(window.TAPA_I18N.DICT["ca"], {"simpleTapHint": "Falta una cara? Toca-la a la foto."});

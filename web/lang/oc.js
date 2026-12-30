@@ -605,3 +605,4 @@ Object.assign(window.TAPA_I18N.DICT["oc"], {
  "logTitle": "Donades tecniques",
  "logNote": "Sonque servissen entà arreglar errors. Non s’envia arren: demoren en tòn dispositiu, sauvo se les còpies tu."
 });
+Object.assign(window.TAPA_I18N.DICT["oc"], {"simpleTapHint": "Manca ua cara? Tòca-la ena fòto."});

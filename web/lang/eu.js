@@ -545,3 +545,4 @@ Object.assign(window.TAPA_I18N.DICT["eu"], {
  "logTitle": "Datu teknikoak",
  "logNote": "Akatsak konpontzeko bakarrik balio dute. Ez da ezer bidaltzen: zure gailuan geratzen dira, zuk zeuk kopiatu ezean."
 });
+Object.assign(window.TAPA_I18N.DICT["eu"], {"simpleTapHint": "Aurpegi bat falta da? Ukitu argazkian."});

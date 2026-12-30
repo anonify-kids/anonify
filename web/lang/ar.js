@@ -542,3 +542,4 @@ Object.assign(window.TAPA_I18N.DICT["ar"], {
  "logTitle": "بيانات تقنية",
  "logNote": "تُستخدم فقط لإصلاح الأعطال. لا يُرسل أي شيء: تبقى على جهازك ما لم تنسخها بنفسك."
 });
+Object.assign(window.TAPA_I18N.DICT["ar"], {"simpleTapHint": "هل فات وجه؟ اضغط عليه في الصورة."});

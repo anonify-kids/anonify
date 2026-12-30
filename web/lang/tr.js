@@ -543,3 +543,4 @@ Object.assign(window.TAPA_I18N.DICT["tr"], {
  "logTitle": "Teknik veriler",
  "logNote": "Yalnızca hataları düzeltmek için kullanılır. Hiçbir şey gönderilmez: siz kopyalamadığınız sürece cihazınızda kalır."
 });
+Object.assign(window.TAPA_I18N.DICT["tr"], {"simpleTapHint": "Bir yüz eksik mi? Fotoğrafta üzerine dokunun."});

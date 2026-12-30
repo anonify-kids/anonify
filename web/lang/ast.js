@@ -580,3 +580,4 @@ Object.assign(window.TAPA_I18N.DICT["ast"], {
  "logTitle": "Datos téunicos",
  "logNote": "Namás sirven p’arreglar fallos. Nun s’unvia nada: queden nel to preséu, sacante que los copies tú."
 });
+Object.assign(window.TAPA_I18N.DICT["ast"], {"simpleTapHint": "¿Falta una cara? Tócala na semeya."});

@@ -562,3 +562,4 @@ Object.assign(window.TAPA_I18N.DICT["ga"], {
  "logTitle": "Sonraí teicniúla",
  "logNote": "Ní úsáidtear iad seo ach chun fabhtanna a dheisiú. Ní sheoltar aon rud: fanann siad ar do ghléas, mura gcóipeálann tú féin iad."
 });
+Object.assign(window.TAPA_I18N.DICT["ga"], {"simpleTapHint": "Aghaidh ar iarraidh? Tapáil í sa ghrianghraf."});

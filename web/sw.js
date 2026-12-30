@@ -1,5 +1,5 @@
 /* Copyright 2026 Adolfo Mallenco. PolyForm Strict 1.0.0, ver LICENSE. */
-const CACHE_NAME = 'anonify-local-v1.37';
+const CACHE_NAME = 'anonify-local-v1.38';
 const ROOT_PATH = new URL('./', self.location.href).pathname;
 const ML_CACHE_NAME = 'anonify-ml-v1';
 const ASSETS = [

@@ -535,3 +535,4 @@ Object.assign(window.TAPA_I18N.DICT["id"], {
  "logTitle": "Data teknis",
  "logNote": "Hanya digunakan untuk memperbaiki gangguan. Tidak ada yang dikirim: data tetap di perangkat Anda, kecuali Anda menyalinnya sendiri."
 });
+Object.assign(window.TAPA_I18N.DICT["id"], {"simpleTapHint": "Ada wajah terlewat? Ketuk di foto."});

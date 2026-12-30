@@ -552,3 +552,4 @@ Object.assign(window.TAPA_I18N.DICT["gl"], {
  "logTitle": "Datos técnicos",
  "logNote": "Só serven para arranxar fallos. Non se envía nada: quedan no teu dispositivo, a non ser que os copies ti."
 });
+Object.assign(window.TAPA_I18N.DICT["gl"], {"simpleTapHint": "Falta unha cara? Tócaa na foto."});

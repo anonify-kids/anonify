@@ -537,3 +537,4 @@ Object.assign(window.TAPA_I18N.DICT["vi"], {
  "logTitle": "Dữ liệu kỹ thuật",
  "logNote": "Chỉ dùng để sửa lỗi. Không có gì được gửi đi: chúng nằm lại trên thiết bị của bạn, trừ khi bạn tự sao chép."
 });
+Object.assign(window.TAPA_I18N.DICT["vi"], {"simpleTapHint": "Bỏ sót khuôn mặt? Chạm vào khuôn mặt trên ảnh."});

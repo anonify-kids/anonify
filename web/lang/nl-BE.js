@@ -552,3 +552,4 @@ Object.assign(window.TAPA_I18N.DICT["nl-BE"], {
  "logTitle": "Technische gegevens",
  "logNote": "Deze dienen alleen om fouten op te lossen. Er wordt niets verzonden: ze blijven op je toestel, tenzij je ze zelf kopieert."
 });
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"simpleTapHint": "Een gezicht gemist? Tik erop in de foto."});

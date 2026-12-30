@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.37';
+  var LANG_VER = '1.38';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },
@@ -511,6 +511,7 @@
  "helpTitle": "Ayuda",
  "modeSimpleMsg": "Modo sencillo: elige qué caras tapar",
  "modeProMsg": "Modo avanzado: capas, voz y efectos",
+  "simpleTapHint": "¿Falta una cara? Tócala en la foto.",
  "metaGps": "Ubicación GPS",
  "metaDevice": "Dispositivo",
  "metaLens": "Lente",

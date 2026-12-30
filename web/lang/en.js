@@ -533,3 +533,4 @@ Object.assign(window.TAPA_I18N.DICT["en"], {
  "logTitle": "Technical details",
  "logNote": "These are only used to fix bugs. Nothing is sent: they stay on your device unless you copy them yourself."
 });
+Object.assign(window.TAPA_I18N.DICT["en"], {"simpleTapHint": "Missed a face? Tap it in the photo."});

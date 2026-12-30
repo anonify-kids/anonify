@@ -543,3 +543,4 @@ Object.assign(window.TAPA_I18N.DICT["sv"], {
  "logTitle": "Tekniska uppgifter",
  "logNote": "Används bara för att rätta fel. Inget skickas: de stannar på din enhet, om du inte kopierar dem själv."
 });
+Object.assign(window.TAPA_I18N.DICT["sv"], {"simpleTapHint": "Saknas ett ansikte? Tryck på det i bilden."});

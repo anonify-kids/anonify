@@ -743,7 +743,7 @@
           </div>
         </div>
         <div class="help-pill-row is-loaded-row hidden" id="proHelpVerRow">
-          <span class="help-ver help-pill" id="proVerLabel">Anonify · v1.37</span>
+          <span class="help-ver help-pill" id="proVerLabel">Anonify · v1.38</span>
           <button type="button" id="helpOpenBtn" class="help-q-btn help-pill is-q-icon" aria-label="Ayuda" title="Ayuda" data-i18n-aria="helpTitle" data-i18n-title="helpTitle">?</button>
           <a id="proRowCoffeeLink" class="help-coffee-pill help-pill help-fill" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" aria-label="Invítame a un café" title="Invítame a un café" data-i18n-aria="buyCoffeeLink" data-i18n-title="buyCoffeeLink">
             <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
@@ -759,7 +759,7 @@
       <div class="help simple-footer-links">
         <div class="help-empty-rows">
           <div class="help-pill-row is-empty-r1" id="simpleEmptyRow1">
-            <span class="help-ver help-pill" id="simpleVerLabel">Anonify · v1.37</span>
+            <span class="help-ver help-pill" id="simpleVerLabel">Anonify · v1.38</span>
             <button type="button" id="simpleFooterLegalBtn" class="help-legal-pill help-pill help-fill">
               <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span data-i18n="legalLink">Privacidad y licencias</span>
@@ -796,6 +796,7 @@
       </div>
 
       <div class="simple-people-wrap">
+        <p id="simpleTapHint" class="simple-tap-hint hidden" data-i18n="simpleTapHint">¿Falta una cara? Tócala en la foto.</p>
         <div id="simpleFaceGrid" class="simple-face-grid"></div>
         <details id="simpleDoubtBox" class="face-doubt hidden">
           <summary id="simpleDoubtTitle"></summary>
@@ -1058,17 +1059,6 @@
       <p id="resultMetaNote" class="result-meta-note"></p>
     </div>
     <p id="resultStaleWarn" class="result-stale hidden" data-i18n="resultStaleWarn">Has hecho cambios después de exportar. Vuelve a exportar para aplicarlos.</p>
-    <div class="result-modal-actions">
-      <a id="downloadLink" class="dl-link" href="#" download="anonify.mp4">
-        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
-        <span id="downloadLinkText" data-i18n="downloadMp4">Descargar MP4</span>
-      </a>
-      <button type="button" id="shareBtn" class="dl-link share-btn hidden">
-        <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
-        <span data-i18n="saveShare">Guardar / Compartir</span>
-      </button>
-    </div>
-    <p id="saveHint" class="result-hint hidden"></p>
     <div id="afterExportCard" class="after-card hidden" role="region" aria-live="polite">
       <button type="button" id="afterCardCloseBtn" class="after-card-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
       <p id="afterCardMsg" class="after-card-msg"></p>
@@ -1077,6 +1067,19 @@
         <a id="afterCardCoffeeLink" class="after-card-btn after-card-coffee hidden" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" data-i18n="coffeeBtn">Invitar a un café</a>
       </div>
       <p id="afterCardNote" class="after-card-note hidden"></p>
+    </div>
+    <div class="result-actions">
+      <div class="result-modal-actions">
+        <a id="downloadLink" class="dl-link" href="#" download="anonify.mp4">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+          <span id="downloadLinkText" data-i18n="downloadMp4">Descargar MP4</span>
+        </a>
+        <button type="button" id="shareBtn" class="dl-link share-btn hidden">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+          <span data-i18n="saveShare">Guardar / Compartir</span>
+        </button>
+      </div>
+      <p id="saveHint" class="result-hint hidden"></p>
     </div>
   </div>
 </div>

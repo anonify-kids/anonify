@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.37';
+const APP_VER = '1.38';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -1534,6 +1534,7 @@ function resetTransientInteractions() {
   if (activeNudgeStop) { activeNudgeStop(); activeNudgeStop = null; }
   pinchState = null;
   blockSingleTouch = false;
+  dedoMueve = false;
   bgPanState = null;
   zoomPinchState = null;
   zoomBlockSingle = false;
@@ -2045,7 +2046,7 @@ function situaAvisos() {
   const raiz = document.documentElement.style;
   raiz.setProperty('--aviso-t', `${Math.round(bar.getBoundingClientRect().bottom - s.top + 8)}px`);
   let tope = s.bottom;
-  document.querySelectorAll('.help-pill-row, .simple-export-bar').forEach((el) => {
+  document.querySelectorAll('.help-pill-row, .simple-export-bar, .result-actions').forEach((el) => {
     const r = el.getBoundingClientRect();
     if (r.height && r.top > s.top + s.height / 2 && r.top < s.bottom) tope = Math.min(tope, r.top);
   });
@@ -2227,7 +2228,10 @@ if (afterCardShareBtn) {
     const msg = tr('shareMsg');
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Anonify', text: msg, url: AFTER_SHARE_URL });
+        const shareData = /anonify\.kids/i.test(msg)
+          ? { title: 'Anonify', text: msg }
+          : { title: 'Anonify', text: msg, url: AFTER_SHARE_URL };
+        await navigator.share(shareData);
         hideAfterExportCard();
         return;
       } catch (e) {
@@ -2269,6 +2273,8 @@ downloadLink.addEventListener('click', () => {
 function closeResultModalFn() {
   const abierta = !resultBox.classList.contains('hidden');
   closeModalA11y(resultBox);
+  const v = $('resultPreview');
+  if (v && typeof v.pause === 'function') v.pause();
   syncResultStaleUI();
   if (!abierta || !lastResultUrl || resultSaved) return;
   showStatus(escapeHtml(resultModalTitleText.textContent) + ' <button type="button" id="resultReopenBtn" class="toast-btn">' + escapeHtml(ES_IOS ? tr('saveGallery') : downloadLinkText.textContent) + '</button>');
@@ -2301,7 +2307,25 @@ const ES_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform
     pista.classList.remove('hidden');
   }
 }
+function vistaResultado(esFoto) {
+  const vieja = $('resultPreview');
+  if (vieja) vieja.remove();
+  if (!lastResultUrl) return;
+  const v = document.createElement(esFoto ? 'img' : 'video');
+  v.id = 'resultPreview';
+  if (esFoto) { v.alt = ''; v.onclick = () => v.classList.toggle('grande'); }
+  else { v.controls = true; v.playsInline = true; v.preload = 'metadata'; }
+  v.src = lastResultUrl;
+  const card = $('resultCard') || resultBox.querySelector('.modal-card');
+  if (!card) return;
+  const head = card.querySelector('.modal-head');
+  if (head) head.insertAdjacentElement('afterend', v);
+  else card.prepend(v);
+}
+
 function clearResult() {
+  const vieja = $('resultPreview');
+  if (vieja) vieja.remove();
   resultSaved = false;
   exportCardHandled = false;
   hideAfterExportCard();
@@ -2472,6 +2496,7 @@ function updateUndoTrackBtn() {
 }
 
 async function disposeCurrentVideo() {
+  giroMedia = null;
   pendingCustomExportBase = '';
   cancelPreviewSnippet(false);
   pause();
@@ -2821,7 +2846,7 @@ async function loadPhoto(file) {
     }
     decoded = null;
     if (tempUrl) { URL.revokeObjectURL(tempUrl); tempUrl = null; }
-    photoHasAlpha = detectCanvasAlpha(photoCanvas);
+    photoHasAlpha = /^image\/(jpe?g|hei[cf])$/i.test(file.type || '') ? false : detectCanvasAlpha(photoCanvas);
     setProgress(tr('openBuildPreview'), 72);
     mediaMode = 'photo';
     dispW = outW;
@@ -2929,19 +2954,56 @@ videoInput.addEventListener('cancel', () => { replaceConfirmedForPicker = false;
 window.addEventListener('focus', () => {
   if (replaceConfirmedForPicker) setTimeout(() => { replaceConfirmedForPicker = false; }, 400);
 });
+async function motivoNoAbre(file) {
+  if (isImageFile(file)) {
+    const url = URL.createObjectURL(file);
+    try {
+      const d = await loadStaticImage(file, url);
+      if (d.source && d.source.close) d.source.close();
+      return '';
+    } catch (e) { return tr('errOpenPhoto', { msg: tr('errReadImage') }); }
+    finally { URL.revokeObjectURL(url); }
+  }
+  if (photoOnly) return tr('bannerNoWebCodecs');
+  let i = null;
+  try {
+    await mbReady;
+    i = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
+    const v = await i.getPrimaryVideoTrack();
+    if (!v) return tr('openVideoErr', { msg: tr('errNoVideoTrack') });
+    if (!(await v.canDecode())) return tr('openVideoErr', { msg: tr('errCannotDecode', { codec: or(await v.getCodec(), tr('unknownCodec')) }) });
+    return '';
+  } catch (e) { return tr('openVideoErr', { msg: e && e.message ? e.message : String(e) }); }
+  finally { if (i) { try { i.dispose(); } catch (e) {} } }
+}
+async function recibeArchivo(file, confirmado) {
+  if (!file || !envOk || loading || exporting || tracking) return;
+  if (videoLoaded) {
+    if (!confirmado && !(await showConfirmDialog(tr('replaceWorkConfirm')))) return;
+    const motivo = await motivoNoAbre(file);
+    if (motivo) { showStatus(escapeHtml(motivo), 'err'); return; }
+    if (loading || exporting || tracking) return;
+    clearLayersForReplace();
+  }
+  if (isImageFile(file)) await loadPhoto(file);
+  else if (photoOnly) showStatus(escapeHtml(tr('bannerNoWebCodecs')), 'err');
+  else await loadVideo(file);
+}
 videoInput.addEventListener('change', async (e) => {
   const file = e.target.files && e.target.files[0];
   videoInput.value = '';
   const alreadyConfirmed = replaceConfirmedForPicker;
   replaceConfirmedForPicker = false;
-  if (!file || !envOk || loading || exporting || tracking) return;
-  if (videoLoaded && !alreadyConfirmed) {
-    if (!(await showConfirmDialog(tr('replaceWorkConfirm')))) return;
-  }
-  if (videoLoaded) clearLayersForReplace();
-  if (isImageFile(file)) await loadPhoto(file);
-  else if (photoOnly) showStatus(escapeHtml(tr('bannerNoWebCodecs')), 'err');
-  else await loadVideo(file);
+  await recibeArchivo(file, alreadyConfirmed);
+});
+window.addEventListener('dragover', (e) => {
+  if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault();
+});
+window.addEventListener('drop', (e) => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  e.preventDefault();
+  if (isImageFile(f) || /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name)) recibeArchivo(f, false);
 });
 
 /* ---------- Panel de medición (?medir=1) ---------- */
@@ -5018,7 +5080,7 @@ function createLayer(type, opts) {
   const rot = normDeg(opts.rot || 0);
   const voiceStart = isVoice ? Math.max(0, opts.start !== undefined ? Number(opts.start) : curT) : Math.min(curT, Math.max(0, endT - 0.5));
   const voiceEnd = isVoice ? Math.max(voiceStart + 0.1, opts.end !== undefined ? Number(opts.end) : Math.min(endT, voiceStart + 2.0)) : endT;
-  const initStart = isVoice ? voiceStart : Math.min(curT, Math.max(0, endT - 0.5));
+  const initStart = isVoice ? voiceStart : (type === 'censor' ? 0 : Math.min(curT, Math.max(0, endT - 0.5)));
   const initEnd = isVoice ? Math.min(endT, voiceEnd) : endT;
 
   const layer = {
@@ -6553,7 +6615,7 @@ function renderTimeline() {
             return;
           }
           if (Math.abs(dx) > 5 && Math.abs(dx) >= Math.abs(dy)) {
-            if (activeLayerId === l.id) {
+            if (activeLayerId === l.id && !l.person) {
               mode = 'drag';
               moved = true;
               if (snippetActive) cancelPreviewSnippet(false);
@@ -6972,16 +7034,19 @@ if (voiceFullBtn) {
   [voiceEndInput, 'end']
 ].forEach(([el, which]) => {
   if (!el) return;
+  el.addEventListener('focus', guardaTiempo);
   el.addEventListener('input', () => {
     const raw = String(el.value).trim();
     if (raw === '' || raw === '-' || raw.endsWith('.') || raw.endsWith(',')) return;
+    reponTiempo();
     applyLayerTimeRange(which, raw, false, false);
   });
   el.addEventListener('change', () => {
     const l = getActiveLayer();
     if (!l || l.type !== 'voice') return;
+    reponTiempo();
     const raw = String(el.value).trim();
-    if (!raw) { el.value = (which === 'start' ? l.start : l.end).toFixed(1); return; }
+    if (!raw) { el.value = (which === 'start' ? l.start : l.end).toFixed(1); renderTimeline(); renderVisRanges(); return; }
     applyLayerTimeRange(which, raw, false, true);
     el.value = (which === 'start' ? l.start : l.end).toFixed(1);
   });
@@ -7500,6 +7565,34 @@ function applyCoordChange(axis, rawVal) {
 });
 
 /* ---------- Inicio y fin exacto de capa (décimas de segundo) ---------- */
+let tiempoPrevio = null;
+function guardaTiempo() {
+  const l = getActiveLayer();
+  tiempoPrevio = l ? {
+    id: l.id, start: l.start, end: l.end, u: l.untouchedEnd,
+    h: (l.hiddenRanges || []).map((r) => r.slice()),
+    p: l.lostRanges ? l.lostRanges.map((r) => r.slice()) : null
+  } : null;
+}
+function reponTiempo() {
+  const l = getActiveLayer(), o = tiempoPrevio;
+  if (!l || !o || o.id !== l.id) return;
+  l.start = o.start;
+  l.end = o.end;
+  l.untouchedEnd = o.u;
+  l.hiddenRanges = o.h.map((r) => r.slice());
+  l.lostRanges = o.p ? o.p.map((r) => r.slice()) : null;
+}
+function marcaCambio(...els) {
+  els.forEach((el) => {
+    if (!el) return;
+    el.classList.remove('cambio');
+    void el.offsetWidth;
+    el.classList.add('cambio');
+    setTimeout(() => el.classList.remove('cambio'), 1400);
+  });
+}
+
 function applyLayerTimeRange(which, rawVal, seekPreview, immediateHistory) {
   const l = getActiveLayer();
   if (!l || loading || exporting || tracking) return;
@@ -7510,11 +7603,21 @@ function applyLayerTimeRange(which, rawVal, seekPreview, immediateHistory) {
     ? Math.floor(v * 10 + 1e-6) / 10
     : Math.ceil(v * 10 - 1e-6) / 10;
   const upper = duration > 0 ? duration : 3600;
+  const largo = Math.max(0.1, l.end - l.start);
   if (which === 'start') {
-    l.start = +clamp(rounded, 0, Math.max(0, l.end - 0.1)).toFixed(3);
+    l.start = +clamp(rounded, 0, Math.max(0, upper - 0.1)).toFixed(3);
+    if (l.end < l.start + 0.1) {
+      l.end = +Math.min(upper, l.start + largo).toFixed(3);
+      l.untouchedEnd = false;
+      marcaCambio(layerEndInput, voiceEndInput);
+    }
   } else {
-    l.end = +clamp(rounded, Math.min(upper, l.start + 0.1), upper).toFixed(3);
+    l.end = +clamp(rounded, Math.min(upper, 0.1), upper).toFixed(3);
     l.untouchedEnd = false;
+    if (l.start > l.end - 0.1) {
+      l.start = +Math.max(0, l.end - largo).toFixed(3);
+      marcaCambio(layerStartInput, voiceStartInput);
+    }
   }
   l.hiddenRanges = normalizeHiddenRanges(l.hiddenRanges, l.start, l.end);
   const rangedLost = clipRanges(l.lostRanges, l.start, l.end);
@@ -7532,22 +7635,26 @@ function applyLayerTimeRange(which, rawVal, seekPreview, immediateHistory) {
   updateVisAndSplitControls();
   if (immediateHistory) pushHistory();
   else scheduleHistory();
+  if (immediateHistory) guardaTiempo();
 }
 [
   [layerStartInput, 'start'],
   [layerEndInput, 'end']
 ].forEach(([el, which]) => {
   if (!el) return;
+  el.addEventListener('focus', guardaTiempo);
   el.addEventListener('input', () => {
     const raw = String(el.value).trim();
     if (raw === '' || raw === '-' || raw.endsWith('.') || raw.endsWith(',')) return;
+    reponTiempo();
     applyLayerTimeRange(which, raw, false, false);
   });
   el.addEventListener('change', () => {
     const l = getActiveLayer();
     if (!l) return;
+    reponTiempo();
     const raw = String(el.value).trim();
-    if (!raw) { el.value = (which === 'start' ? l.start : l.end).toFixed(1); return; }
+    if (!raw) { el.value = (which === 'start' ? l.start : l.end).toFixed(1); renderTimeline(); renderVisRanges(); return; }
     applyLayerTimeRange(which, raw, true, true);
     el.value = (which === 'start' ? l.start : l.end).toFixed(1);
   });
@@ -8658,7 +8765,7 @@ async function detectOnBackend(st, canvas, full, nearList, dw, dh) {
   if (st && st.worker) {
     try {
       const bmp = await createImageBitmap(canvas);
-      const res = await facesWorkerCall({ type: 'detectFrame', bmp: bmp, dispW: dw || dispW, dispH: dh || dispH, full: full, nearList: nearList || [] }, [bmp]);
+      const res = await facesWorkerCall({ type: 'detectFrame', bmp: bmp, dispW: dw || dispW, dispH: dh || dispH, full: full, nearList: nearList || [] }, [bmp], full === 'foto' ? 60000 : 0);
       perfMetrics.detectMsTotal += (res && res.ms) || 0;
       perfMetrics.detectFrames++;
       return (res && res.faces) || [];
@@ -8804,17 +8911,23 @@ async function trackActiveLayerFace() {
   await runFaceJob(async (st) => {
     let scanStats = null;
     try {
+      if (giroMedia === null) {
+        giroMedia = await sentidoDe(st, 1.5, async (mira) => {
+          const paso = Math.max(0.2, (duration - firstTs) / 2);
+          await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
+        });
+      }
       scanStats = await scanVideoFrames(startT, endT, 0.14, 'trackProgress', async (canvas, t) => {
         if (trackWhole) {
           const nearAnchor = Math.abs(t - anchorT) <= 0.2;
           const doFull = idx++ % 2 === 0 || Math.abs(t - anchorT) <= 0.16;
-          let faces = doFull ? await detectOnBackend(st, canvas, true, []) : [];
+          let faces = doFull ? await buscaCaras(st, canvas, true, [], giroMedia) : [];
           const nearList = nearAnchor ? [{ x: init.x, y: init.y, fw: init.size, grow: 0.8 }] : [];
           tracks.forEach((k) => {
             if (t - k.t > 1.5 || faces.some((f) => trackDist(f, k) < k.fw * 0.7)) return;
             nearList.push({ x: k.x, y: k.y, fw: k.fw, grow: 1 + k.missed * 0.25 });
           });
-          if (nearList.length) faces = mergeFaces(faces.concat(await detectOnBackend(st, canvas, false, nearList)));
+          if (nearList.length) faces = mergeFaces(faces.concat(await buscaCaras(st, canvas, false, nearList, giroMedia)));
           const dAnchor = Math.abs(t - anchorT);
           if (faces.length && dAnchor < anchorDist && dAnchor <= 0.6) {
             anchorDist = dAnchor;
@@ -8824,7 +8937,7 @@ async function trackActiveLayerFace() {
           return;
         }
         if (!tk) {
-          let faces = await detectOnBackend(st, canvas, true, [{ x: init.x, y: init.y, fw: init.size, grow: 0.8 }]);
+          let faces = await buscaCaras(st, canvas, true, [{ x: init.x, y: init.y, fw: init.size, grow: 0.8 }], giroMedia);
           const best = pickFace(faces, init.x, init.y, 0, 0.35);
           matchFaces(tracks, faces, canvas, t);
           if (!best) return;
@@ -8837,13 +8950,13 @@ async function trackActiveLayerFace() {
           return;
         }
         const doFull = idx++ % 2 === 0;
-        let faces = doFull ? await detectOnBackend(st, canvas, true, []) : [];
+        let faces = doFull ? await buscaCaras(st, canvas, true, [], giroMedia) : [];
         const nearList = [];
         tracks.forEach((k) => {
           if (t - k.t > 1.5 || faces.some((f) => trackDist(f, k) < k.fw * 0.7)) return;
           nearList.push({ x: k.x, y: k.y, fw: k.fw, grow: 1 + k.missed * 0.25 });
         });
-        if (nearList.length) faces = mergeFaces(faces.concat(await detectOnBackend(st, canvas, false, nearList)));
+        if (nearList.length) faces = mergeFaces(faces.concat(await buscaCaras(st, canvas, false, nearList, giroMedia)));
         matchFaces(tracks, faces, canvas, t);
       });
     } finally {
@@ -8989,7 +9102,107 @@ const medidas = (m) => (m ? { duration: m.duration, width: m.width, height: m.he
 let personSeq = 1;
 const trackDist = (f, k) => Math.hypot(f.cx - k.x, ((f.cy - k.y) * dispH) / dispW);
 
+let dedoMueve = false;
+function colocaDedo(p, x, y) {
+  const k = p.tracks[0];
+  [k.raw[0], k.kfs[0]].forEach((q) => { q.x = x; q.y = y; });
+  k.x = x;
+  k.y = y;
+}
+function arrastraDedo(p, e, caja) {
+  const l = layers.find((v) => v.person === p.id && !v.off);
+  const r = preview.getBoundingClientRect();
+  if (!l || !r.width || !r.height) return;
+  const id = e.pointerId, x0 = e.clientX, y0 = e.clientY, px = l.pos.x, py = l.pos.y, t0 = performance.now();
+  const eventos = ['pointermove', 'pointerup', 'pointercancel'];
+  let movido = false;
+  const pon = (x, y) => {
+    l.pos.x = x;
+    l.pos.y = y;
+    l.keyframes.forEach((q) => { q.x = x; q.y = y; });
+    colocaDedo(p, x, y);
+    caja.style.left = x * 100 + '%';
+    caja.style.top = y * 100 + '%';
+    scheduleOverlayRender();
+  };
+  const sigue = (ev) => {
+    if (ev.pointerId !== id) return;
+    const cortado = stagePinch || blockSingleTouch || ev.type === 'pointercancel';
+    if (!cortado && ev.type === 'pointermove') {
+      if (!movido && Math.hypot(ev.clientX - x0, ev.clientY - y0) <= 8) return;
+      movido = true;
+      pon(clamp(px + (ev.clientX - x0) / r.width, 0, 1), clamp(py + (ev.clientY - y0) / r.height, 0, 1));
+      return;
+    }
+    eventos.forEach((t) => window.removeEventListener(t, sigue, true));
+    dedoMueve = false;
+    if (cortado) {
+      if (movido) pon(px, py);
+      renderFaceBoxes();
+      return;
+    }
+    if (!movido) {
+      if (performance.now() - t0 < 700) coverPeople([p], false, true);
+      return;
+    }
+    const k = p.tracks[0];
+    k.shots.forEach((s) => { if (s.c) { s.c.width = 0; s.c.height = 0; } });
+    k.shots = [];
+    addShot(k, photoCanvas, { cx: l.pos.x, cy: l.pos.y, fw: k.fw, score: 1 }, 0);
+    renderTimeline();
+    renderPeople();
+    pushHistory();
+  };
+  dedoMueve = true;
+  eventos.forEach((t) => window.addEventListener(t, sigue, true));
+}
+
+const aDedo = new Map();
+function sincronizaDedo() {
+  people = people.filter((p) => !p.manual || layers.some((l) => l.person === p.id));
+  aDedo.forEach((p, id) => {
+    if (!people.includes(p) && layers.some((l) => l.person === id)) people.push(p);
+  });
+  people.forEach((p) => {
+    const l = p.manual && layers.find((v) => v.person === p.id);
+    if (l) colocaDedo(p, l.pos.x, l.pos.y);
+  });
+}
+function tapaDedo(cx, cy, anchoPx) {
+  const punto = { time: 0, x: cx, y: cy, size: clamp(44 / anchoPx, 0.03, 0.6), rot: 0 };
+  const f = { cx: cx, cy: cy, fw: punto.size / 1.5, score: 1 };
+  const k = { x: cx, y: cy, fw: f.fw, t: 0, missed: 0, lost: [], raw: [punto], shots: [], sure: true };
+  addShot(k, photoCanvas, f, 0);
+  k.look = lookOf(k);
+  k.kfs = [{ ...punto }];
+  const p = { id: personSeq++, colorIdx: people.length, tracks: [k], sure: true, first: 0, manual: true };
+  aDedo.set(p.id, p);
+  people.push(p);
+  coverPeople([p], true);
+  announceSR(tr('simpleFaceHidden'));
+}
+stageViewport.addEventListener('pointerdown', (e) => {
+  if (uiMode !== 'simple' || !videoLoaded || !isPhotoMode() || !e.isPrimary || e.button > 0) return;
+  if (loading || exporting || tracking || tourActive || e.target.closest('.face-box, button')) return;
+  const id = e.pointerId, x = e.clientX, y = e.clientY, t0 = performance.now();
+  const fin = (ev) => {
+    if (ev.pointerId !== id) return;
+    window.removeEventListener('pointerup', fin, true);
+    window.removeEventListener('pointercancel', fin, true);
+    if (ev.type !== 'pointerup' || stagePinch || blockSingleTouch) return;
+    if (performance.now() - t0 > 700 || Math.hypot(ev.clientX - x, ev.clientY - y) > 10) return;
+    const r = preview.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const cx = (x - r.left) / r.width, cy = (y - r.top) / r.height;
+    if (cx < 0 || cx > 1 || cy < 0 || cy > 1) return;
+    tapaDedo(cx, cy, r.width);
+  };
+  window.addEventListener('pointerup', fin, true);
+  window.addEventListener('pointercancel', fin, true);
+});
+
 function clearPeople() {
+  aDedo.clear();
   scanState = 'idle';
   people.forEach((p) => p.tracks.forEach((k) => k.shots.forEach((s) => {
     if (s.c) { s.c.width = 0; s.c.height = 0; }
@@ -9184,7 +9397,12 @@ function trackIsCovered(k, personId) {
   const pts = k.raw || [];
   if (!pts.length) return false;
   const t0 = pts[0].time, t1 = k.t;
-  const hasPersonLayer = layers.some((l) => !l.off && l.person === personId && l.start <= t0 + 0.35 && l.end >= t1 - 0.35 && !(l.hiddenRanges && l.hiddenRanges.some(([a, b]) => a <= t0 + 0.05 && b >= t1 - 0.05)));
+  const suyas = layers.filter((l) => !l.off && l.person === personId && l.start <= t1 && l.end >= t0 &&
+    !(l.hiddenRanges && l.hiddenRanges.some(([a, b]) => a <= t0 + 0.05 && b >= t1 - 0.05)))
+    .sort((a, b) => a.start - b.start);
+  let hasta = suyas.length && suyas[0].start <= t0 + 0.35 ? suyas[0].end : -1;
+  suyas.forEach((l) => { if (l.start <= hasta + 0.05) hasta = Math.max(hasta, l.end); });
+  const hasPersonLayer = hasta >= t1 - 0.35;
   if (!hasPersonLayer && !k.suelta) return false;
   const step = Math.max(1, Math.floor(pts.length / 8));
   let total = 0, hit = 0;
@@ -9196,6 +9414,7 @@ function trackIsCovered(k, personId) {
   return total > 0 && hit >= total * 0.7;
 }
 function personCoverState(p) {
+  if (p && p.manual) return layers.some((l) => l.person === p.id && !l.off) ? 'full' : 'none';
   if (!p || !p.tracks || !p.tracks.length) return 'none';
   let hit = 0;
   for (const k of p.tracks) if (trackIsCovered(k, p.id)) hit++;
@@ -9245,6 +9464,7 @@ function girado(c, g) {
 const aGirado = (u, v, g) => [[u, v], [1 - v, u], [1 - u, 1 - v], [v, 1 - u]][g];
 const deGirado = (u, v, g) => [[u, v], [v, 1 - u], [1 - u, 1 - v], [1 - v, u]][g];
 // Busca en la imagen enderezada y devuelve las caras en las coordenadas originales
+let giroMedia = null;
 async function buscaCaras(st, canvas, full, nearList, g) {
   if (!g) return detectOnBackend(st, canvas, full, nearList);
   const r = girado(canvas, g), k = canvas.width / r.width;
@@ -9292,9 +9512,11 @@ async function findPeople(opts) {
         wctx.fillRect(0, 0, workC.width, workC.height);
         wctx.drawImage(photoCanvas, 0, 0, workC.width, workC.height);
         giro = await sentidoDe(st, 0.6, (mira) => mira(workC));
+        giroMedia = giro;
         const cerca = [{ x: 0.5, y: 0.5, fw: 0.95, grow: 1.0 }];
         let faces = await detectOnBackend(st, workC, 'foto', cerca);
         if (giro) faces = mergeFaces(faces.concat(await buscaCaras(st, workC, 'foto', cerca, giro)));
+        apunta('foto: ' + faces.map((f) => (f.g || 0) * 90 + '/' + f.fw.toFixed(2) + '/' + f.score.toFixed(2)).join(' '));
         faces.forEach((f) => {
           const k = { x: f.cx, y: f.cy, fw: f.fw, t: 0, missed: 0, lost: [], raw: [facePoint(f, 0)], shots: [] };
           addShot(k, workC, f, 0);
@@ -9311,6 +9533,7 @@ async function findPeople(opts) {
         const paso = Math.max(0.2, (duration - firstTs) / 2);
         await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
       });
+      giroMedia = giro;
       scanStats = await scanVideoFrames(firstTs, duration, measuredSlow ? 0.17 : 0.14, 'scanProgress', async (canvas, t) => {
         const doFull = idx++ % 2 === 0;
         let faces = doFull ? await buscaCaras(st, canvas, true, [], giro) : (measuredSlow && tracks.length > 1 ? await buscaCaras(st, canvas, 'rapido', [], giro) : []);
@@ -9410,8 +9633,14 @@ function setLayerKind(l, kind) {
 function coverPeople(list, on, rehacer) {
   if (exporting) return;
   list.forEach((p) => {
+    if (on) p.aceptada = false;
     if (on && personCoverState(p) === 'full') return;
-    if (!on) { layers.filter((l) => l.person === p.id).forEach(dropLayer); return; }
+    if (!on) {
+      layers.filter((l) => l.person === p.id).forEach(dropLayer);
+      if (!p.sure && list.length === 1) p.aceptada = true;
+      if (p.manual && list.length === 1) people = people.filter((v) => v !== p);
+      return;
+    }
     p.tracks.forEach((k) => {
       if (trackIsCovered(k, p.id) && !(rehacer && expuestos(k).length)) return;
       const t0 = k.raw[0].time, t1 = k.t;
@@ -9595,6 +9824,8 @@ function renderSimpleUI() {
   const sure = people.filter((p) => p.sure);
   const doubt = people.filter((p) => !p.sure);
   if (simpleFaceGrid) simpleFaceGrid.replaceChildren(...sure.map((p, i) => faceTile(p, i)));
+  const simpleTapHintEl = $('simpleTapHint');
+  if (simpleTapHintEl) simpleTapHintEl.classList.toggle('hidden', !(isPhotoMode() && scanState !== 'busy'));
   if (simpleDoubtGrid) simpleDoubtGrid.replaceChildren(...doubt.map((p, i) => faceTile(p, sure.length + i)));
   if (simpleDoubtBox) simpleDoubtBox.classList.toggle('hidden', !doubt.length);
   if (simpleDoubtTitle) simpleDoubtTitle.textContent = tr('facesDoubt', { n: doubt.length });
@@ -9750,7 +9981,7 @@ function renderFaceBoxes() {
     if (faceBoxes.childNodes.length) faceBoxes.innerHTML = '';
     return;
   }
-  if (stagePinch) return;
+  if (stagePinch || dedoMueve) return;
   faceBoxes.innerHTML = '';
   people.forEach((p, idx) => {
     const cov = isCovered(p);
@@ -9758,7 +9989,8 @@ function renderFaceBoxes() {
     const tf = tCapas();
     const k = p.tracks.find((q) => tf >= q.raw[0].time - 0.2 && tf <= q.t + 0.2);
     if (!k) return;
-    const s = interpolate(k.kfs, tf, k.kfs[0], 'linear');
+    const lMan = p.manual && layers.find((v) => v.person === p.id && !v.off);
+    const s = lMan ? lMan.pos : interpolate(k.kfs, tf, k.kfs[0], 'linear');
     const col = getPersonColor(p, idx);
     const b = document.createElement('button');
     const toggle = (e) => { e.preventDefault(); e.stopPropagation(); coverPeople([p], !cov, true); };
@@ -9769,6 +10001,11 @@ function renderFaceBoxes() {
     b.onpointerdown = (e) => {
       if (e.button > 0) return;
       e.preventDefault();
+      if (p.manual && cov) {
+        e.stopPropagation();
+        if (e.isPrimary && !exporting && !tracking && !loading && !blockSingleTouch) arrastraDedo(p, e, b);
+        return;
+      }
       if (stageZoom <= 1) e.stopPropagation();
       const id = e.pointerId, x = e.clientX, y = e.clientY, t0 = performance.now();
       const fin = (ev) => {
@@ -9809,7 +10046,10 @@ async function reviewUncoveredFaces() {
         wctx.fillStyle = '#000';
         wctx.fillRect(0, 0, workC.width, workC.height);
         wctx.drawImage(photoCanvas, 0, 0, workC.width, workC.height);
-        const faces = await detectOnBackend(st, workC, 'foto', [{ x: 0.5, y: 0.5, fw: 0.95, grow: 1.0 }]);
+        const cerca = [{ x: 0.5, y: 0.5, fw: 0.95, grow: 1.0 }];
+        if (giroMedia === null) giroMedia = await sentidoDe(st, 0.6, (mira) => mira(workC));
+        let faces = await detectOnBackend(st, workC, 'foto', cerca);
+        if (giroMedia) faces = mergeFaces(faces.concat(await buscaCaras(st, workC, 'foto', cerca, giroMedia)));
         if (faces.some((f) => f.score >= 0.5 && faceCoverage(f, 0, true) < FACE_COVER_MIN)) ranges.push([0, 0]);
         scanStats = { total: 1, analyzed: 1, missed: 0 };
       } finally {
@@ -9817,8 +10057,14 @@ async function reviewUncoveredFaces() {
         workC.height = 0;
       }
     } else {
+      if (giroMedia === null) {
+        giroMedia = await sentidoDe(st, 1.5, async (mira) => {
+          const paso = Math.max(0.2, (duration - firstTs) / 2);
+          await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
+        });
+      }
       scanStats = await scanVideoFrames(firstTs, duration, 0.25, 'scanProgress', async (canvas, t) => {
-        const faces = await detectOnBackend(st, canvas, true, []);
+        const faces = await buscaCaras(st, canvas, true, [], giroMedia);
         if (!faces.some((f) => f.score >= 0.5 && faceCoverage(f, t, true) < FACE_COVER_MIN)) return;
         const last = ranges[ranges.length - 1];
         if (last && t - last[1] <= 0.6) last[1] = t;
@@ -10472,6 +10718,7 @@ async function startLocalExport(includeAudio) {
     setResultModalKind('video');
     try { outFile = new File([blob], outName, { type: 'video/mp4' }); } catch (e) {}
     lastResultUrl = URL.createObjectURL(blob);
+    vistaResultado(false);
     lastResultBlob = blob;
     lastResultFile = outFile;
 
@@ -10496,7 +10743,8 @@ async function startLocalExport(includeAudio) {
     hideProgress();
     const notes = (result.notes || []).map(formatExportNote);
     if (audioFallbackMsg) notes.unshift(audioFallbackMsg);
-    showStatus(notes.length ? notes.join('<br>') : tr('exportDone'), notes.length ? null : 'ok');
+    if (notes.length) showStatus(notes.join('<br>'));
+    else showStatus('');
   } catch (err) {
     console.error(err);
     hideProgress();
@@ -10631,6 +10879,7 @@ async function exportPhotoStatic() {
     let outFile = null;
     try { outFile = new File([blob], outName, { type: mime }); } catch (e) {}
     lastResultUrl = URL.createObjectURL(blob);
+    vistaResultado(true);
     lastResultBlob = blob;
     lastResultFile = outFile;
     downloadLink.href = lastResultUrl;
@@ -10647,7 +10896,7 @@ async function exportPhotoStatic() {
     renderResultMetaBox();
     openModalA11y(resultBox, downloadLink);
     hideProgress();
-    showStatus(tr('photoReady'), 'ok');
+    showStatus('');
   } catch (err) {
     console.error(err);
     hideProgress();
@@ -10732,6 +10981,7 @@ async function exportPhotoAnimatedMp4(loops) {
     let outFile = null;
     try { outFile = new File([blob], outName, { type: 'video/mp4' }); } catch (e) {}
     lastResultUrl = URL.createObjectURL(blob);
+    vistaResultado(false);
     lastResultBlob = blob;
     lastResultFile = outFile;
     downloadLink.href = lastResultUrl;
@@ -10748,7 +10998,7 @@ async function exportPhotoAnimatedMp4(loops) {
     renderResultMetaBox();
     openModalA11y(resultBox, downloadLink);
     hideProgress();
-    showStatus(tr('exportDone'), 'ok');
+    showStatus('');
   } catch (err) {
     console.error(err);
     hideProgress();
@@ -12206,13 +12456,12 @@ airplaneModalFaceBtn.onclick = startFaceModelPrecache;
 
 function saveAirplaneTipPref() {
   try {
-    if (dontShowAirplaneChk.checked) localStorage.setItem(HIDE_AIRPLANE_TIP_KEY, '1');
-    else localStorage.removeItem(HIDE_AIRPLANE_TIP_KEY);
+    localStorage.setItem(HIDE_AIRPLANE_TIP_KEY, dontShowAirplaneChk.checked ? '1' : '0');
   } catch (e) {}
 }
 dontShowAirplaneChk.onchange = saveAirplaneTipPref;
 function openAirplaneModal() {
-  try { dontShowAirplaneChk.checked = localStorage.getItem(HIDE_AIRPLANE_TIP_KEY) === '1'; } catch (e) { dontShowAirplaneChk.checked = false; }
+  try { dontShowAirplaneChk.checked = localStorage.getItem(HIDE_AIRPLANE_TIP_KEY) !== '0'; } catch (e) { dontShowAirplaneChk.checked = true; }
   renderFaceModelUI();
   openModalA11y(airplaneModal);
 }
@@ -12256,8 +12505,7 @@ function isTourShowOnStart() {
 }
 function saveTourStartupPref() {
   try {
-    if (showTourOnStartChk.checked) localStorage.removeItem(TOUR_DONE_KEY);
-    else localStorage.setItem(TOUR_DONE_KEY, '1');
+    localStorage.setItem(TOUR_DONE_KEY, showTourOnStartChk.checked ? '0' : '1');
   } catch (e) {}
 }
 showTourOnStartChk.onchange = saveTourStartupPref;
@@ -12564,7 +12812,7 @@ function startTour(index) {
   airplaneModal.classList.add('hidden');
   setLayerMenu(false);
   if (panelMax) setPanelMax(false);
-  showTourOnStartChk.checked = isTourShowOnStart();
+  try { showTourOnStartChk.checked = localStorage.getItem(TOUR_DONE_KEY) === '0'; } catch (e) { showTourOnStartChk.checked = false; }
   if (I18N && tourLangSelect) tourLangSelect.value = I18N.getLang();
   tourActive = true;
   tourStepIdx = clamp(or(index, 0), 0, TOUR_STEPS.length - 1);
@@ -12580,7 +12828,7 @@ function startTour(index) {
 }
 
 function closeTour(savePref) {
-  if (savePref !== false) saveTourStartupPref();
+  saveTourStartupPref();
   tourActive = false;
   if (tourPosTimer) { clearTimeout(tourPosTimer); tourPosTimer = null; }
   syncTourStageDemo();
@@ -13292,6 +13540,7 @@ function applyHistorySnapshot(snap) {
     syncResultStaleUI();
     onSelection();
     scheduleAutoDraft();
+    sincronizaDedo();
     renderPeople();
   }
 }

@@ -537,3 +537,4 @@ Object.assign(window.TAPA_I18N.DICT["ja"], {
  "logTitle": "技術データ",
  "logNote": "不具合の修正にのみ使います。何も送信されず、ご自身でコピーしない限り端末内に残ります。"
 });
+Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleTapHint": "顔が漏れていますか？写真をタップしてください。"});

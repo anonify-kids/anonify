@@ -553,3 +553,4 @@ Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
  "logTitle": "技術資料",
  "logNote": "僅用於修復錯誤。不會傳送任何內容：除非你自己複製，否則只保留在你的裝置上。"
 });
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"simpleTapHint": "漏了臉孔？點擊照片上的位置。"});

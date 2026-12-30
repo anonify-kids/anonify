@@ -562,3 +562,4 @@ Object.assign(window.TAPA_I18N.DICT["he"], {
  "logTitle": "נתונים טכניים",
  "logNote": "משמשים רק לתיקון תקלות. שום דבר לא נשלח: הם נשארים במכשיר שלכם, אלא אם תעתיקו אותם בעצמכם."
 });
+Object.assign(window.TAPA_I18N.DICT["he"], {"simpleTapHint": "פנים חסרים? הקישו עליהם בתמונה."});

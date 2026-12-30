@@ -547,3 +547,4 @@ Object.assign(window.TAPA_I18N.DICT["fi"], {
  "logTitle": "Tekniset tiedot",
  "logNote": "Näitä käytetään vain vikojen korjaamiseen. Mitään ei lähetetä: ne pysyvät laitteellasi, ellet kopioi niitä itse."
 });
+Object.assign(window.TAPA_I18N.DICT["fi"], {"simpleTapHint": "Puuttuuko kasvot? Napauta niitä kuvassa."});
