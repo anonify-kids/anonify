@@ -49,6 +49,10 @@
     </button>
     <div class="topbar-mid">
       <span class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><rect x="6.5" y="9" width="11" height="3.6" rx="1.2" fill="currentColor" stroke="none"/><path d="M9.3 15.8c1.5.9 3.9.9 5.4 0"/></svg></span>Anonify</span>
+      <div id="emptyModeSeg" class="seg empty-mode-seg" role="group" aria-label="Modo">
+        <button type="button" id="emptyModeSimpleBtn" data-set-mode="simple" aria-pressed="true" data-i18n="modeSimple">Sencillo</button>
+        <button type="button" id="emptyModeProBtn" data-set-mode="pro" aria-pressed="false" data-i18n="modePro">Avanzado</button>
+      </div>
       <button type="button" id="modeToggleBtn" class="btn-mode-toggle" data-mode="simple" title="Ir a Avanzado" data-i18n-title="modeGoPro">
         <svg class="ico ico-mode-to-pro" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <svg class="ico ico-mode-to-simple" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -75,6 +79,7 @@
     </button>
   </div>
 </header>
+<div id="modeToast" class="mode-toast hidden" role="status" aria-live="polite"></div>
 
 <aside id="draftBanner" class="draft-banner hidden" aria-label="Borrador guardado" data-i18n-aria="draftBannerLabel">
   <div class="draft-banner-inner">
@@ -717,44 +722,66 @@
         <div id="reviewList" class="kf-chips hidden"></div>
       </section>
 
-      <p class="help">
-        <span data-i18n-html="helpFlow"><b>1.</b> Elige tu vídeo o foto · <b>2.</b> Añade las capas que quieras · <b>3.</b> Ajusta posición, tamaño o seguimiento · <b>4.</b> Exporta.</span><br>
-        <span class="help-privacy" id="helpPrivacyText" data-i18n="helpPrivacy">Privacidad total: ningún archivo sale de tu dispositivo y al exportar se eliminan los metadatos (EXIF, ubicación, cámara y fecha), incluso sin añadir capas. Una vez cargada la web, puedes activar el modo avión y seguirá funcionando.</span><br>
-        <span class="help-ver">Anonify · v1.36</span><br>
-        <span class="help-links">
-          <button type="button" id="footerTourBtn" class="help-link" data-i18n="tourBtnLabel">Tutorial</button>
-          <span class="help-sep" aria-hidden="true">·</span>
-          <button type="button" id="footerLegalBtn" class="help-link" data-i18n="legalLink">Privacidad y licencias</button>
-          <span class="help-sep" aria-hidden="true">·</span>
-          <a id="footerCoffeeLink" class="help-link help-link-coffee" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer">
-            <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
-            <span data-i18n="buyCoffeeLink">Invítame a un café</span>
+      <div class="help" id="proFooter">
+        <div class="help-empty-rows" id="proEmptyFooterRows">
+          <div class="help-pill-row is-empty-r1" id="proEmptyRow1">
+            <span class="help-ver help-pill" id="proVerLabelEmpty"></span>
+            <button type="button" id="footerLegalBtn" class="help-legal-pill help-pill help-fill">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="legalLink">Privacidad y licencias</span>
+            </button>
+          </div>
+          <div class="help-pill-row is-empty-r2" id="proEmptyRow2">
+            <button type="button" id="proEmptyHelpOpenBtn" class="help-q-btn help-pill is-q-labeled" aria-label="Ayuda" title="Ayuda" data-i18n-aria="helpTitle" data-i18n-title="helpTitle">
+              <span class="help-q-mark" aria-hidden="true">?</span>
+              <span class="help-q-txt" data-i18n="helpTitle">Ayuda</span>
+            </button>
+            <a id="proEmptyCoffeeLink" class="help-coffee-pill help-pill help-fill" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" aria-label="Invítame a un café" title="Invítame a un café" data-i18n-aria="buyCoffeeLink" data-i18n-title="buyCoffeeLink">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+              <span class="help-coffee-txt" data-i18n="buyCoffeeLink">Invítame a un café</span>
+            </a>
+          </div>
+        </div>
+        <div class="help-pill-row is-loaded-row hidden" id="proHelpVerRow">
+          <span class="help-ver help-pill" id="proVerLabel">Anonify · v1.37</span>
+          <button type="button" id="helpOpenBtn" class="help-q-btn help-pill is-q-icon" aria-label="Ayuda" title="Ayuda" data-i18n-aria="helpTitle" data-i18n-title="helpTitle">?</button>
+          <a id="proRowCoffeeLink" class="help-coffee-pill help-pill help-fill" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" aria-label="Invítame a un café" title="Invítame a un café" data-i18n-aria="buyCoffeeLink" data-i18n-title="buyCoffeeLink">
+            <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+            <span class="help-coffee-txt" data-i18n="buyCoffeeLink">Invítame a un café</span>
           </a>
-        </span>
-      </p>
+        </div>
+      </div>
     </div>
   </aside>
 
   <section id="simpleSheet" class="simple-sheet" aria-label="Modo sencillo" data-i18n-aria="modeSimple">
     <div id="simpleEmptyCard" class="simple-empty-card">
-      <p class="simple-empty-desc" data-i18n="simpleEmptyDesc">Elige un vídeo o una foto: tapa caras automáticamente y elimina metadatos (EXIF, ubicación, cámara y fecha), incluso sin añadir capas. Nada se sube.</p>
       <div class="help simple-footer-links">
-        <span class="help-ver" id="simpleVerLabel">Anonify · v1.36</span><br>
-        <span class="help-links">
-          <button type="button" id="simpleFooterTourBtn" class="help-link" data-i18n="tourBtnLabel">Tutorial</button>
-          <span class="help-sep" aria-hidden="true">·</span>
-          <button type="button" id="simpleFooterLegalBtn" class="help-link" data-i18n="legalLink">Privacidad y licencias</button>
-          <span class="help-sep" aria-hidden="true">·</span>
-          <a id="simpleFooterCoffeeLink" class="help-link help-link-coffee" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer">
-            <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
-            <span data-i18n="buyCoffeeLink">Invítame a un café</span>
-          </a>
-        </span>
+        <div class="help-empty-rows">
+          <div class="help-pill-row is-empty-r1" id="simpleEmptyRow1">
+            <span class="help-ver help-pill" id="simpleVerLabel">Anonify · v1.37</span>
+            <button type="button" id="simpleFooterLegalBtn" class="help-legal-pill help-pill help-fill">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="legalLink">Privacidad y licencias</span>
+            </button>
+          </div>
+          <div class="help-pill-row is-empty-r2" id="simpleEmptyRow2">
+            <button type="button" id="simpleEmptyHelpOpenBtn" class="help-q-btn help-pill is-q-labeled" aria-label="Ayuda" title="Ayuda" data-i18n-aria="helpTitle" data-i18n-title="helpTitle">
+              <span class="help-q-mark" aria-hidden="true">?</span>
+              <span class="help-q-txt" data-i18n="helpTitle">Ayuda</span>
+            </button>
+            <a id="simpleEmptyCoffeeLink" class="help-coffee-pill help-pill help-fill" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" aria-label="Invítame a un café" title="Invítame a un café" data-i18n-aria="buyCoffeeLink" data-i18n-title="buyCoffeeLink">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+              <span class="help-coffee-txt" data-i18n="buyCoffeeLink">Invítame a un café</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
     <div id="simpleEditorCard" class="simple-editor-card hidden">
-      <div class="simple-scrub-row">
+      <div id="simpleScrollBody" class="simple-scroll-body">
+        <div class="simple-scrub-row">
         <button type="button" id="simplePlayBtn" class="btn-icon btn-play simple-play-btn" title="Reproducir / Pausa" aria-label="Reproducir / Pausa" data-i18n-title="playPause" data-i18n-aria="playPause">
           <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7V5z"/></svg>
         </button>
@@ -801,14 +828,27 @@
         <p id="simpleSolidHint" class="anim-hint" data-i18n="solidHint">Para menores, lo más seguro es Sólido.</p>
       </div>
 
-      <div class="simple-actions-row">
-        <div class="simple-actions-left">
-          <button type="button" id="simpleToggleAllBtn" class="btn-mini simple-pill-btn" data-i18n="simpleShowAll">Mostrar todas</button>
-          <button type="button" id="simpleRescanBtn" class="btn-gear simple-rescan-btn" title="Volver a buscar" aria-label="Volver a buscar" data-i18n-title="facesAgain" data-i18n-aria="facesAgain">
-            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-          </button>
-          <button type="button" id="simpleToProBtn" class="btn-mini simple-pill-btn" data-i18n="simpleToPro">Ajustar en Avanzado</button>
+        <div class="simple-actions-row">
+          <div class="simple-actions-left">
+            <button type="button" id="simpleToggleAllBtn" class="btn-mini simple-pill-btn" data-i18n="simpleShowAll">Mostrar todas</button>
+            <button type="button" id="simpleRescanBtn" class="btn-gear simple-rescan-btn" title="Volver a buscar" aria-label="Volver a buscar" data-i18n-title="facesAgain" data-i18n-aria="facesAgain">
+              <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+            </button>
+            <button type="button" id="simpleToProBtn" class="btn-mini simple-pill-btn" data-i18n="simpleToPro">Ajustar en Avanzado</button>
+          </div>
         </div>
+        <div id="simpleLoadedFooter" class="help simple-loaded-footer hidden">
+          <div class="help-pill-row is-loaded-row" id="simpleHelpVerRow">
+            <span class="help-ver help-pill" id="simpleLoadedVer"></span>
+            <button type="button" id="simpleHelpOpenBtn" class="help-q-btn help-pill is-q-icon" aria-label="Ayuda" title="Ayuda" data-i18n-aria="helpTitle" data-i18n-title="helpTitle">?</button>
+            <a id="simpleRowCoffeeLink" class="help-coffee-pill help-pill help-fill" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" aria-label="Invítame a un café" title="Invítame a un café" data-i18n-aria="buyCoffeeLink" data-i18n-title="buyCoffeeLink">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
+              <span class="help-coffee-txt" data-i18n="buyCoffeeLink">Invítame a un café</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div id="simpleExportBar" class="simple-export-bar">
         <button type="button" id="simpleExportBtn" class="btn-export simple-export-cta" disabled>
           <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
           <span data-i18n="export">Exportar</span>
@@ -1126,7 +1166,10 @@
         <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
         <span data-i18n="settingsLegalBtn">Privacidad, aviso legal y licencias</span>
       </button>
-      <button type="button" id="wipeBtn" class="btn-settings-row" data-i18n="wipeBtn">Borrar todo lo guardado en este navegador</button>
+      <button type="button" id="wipeBtn" class="btn-settings-row is-danger">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        <span data-i18n="wipeBtn">Borrar todo lo guardado en este navegador</span>
+      </button>
       <a id="settingsCoffeeLink" class="btn-settings-row btn-coffee-row" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer">
         <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
         <span data-i18n="buyCoffeeBtn">Apoyar el proyecto (Buy Me a Coffee)</span>
@@ -1180,6 +1223,22 @@
         <span data-i18n="dontShowAgain">No volver a mostrar este aviso</span>
       </label>
       <button type="button" id="okAirplaneModalBtn" class="btn-export modal-ok-btn" data-i18n="airplaneGotIt">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div id="helpModal" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-head">
+      <span id="helpModalTitle" class="modal-head-title" data-i18n="helpTitle">Ayuda</span>
+      <button type="button" id="closeHelpModal" class="modal-close" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    </div>
+    <p id="helpModalSimpleDesc" class="modal-body-text hidden" data-i18n="simpleEmptyDesc">Elige un vídeo o una foto: tapa caras automáticamente y elimina metadatos (EXIF, ubicación, cámara y fecha), incluso sin añadir capas. Nada se sube.</p>
+    <ol id="helpModalSteps" class="legal-list help-modal-steps"></ol>
+    <p id="helpModalPrivacy" class="modal-body-text" data-i18n="helpPrivacy">Privacidad total: ningún archivo sale de tu dispositivo y al exportar se eliminan los metadatos (EXIF, ubicación, cámara y fecha), incluso sin añadir capas. Una vez cargada la web, puedes activar el modo avión y seguirá funcionando.</p>
+    <div class="help-modal-actions">
+      <button type="button" id="helpTourBtn" class="btn-soft" data-i18n="tourBtnLabel">Tutorial</button>
+      <button type="button" id="helpLegalBtn" class="btn-soft" data-i18n="legalLink">Privacidad y licencias</button>
     </div>
   </div>
 </div>

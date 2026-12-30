@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.36';
+  var LANG_VER = '1.37';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },
@@ -507,6 +507,10 @@
  "metaRemovedHint": "Estos datos iban ocultos en el archivo original y ya no están en el exportado.",
  "metaNoneTitle": "Archivo exportado sin metadatos",
  "metaNoneBody": "No se detectaron datos personales (GPS, cámara ni fecha) en el original.",
+ "metaNone": "El original no llevaba ubicación, cámara ni fecha.",
+ "helpTitle": "Ayuda",
+ "modeSimpleMsg": "Modo sencillo: elige qué caras tapar",
+ "modeProMsg": "Modo avanzado: capas, voz y efectos",
  "metaGps": "Ubicación GPS",
  "metaDevice": "Dispositivo",
  "metaLens": "Lente",

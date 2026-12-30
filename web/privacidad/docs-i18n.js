@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var DOCS_VER = '1.36';
+  var DOCS_VER = '1.37';
   var CF_URL = 'https://www.cloudflare.com/privacypolicy/';
   var AEPD_URL = 'https://www.aepd.es/';
   var ICO_URL = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/';
