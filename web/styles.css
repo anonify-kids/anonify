@@ -2563,3 +2563,21 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   .export-view { flex-direction: row; }
   .ev-panel { width: 320px; max-height: none; border-top: 0; border-left: 1px solid var(--line); }
 }
+
+/* ---------- Avanzado: una sola fila de caras, más grandes, con su menú a la vista ---------- */
+.layer-bar .layer-chips .layer-chip.con-cara { position: relative; width: 52px; height: 52px; min-height: 0; padding: 0; }
+.layer-bar .layer-chips.grandes .layer-chip.con-cara { width: 80px; height: 80px; }
+.chip-mas { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-inline-end: -6px; font-size: 18px; line-height: 1; color: var(--text-2); }
+.layer-chip.con-cara .chip-mas { position: absolute; right: 0; bottom: 0; width: 24px; height: 20px; margin: 0; border-radius: 9px 0 0 0; background: rgba(0, 0, 0, .68); color: #fff; font-size: 16px; }
+.layer-chips.grandes .layer-chip.con-cara .chip-mas { width: 32px; height: 26px; font-size: 20px; }
+
+/* ---------- Sencillo: Exportar y, al final del todo, versión, ayuda y café ---------- */
+.simple-scroll-body { overflow-x: hidden; scroll-padding-bottom: 76px; }
+.simple-scroll-body .simple-export-bar { position: sticky; bottom: 0; margin-top: auto; margin-inline: calc(-16px - var(--sal)) calc(-16px - var(--sar)); }
+@media (pointer: coarse), (max-width: 959px) {
+  .simple-scroll-body.has-custom-sb-y .simple-export-bar { margin-inline-end: -26px; }
+}
+.simple-scroll-body .simple-loaded-footer { margin-top: 0; }
+/* La versión, con un borde visible como sus vecinos */
+.help-pill.help-ver { background: var(--raise); border-color: var(--line-3); color: var(--text-2); }
+.help-pill.help-ver:hover, .help-pill.help-ver:active { background: var(--raise-2); color: var(--text); }

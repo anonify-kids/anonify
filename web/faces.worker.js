@@ -3,7 +3,7 @@
  * Anonify — faces.worker.js
  * Detección y verificación de caras en segundo plano (worker clásico con import() dinámico de ES module).
  */
-const WORKER_VER = '1.46';
+const WORKER_VER = '1.47';
 let vision = null;
 let fileset = null;
 let dets = { far: null, near: null };
@@ -71,10 +71,13 @@ function detectFacesFull(src, dispW, dispH, fino) {
       list = list.concat(detectIn('far', src, W > H ? off : 0, H > W ? off : 0, s, s));
     }
   }
-  if (fino) {
-    for (const lado of [s / 2, s / 3, s / 5]) {
+  const lados = { foto: [s / 2, s / 3, s / 5], todo: [s / 2, s / 3], medio: [s / 2, s / 3], fina: [s / 3] }[fino];
+  if (lados) {
+    for (const lado of lados) {
       const nx = Math.ceil((W - lado) / (lado * 0.7)) + 1, ny = Math.ceil((H - lado) / (lado * 0.7)) + 1;
       for (let i = 0; i < nx * ny; i++) {
+        // En el repaso normal los trozos pequeños solo van en los bordes, por donde entra la gente
+        if (fino === 'medio' && lado < s / 2 && i % nx && i % nx < nx - 1) continue;
         const x = ((W - lado) * (i % nx)) / (nx - 1), y = ((H - lado) * Math.floor(i / nx)) / (ny - 1);
         list = list.concat(detectIn('far', src, x, y, lado, lado).filter((f) => f.fw * W < lado * 0.35));
       }
@@ -83,10 +86,10 @@ function detectFacesFull(src, dispW, dispH, fino) {
   return mergeFaces(list, dispW, dispH);
 }
 
-function detectFacesNear(src, x, y, fw, grow) {
+function detectFacesNear(src, x, y, fw, grow, lejos) {
   const W = src.width, H = src.height;
-  const side = clamp(fw * W * 3 * grow, 64, Math.min(W, H));
-  return detectIn('near', src, clamp(x * W - side / 2, 0, W - side), clamp(y * H - side / 2, 0, H - side), side, side);
+  const side = clamp(fw * W * (lejos ? 5 : 3) * grow, 64, Math.min(W, H));
+  return detectIn(lejos ? 'far' : 'near', src, clamp(x * W - side / 2, 0, W - side), clamp(y * H - side / 2, 0, H - side), side, side);
 }
 
 async function pickDelegate(make, sample, options) {
@@ -174,10 +177,10 @@ self.onmessage = async (e) => {
       const t0 = performance.now();
       try {
         let faces = m.full === 'rapido' ? mergeFaces(detectIn('far', bmp, 0, 0, bmp.width, bmp.height), m.dispW, m.dispH)
-          : (m.full ? detectFacesFull(bmp, m.dispW, m.dispH, m.full === 'foto') : []);
+          : (m.full ? detectFacesFull(bmp, m.dispW, m.dispH, m.full) : []);
         if (Array.isArray(m.nearList) && m.nearList.length) {
           for (const q of m.nearList) {
-            faces = faces.concat(detectFacesNear(bmp, q.x, q.y, q.fw, q.grow));
+            faces = faces.concat(detectFacesNear(bmp, q.x, q.y, q.fw, q.grow, q.lejos));
           }
           faces = mergeFaces(faces, m.dispW, m.dispH);
         }

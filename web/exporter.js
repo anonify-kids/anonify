@@ -145,6 +145,54 @@
       canvas = Comp.makeCanvas(outW, outH);
       const ctx = canvas.getContext('2d', { alpha: false });
       let tsOffset = 0;
+      // Qué va más rápido en este aparato: los datos del fotograma o el lienzo. Se mide con un fotograma real, sus máscaras y el codificador
+      const Datos = root.TapaDatos, pintor = Datos ? Datos.crea(Comp, outW, outH) : null;
+      const opcionesDe = (s) => ({ frameDur: s.duration, clean: null, sourceOf: sourceOf });
+      let metodo = 'lienzo', prueba = null, datosMs = 0, fallo = '';
+      const mide = async (haz) => {
+        const n = 10, out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() });
+        const src = new MB.VideoSampleSource({ codec: chosen.codec, quality: MB.QUALITY_HIGH, hardwareAcceleration: chosen.hardwareAcceleration });
+        try {
+          out.addVideoTrack(src);
+          await out.start();
+          const t0 = performance.now();
+          for (let i = 0; i < n; i++) {
+            const v = await haz();
+            v.setTimestamp(i / 30);
+            await src.add(v);
+            v.close();
+          }
+          src.close();
+          await out.finalize();
+          return Math.round((performance.now() - t0) / n);
+        } catch (e) {
+          try { await out.cancel(); } catch (x) {}
+          throw e;
+        }
+      };
+      // De momento el método rápido va solo en Safari y en iPhone, donde está probado
+      const nav = navigator.userAgent, safari = /AppleWebKit/.test(nav) && !/Chrome|Chromium|Android/.test(nav);
+      if (pintor && (opts.metodo === 'datos' || (opts.metodo !== 'lienzo' && safari))) {
+        let s = null;
+        try {
+          const l = layers.find((v) => v.type !== 'voice' && !v.off), t = l ? l.start + Math.min(1, (l.end - l.start) / 2) : 0;
+          s = await new MB.VideoSampleSink(vt).getSample(Math.max(await vt.getFirstTimestamp(), t));
+          if (!s || !Datos.vale(s, outW, outH)) throw new Error('formato ' + (s && s.format));
+          prueba = { datos: await mide(async () => (await pintor(MB, s, t, layers, opcionesDe(s))).sale) };
+          if (opts.metodo !== 'datos' && prueba.datos > 50) {
+            prueba.lienzo = await mide(async () => {
+              s.drawWithFit(ctx, { fit: 'fill' });
+              Comp.drawLayers(ctx, outW, outH, t, layers, opcionesDe(s));
+              return new MB.VideoSample(canvas, { timestamp: 0, duration: s.duration });
+            });
+          }
+          if (opts.metodo === 'datos' || !(prueba.lienzo < prueba.datos)) metodo = 'datos';
+        } catch (e) {
+          fallo = String((e && e.message) || e);
+        } finally {
+          if (s) s.close();
+        }
+      }
 
       const conv = await MB.Conversion.init({
         input: inp,
@@ -165,8 +213,24 @@
             forceTranscode: true,
             processedWidth: outW,
             processedHeight: outH,
-            process: (sample) => {
+            process: async (sample) => {
               const tIn = sample.timestamp - tsOffset;
+              if (metodo === 'datos') {
+                const a = performance.now();
+                let r = null;
+                try { r = await pintor(MB, sample, tIn, layers, opcionesDe(sample)); }
+                catch (e) { metodo = 'lienzo'; fallo = String((e && e.message) || e); }
+                if (r) {
+                  const b = performance.now();
+                  datosMs += b - a;
+                  frames++;
+                  if (onFrame) {
+                    onFrame(tIn, r.marco, frames);
+                    thumbMs += performance.now() - b;
+                  }
+                  return r.sale;
+                }
+              }
               const t0 = performance.now();
               sample.drawWithFit(ctx, { fit: 'fill' });
               const t1 = performance.now();
@@ -252,7 +316,11 @@
         thumbMs: +thumbMs.toFixed(1),
         pasoMs: +pasoMs.toFixed(1),
         giro: giro,
-        frames: frames
+        frames: frames,
+        metodo: metodo,
+        prueba: prueba,
+        datosMs: Math.round(datosMs),
+        fallo: fallo
       };
 
       if (useStream) {

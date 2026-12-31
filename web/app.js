@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.46';
+const APP_VER = '1.47';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -1084,7 +1084,9 @@ function getVoiceModeLabel(mode) {
   if (mode === 'disguise') return tr('voiceDisguise');
   return tr('voiceMute');
 }
+var chipsScroll = 0;
 function renderLayerBar() {
+  chipsScroll = layerChips.scrollLeft;
   layerChips.innerHTML = '';
   if (!layers.length) {
     const e = document.createElement('span');
@@ -1107,7 +1109,16 @@ function renderLayerBar() {
     else { label = or(l.fileName, tr('imgGif')); icon = (l.media && l.media.kind === 'anim') ? ICON_GIF : ICON_IMAGE; }
     b.innerHTML = icon + '<span class="chip-lbl">' + escapeHtml(label) + '</span>';
     b.title = label;
-    b.onclick = () => { if (activeLayerId !== l.id) selectLayer(l.id); };
+    // Los tres puntos abren el mismo menú que dejar pulsado
+    const mas = document.createElement('span');
+    mas.className = 'chip-mas';
+    mas.setAttribute('aria-hidden', 'true');
+    mas.textContent = '⋯';
+    b.appendChild(mas);
+    b.onclick = (e) => {
+      if (e.target.closest('.chip-mas')) { openHoldMenu(l.id, e.clientX, e.clientY); return; }
+      if (activeLayerId !== l.id) selectLayer(l.id);
+    };
     if (isAct) activeChip = b;
     layerChips.appendChild(b);
   });
@@ -1298,7 +1309,9 @@ const PERF_TIER_KEY = 'anonify_perf_tier_v1';
 let measuredSlow = false;
 try { measuredSlow = localStorage.getItem(PERF_TIER_KEY) === 'slow'; } catch (e) {}
 function getFrameCacheMax() { return measuredSlow ? 24 : 48; }
-function getScanMaxDim() { return measuredSlow ? 640 : 960; }
+let msDetector = 99;
+// Si el detector es rápido se busca en grande, aunque leer el vídeo sea lento
+function getScanMaxDim() { return measuredSlow && msDetector > 25 ? 640 : 960; }
 function setMeasuredSlow(isSlow) {
   measuredSlow = !!isSlow;
   try { localStorage.setItem(PERF_TIER_KEY, measuredSlow ? 'slow' : 'fast'); } catch (e) {}
@@ -6353,7 +6366,8 @@ let layersSig = '';
 }
 function capaMini(l) {
   if (l.type === 'voice') return null;
-  const c = makeCanvas(72, 72), x = c.getContext('2d');
+  const c = makeCanvas(216, 216), x = c.getContext('2d');
+  x.scale(3, 3);
   const p = l.person ? people.find((v) => v.id === l.person) : null;
   const shot = p ? p.tracks.map((k) => k.shots[0]).filter((s) => s && s.c && s.c.width).sort((a, b) => b.q - a.q)[0] : null;
   if (shot) { x.drawImage(shot.c, 46, 46, 164, 164, 0, 0, 72, 72); return c; }
@@ -6395,7 +6409,8 @@ function chipsConCara() {
     chip.setAttribute('aria-label', chip.title);
   });
   chipCaras.forEach((v, id) => { if (!vivos.has(id)) chipCaras.delete(id); });
-  layerChips.classList.toggle('dos-filas', layers.length > 6);
+  layerChips.classList.toggle('grandes', layers.length > 6);
+  layerChips.scrollLeft = chipsScroll;
   const act = layerChips.querySelector('.layer-chip.is-active');
   if (act) {
     const a = act.offsetLeft, b = a + act.offsetWidth;
@@ -8507,6 +8522,7 @@ async function ensureFacesWorker(nearUrl, farUrl) {
       saveCachedMpDelegate(res.preferredDelegate);
       try { localStorage.setItem('anonify_delegado_medido_v2', '1'); } catch (e) {}
       apunta('detector: ' + JSON.stringify(res.medidas || {}) + ' ms, elegido ' + res.preferredDelegate);
+      msDetector = Math.min(99, ...Object.values(res.medidas || {}));
     }
     facesWorkerReady = true;
     return true;
@@ -8684,10 +8700,10 @@ function mergeFaces(list) {
   });
   return out;
 }
-function detectFacesNear(st, canvas, x, y, fw, grow) {
+function detectFacesNear(st, canvas, x, y, fw, grow, lejos) {
   const W = canvas.width, H = canvas.height;
-  const side = clamp(fw * W * 3 * grow, 64, Math.min(W, H));
-  return detectIn(st, 'near', canvas, clamp(x * W - side / 2, 0, W - side), clamp(y * H - side / 2, 0, H - side), side, side);
+  const side = clamp(fw * W * (lejos ? 5 : 3) * grow, 64, Math.min(W, H));
+  return detectIn(st, lejos ? 'far' : 'near', canvas, clamp(x * W - side / 2, 0, W - side), clamp(y * H - side / 2, 0, H - side), side, side);
 }
 function detectFacesFull(st, canvas, fino) {
   const W = canvas.width, H = canvas.height, s = Math.min(W, H);
@@ -8700,10 +8716,13 @@ function detectFacesFull(st, canvas, fino) {
       list = list.concat(detectIn(st, 'far', canvas, W > H ? off : 0, H > W ? off : 0, s, s));
     }
   }
-  if (fino) {
-    for (const lado of [s / 2, s / 3, s / 5]) {
+  const lados = { foto: [s / 2, s / 3, s / 5], todo: [s / 2, s / 3], medio: [s / 2, s / 3], fina: [s / 3] }[fino];
+  if (lados) {
+    for (const lado of lados) {
       const nx = Math.ceil((W - lado) / (lado * 0.7)) + 1, ny = Math.ceil((H - lado) / (lado * 0.7)) + 1;
       for (let i = 0; i < nx * ny; i++) {
+        // En el repaso normal los trozos pequeños solo van en los bordes, por donde entra la gente
+        if (fino === 'medio' && lado < s / 2 && i % nx && i % nx < nx - 1) continue;
         const x = ((W - lado) * (i % nx)) / (nx - 1), y = ((H - lado) * Math.floor(i / nx)) / (ny - 1);
         list = list.concat(detectIn(st, 'far', canvas, x, y, lado, lado).filter((f) => f.fw * W < lado * 0.35));
       }
@@ -8817,9 +8836,9 @@ async function detectOnBackend(st, canvas, full, nearList, dw, dh) {
   }
   const t0 = performance.now();
   let faces = full === 'rapido' ? mergeFaces(detectIn(st, 'far', canvas, 0, 0, canvas.width, canvas.height))
-    : (full ? detectFacesFull(st, canvas, full === 'foto') : []);
+    : (full ? detectFacesFull(st, canvas, full) : []);
   if (Array.isArray(nearList) && nearList.length) {
-    nearList.forEach((q) => { faces = faces.concat(detectFacesNear(st, canvas, q.x, q.y, q.fw, q.grow)); });
+    nearList.forEach((q) => { faces = faces.concat(detectFacesNear(st, canvas, q.x, q.y, q.fw, q.grow, q.lejos)); });
     faces = mergeFaces(faces);
   }
   perfMetrics.detectMsTotal += performance.now() - t0;
@@ -8921,7 +8940,7 @@ function tolerancesFor(raw) {
 // Un tamaño suelto muy distinto de los de al lado no cuenta
 function tamanoEstable(raw) {
   return raw.map((p) => {
-    const s = raw.filter((q) => Math.abs(q.time - p.time) <= 0.6).map((q) => q.size).sort((a, b) => a - b), m = s[s.length >> 1];
+    const s = raw.filter((q) => Math.abs(q.time - p.time) <= 1.5).map((q) => q.size).sort((a, b) => a - b), m = s[(s.length - 1) >> 1];
     return { ...p, size: clamp(p.size, m * 0.8, m * 1.25) };
   });
 }
@@ -9319,14 +9338,14 @@ function matchFaces(tracks, faces, canvas, t) {
     used.add(k);
     used.add(f);
     if (t - k.t > 0.35) k.lost.push([k.t, t]);
-    Object.assign(k, { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0 });
+    Object.assign(k, { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: Math.max(k.max || 0, f.score) });
     k.raw.push(facePoint(f, t));
     addShot(k, canvas, f, t);
   });
   live.forEach((k) => { if (!used.has(k)) k.missed++; });
   faces.forEach((f) => {
     if (used.has(f)) return;
-    const k = { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, lost: [], raw: [facePoint(f, t)], shots: [] };
+    const k = { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: f.score, lost: [], raw: [facePoint(f, t)], shots: [] };
     addShot(k, canvas, f, t);
     tracks.push(k);
   });
@@ -9554,7 +9573,7 @@ async function buscaCaras(st, canvas, full, nearList, g) {
   const r = girado(canvas, g), k = canvas.width / r.width;
   const cerca = (nearList || []).map((q) => {
     const [x, y] = aGirado(q.x, q.y, g);
-    return { x: x, y: y, fw: q.fw * k, grow: q.grow };
+    return { x: x, y: y, fw: q.fw * k, grow: q.grow, lejos: q.lejos };
   });
   const caras = await detectOnBackend(st, r, full, cerca, g % 2 ? dispH : dispW, g % 2 ? dispW : dispH);
   return mergeFaces(caras.map((f) => {
@@ -9599,6 +9618,11 @@ async function sigueCabezas(personas, fr) {
     const i = donde.get(q.time);
     if (i !== undefined) vistas[i].push({ k: k, x: q.x * W, y: q.y * H, ancho: q.size * W });
   })));
+  const sigueDesde = (k, q, i0, dir, seg) => self.TapaSeguidor.sigue(fr, i0, dir, { x: q.x * W, y: q.y * H, ancho: q.size * W }, {
+    segundos: seg,
+    choca: (i, x, y, ancho) => vistas[i].some((v) => v.k !== k && Math.hypot(v.x - x, v.y - y) < ancho * 0.35),
+    tapada: (i, x, y) => vistas[i].some((v) => v.k !== k && Math.abs(v.x - x) < v.ancho * 0.5 && Math.abs(v.y - y) < v.ancho * 0.7)
+  });
   const tareas = [];
   personas.forEach((p) => {
     const mejor = Math.max(0, ...p.tracks.map((k) => k.confirm || 0));
@@ -9606,22 +9630,18 @@ async function sigueCabezas(personas, fr) {
     p.tracks.forEach((k) => tareas.push({ k: k, sure: !!p.sure, mejor: mejor }));
   });
   tareas.sort((a, b) => b.sure - a.sure || b.mejor - a.mejor || b.k.raw.length - a.k.raw.length);
-  for (const { k, mejor } of tareas) {
+  for (const { k, sure, mejor } of tareas) {
     k.antes = [];
     k.despues = [];
     k.finAntes = k.finDespues = 'tiempo';
     k.parAntes = k.parDespues = null;
     k.camAntes = k.camDespues = false;
-    const seg = mejor >= 0.5 ? 30 : 10;
+    const seg = sure ? 30 : mejor >= 0.4 && k.raw.length >= 8 ? 10 : 2;
     for (const dir of [-1, 1]) {
       if (trackCancelRequested) throw new Error('__CANCEL__');
       const q = dir < 0 ? k.raw[0] : k.raw[k.raw.length - 1], i0 = donde.get(q.time);
       if (i0 === undefined || performance.now() - t0 > tope) continue;
-      const r = self.TapaSeguidor.sigue(fr, i0, dir, { x: q.x * W, y: q.y * H, ancho: q.size * W }, {
-        segundos: seg,
-        choca: (i, x, y, ancho) => vistas[i].some((v) => v.k !== k && Math.hypot(v.x - x, v.y - y) < ancho * 0.35),
-        tapada: (i, x, y) => vistas[i].some((v) => v.k !== k && Math.abs(v.x - x) < v.ancho * 0.5 && Math.abs(v.y - y) < v.ancho * 0.7)
-      });
+      const r = sigueDesde(k, q, i0, dir, seg);
       let pts = r.puntos.map((p) => ({ time: p.t, x: clamp(p.x / W, 0, 1), y: clamp(p.y / H, 0, 1), size: clamp(q.size * 1.05 * clamp(p.ancho / (q.size * W), 0.95, 1.15), 0.03, 1.2), rot: 0 }));
       if (dir < 0) pts.reverse();
       if (pts.length > 2) pts = buildFaceKeyframes(pts, []);
@@ -9642,6 +9662,33 @@ async function sigueCabezas(personas, fr) {
       if (dir < 0) { k.antes = pts; k.finAntes = r.fin; k.parAntes = r.parecido; }
       else { k.despues = pts; k.finDespues = r.fin; k.parDespues = r.parecido; }
       await sleep(0);
+    }
+    // Los huecos de dentro de la pista también siguen la cabeza, desde los dos lados
+    const relleno = [], huecos = [];
+    k.lost.forEach((h) => {
+      const a = k.raw.find((q) => Math.abs(q.time - h[0]) < 0.002), b = k.raw.find((q) => Math.abs(q.time - h[1]) < 0.002), lados = [];
+      if (a && b && performance.now() - t0 <= tope) [[a, 1, b], [b, -1, a]].forEach(([q, dir, fin], n) => {
+        const i0 = donde.get(q.time);
+        if (i0 === undefined) return;
+        const l = [{ time: q.time, x: q.x, y: q.y }].concat(sigueDesde(k, q, i0, dir, h[1] - h[0] + 0.05).puntos.map((p) => ({ time: p.t, x: p.x / W, y: p.y / H })));
+        const u = l.find((p) => Math.abs(p.time - fin.time) < 0.002);
+        if (u && entrePuntos(u, fin) <= 0.6 * fin.size) lados[n] = { l: l, dx: fin.x - u.x, dy: fin.y - u.y };
+      });
+      if (!lados[0] && !lados[1]) { huecos.push(h); return; }
+      fr.forEach((f) => {
+        if (f.t < h[0] + 0.01 || f.t > h[1] - 0.01) return;
+        const u = (f.t - h[0]) / (h[1] - h[0]);
+        const [m, n] = [0, 1].map((i) => {
+          const s = lados[i], v = s && s.l.find((p) => Math.abs(p.time - f.t) < 0.002), r = i ? 1 - u : u;
+          return v ? { x: v.x + s.dx * r, y: v.y + s.dy * r } : null;
+        });
+        const p = m && n ? { x: m.x + (n.x - m.x) * u, y: m.y + (n.y - m.y) * u } : m || n;
+        if (p) relleno.push({ time: f.t, x: clamp(p.x, 0, 1), y: clamp(p.y, 0, 1), size: 1.1 * (a.size + (b.size - a.size) * u), rot: 0 });
+      });
+    });
+    if (relleno.length) {
+      k.kfs = buildFaceKeyframes(k.raw.concat(relleno).sort((p, q) => p.time - q.time), huecos);
+      k.huecos = huecos;
     }
   }
   apunta('seguir cabezas: ' + tareas.length + ' caras en ' + Math.round(performance.now() - t0) + ' ms');
@@ -9686,7 +9733,9 @@ async function findPeople(opts) {
         workC.height = 0;
       }
     } else {
-      let idx = 0;
+      // Las caras pequeñas se buscan a trozos cada poco. Con un detector lento, más espaciado
+      const cadaFina = clamp(msDetector * 0.045, 0.6, 2) * (duration > 60 ? 1.6 : 1);
+      let idx = 0, proxFina = 0, finas = 0;
       giro = await sentidoDe(st, 1.5, async (mira) => {
         const pasoG = Math.max(0.2, (duration - firstTs) / 2);
         await scanVideoFrames(firstTs + pasoG / 2, duration, pasoG, 'facesChecking', mira);
@@ -9694,17 +9743,23 @@ async function findPeople(opts) {
       giroMedia = giro;
       scanStats = await scanVideoFrames(firstTs, duration, paso, 'scanProgress', async (canvas, t) => {
         if (minis) minis.guarda(canvas, t);
-        const doFull = idx++ % 2 === 0;
-        let faces = doFull ? await buscaCaras(st, canvas, true, [], giro) : (measuredSlow && tracks.length > 1 ? await buscaCaras(st, canvas, 'rapido', [], giro) : []);
+        const doFull = idx++ % 2 === 0, fina = doFull && t >= proxFina;
+        if (fina) { proxFina = t + cadaFina - 0.01; finas++; }
+        let faces = doFull ? await buscaCaras(st, canvas, fina ? (finas % 2 ? 'medio' : 'fina') : true, [], giro) : (measuredSlow && tracks.length > 1 ? await buscaCaras(st, canvas, 'rapido', [], giro) : []);
         if (giro && doFull) faces = mergeFaces(faces.concat(await detectOnBackend(st, canvas, 'rapido', [])));
         const nearList = [];
         tracks.forEach((k) => {
-          if (t - k.t > 1.5 || faces.some((f) => trackDist(f, k) < k.fw * 0.7)) return;
+          if (t - k.t > 1.5 || (k.raw.length < 3 && k.missed >= 5) || faces.some((f) => trackDist(f, k) < k.fw * 0.7)) return;
           nearList.push({ x: k.x, y: k.y, fw: k.fw, grow: 1 + k.missed * 0.25 });
         });
+        // Quien se acaba de perder puede volver por el mismo sitio: se mira ahí durante 6 s
+        if (doFull) tracks.filter((k) => t - k.t > 1.5 && t - k.t <= 6 && k.raw.length >= 4 && !faces.some((f) => trackDist(f, k) < k.fw * 2))
+          .sort((a, b) => b.t - a.t).slice(0, 3)
+          .forEach((k) => nearList.push({ x: k.x, y: k.y, fw: k.fw, grow: 1, lejos: true }));
         if (nearList.length) faces = mergeFaces(faces.concat(await buscaCaras(st, canvas, false, nearList, giro)));
         matchFaces(tracks, faces, canvas, t);
       });
+      apunta('buscar: ' + getScanMaxDim() + ' px, ' + finas + ' repasos de caras pequeñas');
     }
     if (!scanStats || scanStats.analyzed === 0) {
       hideProgress();
@@ -9718,12 +9773,14 @@ async function findPeople(opts) {
       if (trackCancelRequested) throw new Error('__CANCEL__');
       const brief = !photoModeNow && k.raw.length < 3 && duration >= 1;
       if (await verifyTrackBackend(st, k, { singleFrame: photoModeNow })) {
-        if (brief && k.confirm < 0.4) continue;
+        if (brief && k.confirm < 0.4 && (k.max || 0) < 0.6) continue;
         if (brief) k.sure = false;
         keep.push(k);
       }
       await sleep(0);
     }
+    const fuera = photoModeNow ? [] : tracks.filter((k) => !keep.includes(k)).sort((a, b) => (b.max || 0) - (a.max || 0));
+    if (fuera.length) apunta('descartadas ' + fuera.length + ': ' + fuera.slice(0, 15).map((k) => k.raw[0].time.toFixed(1) + 's en ' + Math.round(k.raw[0].x * 100) + ',' + Math.round(k.raw[0].y * 100) + ' nota ' + Math.round((k.max || 0) * 100) + ' comp ' + Math.round((k.confirm || 0) * 100)).join(' | '));
     const isNew = (k) => k.raw.filter((q) => faceCoverage({ cx: q.x, cy: q.y, fw: q.size / 1.5 }, q.time) >= FACE_COVER_MIN).length < k.raw.length * 0.7 || (!prevKeep.length && expuestos(k).length > 0);
     const prevKeep = people.filter((p) => personCoverState(p) !== 'none');
     const prevKeepSet = new Set(prevKeep);
@@ -9923,6 +9980,12 @@ function coverPeople(list, on, rehacer) {
     }
     p.tracks.forEach((k) => {
       if (trackIsCovered(k, p.id) && !(rehacer && expuestos(k).length)) return;
+      // Una cara dudosa que ya queda tapada por la máscara de otra no necesita la suya
+      if (!p.sure && !rehacer && !isPhotoMode() && !layers.some((l) => l.person === p.id) &&
+        k.raw.every((q) => faceCoverage({ cx: q.x, cy: q.y + ((q.size / 1.5) * 0.1 * dispW) / dispH, fw: q.size / 1.5 }, q.time) >= FACE_COVER_MIN)) {
+        k.suelta = true;
+        return;
+      }
       const t0 = k.raw[0].time, t1 = k.t;
       const dentro = (l) => { const fin = Math.min(l.end, t1 + 0.3); return Math.min(fin, t1) - Math.max(l.start, t0) > (fin - l.start) / 2; };
       const quita = layers.filter((l) => l.person === p.id && ((l.off && l.end >= t0 && l.start <= t1) || (rehacer && (l.id === k.capa || dentro(l)))));
@@ -9939,7 +10002,7 @@ function coverPeople(list, on, rehacer) {
         l.untouchedEnd = false;
       }
       l.keyframes = k.kfs.map((q) => ({ time: q.time, x: q.x, y: q.y, size: q.size, rot: 0 }));
-      l.lostRanges = k.lost.length ? k.lost.map((r) => r.slice()) : null;
+      l.lostRanges = (k.huecos || k.lost).length ? (k.huecos || k.lost).map((r) => r.slice()) : null;
       if (!isPhotoMode()) {
         const copia = (q) => ({ time: q.time, x: q.x, y: q.y, size: q.size, rot: 0 });
         if (k.antes && k.antes.length) {
@@ -10235,6 +10298,11 @@ if (simpleToggleAllBtn) {
     coverPeople(people.slice(), !anyCovered);
   };
 }
+// En Sencillo, Exportar va antes que la versión, la ayuda y el café, y se queda pegado abajo al deslizar
+{
+  const cuerpo = $('simpleScrollBody'), barra = document.querySelector('.simple-export-bar'), pie = cuerpo && cuerpo.querySelector('.simple-loaded-footer');
+  if (barra && pie) pie.before(barra);
+}
 if (simpleExportBtn) simpleExportBtn.onclick = () => { if (!renderBtn.disabled) renderBtn.click(); };
 if (simpleFilmstripTrack) {
   let fsScrub = false;
@@ -10415,8 +10483,8 @@ async function reviewUncoveredFaces() {
           await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
         });
       }
-      scanStats = await scanVideoFrames(firstTs, duration, 0.25, 'scanProgress', async (canvas, t) => {
-        const faces = await buscaCaras(st, canvas, true, [], giroMedia);
+      scanStats = await scanVideoFrames(firstTs, duration, 0.5, 'scanProgress', async (canvas, t) => {
+        const faces = await buscaCaras(st, canvas, 'todo', [], giroMedia);
         if (!faces.some((f) => f.score >= 0.5 && faceCoverage(f, t, true) < FACE_COVER_MIN)) return;
         const last = ranges[ranges.length - 1];
         if (last && t - last[1] <= 0.6) last[1] = t;
@@ -10435,6 +10503,11 @@ async function reviewUncoveredFaces() {
       else showStatus(tr('reviewOk'), 'ok');
       return;
     }
+    // Título, para que se entienda qué son los botones con tiempos
+    const tit = document.createElement('p');
+    tit.textContent = tr('reviewFound', { n: ranges.length });
+    Object.assign(tit.style, { flex: '0 0 100%', gridColumn: '1 / -1', margin: '0 0 4px' });
+    reviewList.appendChild(tit);
     ranges.slice(0, 30).forEach(([a]) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -10592,6 +10665,7 @@ async function runConversion(withAudio, onFrame, hwPref, exportLayers, opfsTarge
     ensureAacEncoder: ensurePageAacEncoder,
     forceWasmAac: exportWasmAac,
     onConversion(c) { currentConversion = c; },
+    metodo: QS.get('metodo'),
     onProgress(p) { lastConvProgress = p; },
     onFrame(ts, c, count) { if (onFrame) onFrame(ts, c, count); }
   });
@@ -10663,6 +10737,7 @@ async function runExportInWorker(opts) {
         withAudio: !!opts.withAudio,
         forceWasmAac: exportWasmAac,
         hwPref: opts.hwPref || null,
+        metodo: QS.get('metodo'),
         totalFrames: opts.totalFrames,
         duration: duration,
         thumbW: opts.thumbW,

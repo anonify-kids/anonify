@@ -3,12 +3,12 @@ try {
   globalThis[Symbol.for('mediabunny:workerUrl')] = new URL('mediabunny.worker.js', self.location.href).href;
   globalThis[Symbol.for('@mediabunny/aac-encoder:workerUrl')] = new URL('mediabunny-aac-encoder.worker.js', self.location.href).href;
 } catch (e) {}
-importScripts('mediabunny.min.js', 'compositor.js', 'voice-fx.js', 'exporter.js');
+importScripts('mediabunny.min.js', 'compositor.js', 'voice-fx.js', 'datos.js', 'exporter.js');
 const MB = self.Mediabunny;
 const Comp = self.TapaCompositor;
 const VoiceFx = self.TapaVoiceFx;
 const Exp = self.TapaExporter;
-const WORKER_VER = '1.46';
+const WORKER_VER = '1.47';
 let aacEncLoaded = false;
 async function ensureAacEncoder() {
   if (!aacEncLoaded) {
@@ -161,6 +161,7 @@ self.onmessage = async (e) => {
       layers: layers,
       withAudio: !!m.withAudio,
       forceWasmAac: !!m.forceWasmAac,
+      metodo: m.metodo || null,
       hwPref: m.hwPref || null,
       opfsTarget: opfsTarget,
       voiceFx: VoiceFx,
