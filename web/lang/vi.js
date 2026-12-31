@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["vi"] = {
  "catSymbols": "Biểu tượng",
  "languageLabel": "Ngôn ngữ",
  "privacyTitle": "Quyền riêng tư & chế độ máy bay",
- "privacyText": "Không có gì rời khỏi thiết bị của bạn. Khi trang đã tải xong, bạn có thể bật chế độ máy bay và tiếp tục chọn video hoặc ảnh, chỉnh sửa và xuất ngoại tuyến. Tính năng theo dõi khuôn mặt tự động (~11 MB) và bộ mã hóa âm thanh tùy chọn để che giọng (~2 MB) sẽ tải cục bộ lần đầu nếu cần.",
+ "privacyText": "Không có gì rời khỏi thiết bị của bạn. Khi trang đã tải xong, bạn có thể bật chế độ máy bay và tiếp tục chọn video hoặc ảnh, chỉnh sửa và xuất ngoại tuyến. Tính năng theo dõi khuôn mặt tự động (~11–23 MB) và bộ mã hóa âm thanh tùy chọn để che giọng (~2 MB) sẽ tải cục bộ lần đầu nếu cần.",
  "airplaneReadyBtn": "Chuẩn bị chế độ máy bay đầy đủ",
- "airplaneDownloading": "Đang tải tệp cục bộ (~11–13 MB)…",
+ "airplaneDownloading": "Đang tải tệp cục bộ (~11–25 MB)…",
  "airplaneReadyOk": "Các tệp cục bộ (theo dõi khuôn mặt và bộ mã hóa âm thanh nếu trình duyệt cần) đã được lưu trên thiết bị. Mọi tính năng sẵn sàng ở chế độ máy bay.",
  "airplaneOfflineErr": "Tải thất bại (đang ngoại tuyến?). Hãy kết nối một lần.",
  "helpFlow": "<b>1.</b> Chọn video hoặc ảnh · <b>2.</b> Thêm lớp bạn muốn · <b>3.</b> Chỉnh vị trí, kích thước hoặc theo dõi · <b>4.</b> Xuất.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["vi"] = {
  "resetRotation": "Đặt lại xoay (0°)",
  "backToVideo": "Quay lại bản xem trước",
  "airplaneModalBody": "Mọi xử lý đều diễn ra trên điện thoại hoặc máy tính của bạn, không tải gì lên máy chủ. Bạn không cần ngắt mạng, nhưng để yên tâm hơn, sau khi trang đã tải xong bạn có thể bật chế độ máy bay trước khi chọn video hoặc ảnh và làm việc ngoại tuyến.",
- "airplaneModalFaceNote": "Nếu muốn dùng mọi tính năng ngoại tuyến (theo dõi khuôn mặt và che giọng trên mọi trình duyệt), hãy lưu các tệp cục bộ này (~11–13 MB) trước khi bật chế độ máy bay. Chỉnh tay hoặc xuất không tiếng không cần tải thêm.",
+ "airplaneModalFaceNote": "Nếu muốn dùng mọi tính năng ngoại tuyến (theo dõi khuôn mặt và che giọng trên mọi trình duyệt), hãy lưu các tệp cục bộ này (~11–25 MB) trước khi bật chế độ máy bay. Chỉnh tay hoặc xuất không tiếng không cần tải thêm.",
  "dontShowAgain": "Không hiện lại",
  "airplaneGotIt": "Đã hiểu",
  "tourBtnTitle": "Hướng dẫn từng bước",
@@ -560,3 +560,6 @@ Object.assign(window.TAPA_I18N.DICT["vi"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["vi"], {"timeLeft":"Thời gian còn lại","timeElapsed":"Thời gian đã trôi qua"});
+Object.assign(window.TAPA_I18N.DICT["vi"], {"legalYunetDesc":"Phát hiện khuôn mặt cục bộ trên thiết bị chậm (Shiqi Yu). Giấy phép MIT — mã nguồn:","legalOnnxDesc":"Công cụ chạy YuNet trong trình duyệt (Microsoft). Giấy phép MIT — mã nguồn:"});
+Object.assign(window.TAPA_I18N.DICT["vi"], {"legalMediapipeDesc":"Phát hiện khuôn mặt cục bộ & BlazeFace (Google LLC). Giấy phép Apache-2.0 — mã nguồn:","legalPrivacyBodyLocal":"Mọi xử lý video, âm thanh, hình ảnh và phát hiện khuôn mặt đều diễn ra hoàn toàn trong trình duyệt và không có tệp nào rời khỏi thiết bị. Không có cookie quảng cáo hay phân tích; bộ nhớ cục bộ chỉ lưu ngôn ngữ, giao diện, tùy chọn, dự án đã lưu, bản nháp lớp tự động (không kèm tệp hay tên tệp) và tệp ngoại tuyến.","faceSwitchCpu":"Đang chuyển tính năng phát hiện khuôn mặt sang CPU…","errFaceInit":"Không thể khởi tạo tính năng phát hiện khuôn mặt.","reviewOk":"Không phát hiện khuôn mặt nào chưa che. Hệ thống có thể bỏ sót: hãy kiểm tra lại kết quả."});
+Object.assign(window.TAPA_I18N.DICT["vi"], {"resultReview":"Hãy kiểm tra toàn bộ trước khi chia sẻ: có thể còn sót khuôn mặt nào đó."});

@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["cy"] = {
  "catSymbols": "Symbolau",
  "languageLabel": "Iaith",
  "privacyTitle": "Preifatrwydd a modd awyren",
- "privacyText": "Does dim yn gadael eich dyfais. Ar ôl i’r dudalen lwytho, gallwch droi modd awyren ymlaen a pharhau i ddewis fideos neu luniau, golygu ac allforio all-lein. Mae olrhain wynebau awtomatig (~11 MB) a’r amgodiwr sain dewisol ar gyfer cuddio lleisiau (~2 MB) yn cael eu lawrlwytho’n lleol y tro cyntaf os oes angen.",
+ "privacyText": "Does dim yn gadael eich dyfais. Ar ôl i’r dudalen lwytho, gallwch droi modd awyren ymlaen a pharhau i ddewis fideos neu luniau, golygu ac allforio all-lein. Mae olrhain wynebau awtomatig (~11–23 MB) a’r amgodiwr sain dewisol ar gyfer cuddio lleisiau (~2 MB) yn cael eu lawrlwytho’n lleol y tro cyntaf os oes angen.",
  "airplaneReadyBtn": "Paratoi modd awyren llawn",
- "airplaneDownloading": "Lawrlwytho ffeiliau lleol (~11–13 MB)…",
+ "airplaneDownloading": "Lawrlwytho ffeiliau lleol (~11–25 MB)…",
  "airplaneReadyOk": "Mae’r ffeiliau lleol (tracio wynebau a’r amgodiwr sain os oes ei angen ar eich porwr) wedi’u cadw ar eich dyfais. Mae pob nodwedd yn barod yn y modd awyren.",
  "airplaneOfflineErr": "Methu lawrlwytho (all-lein?). Cysylltwch unwaith i’w baratoi.",
  "helpFlow": "<b>1.</b> Dewiswch fideo neu lun · <b>2.</b> Ychwanegwch haenau · <b>3.</b> Addaswch safle, maint neu olrhain · <b>4.</b> Allforio.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["cy"] = {
  "resetRotation": "Ailosod cylchdro (0°)",
  "backToVideo": "Nôl i’r rhagolwg",
  "airplaneModalBody": "Mae’r holl brosesu’n digwydd ar eich ffôn neu gyfrifiadur, heb lwytho dim i unrhyw weinydd. Does dim angen mynd all-lein, ond am fwy o dawelwch meddwl gallwch droi modd awyren ymlaen nawr cyn dewis eich fideo neu lun a pharhau i weithio all-lein.",
- "airplaneModalFaceNote": "Os ydych am gael pob nodwedd all-lein (tracio wynebau a gorchuddio lleisiau mewn unrhyw borwr), cadwch y ffeiliau lleol hyn (~11–13 MB) cyn troi’r modd awyren ymlaen. Nid oes angen dim arall ar gyfer golygu â llaw neu heb sain.",
+ "airplaneModalFaceNote": "Os ydych am gael pob nodwedd all-lein (tracio wynebau a gorchuddio lleisiau mewn unrhyw borwr), cadwch y ffeiliau lleol hyn (~11–25 MB) cyn troi’r modd awyren ymlaen. Nid oes angen dim arall ar gyfer golygu â llaw neu heb sain.",
  "dontShowAgain": "Peidio â dangos hwn eto",
  "airplaneGotIt": "Dealltwyd",
  "tourBtnTitle": "Tiwtorial cam wrth gam",
@@ -561,3 +561,5 @@ Object.assign(window.TAPA_I18N.DICT["cy"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["cy"], {"timeLeft":"Amser ar ôl","timeElapsed":"Amser a aeth heibio"});
+Object.assign(window.TAPA_I18N.DICT["cy"], {"legalYunetDesc":"Canfod wynebau'n lleol ar ddyfeisiau araf (Shiqi Yu). Trwydded MIT — cod ffynhonnell:","legalOnnxDesc":"Peiriant sy'n rhedeg YuNet yn y porwr (Microsoft). Trwydded MIT — cod ffynhonnell:"});
+Object.assign(window.TAPA_I18N.DICT["cy"], {"resultReview":"Edrychwch dros y cyfan cyn ei rannu: efallai fod wyneb wedi'i golli."});

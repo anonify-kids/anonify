@@ -101,10 +101,10 @@ window.TAPA_I18N.DICT["nl-BE"] = {
  "catSymbols": "Symbolen",
  "languageLabel": "Taal",
  "privacyTitle": "Privacy & vliegtuigstand",
- "privacyText": "Niets verlaat je toestel. Zodra de pagina geladen is, kan je de vliegtuigmodus aanzetten en offline video’s of foto’s kiezen, bewerken en exporteren. Automatische gezichtsherkenning (~11 MB) en de optionele audio-encoder om stemmen te maskeren (~2 MB) worden de eerste keer lokaal gedownload als dat nodig is.",
+ "privacyText": "Niets verlaat je toestel. Zodra de pagina geladen is, kan je de vliegtuigmodus aanzetten en offline video’s of foto’s kiezen, bewerken en exporteren. Automatische gezichtsdetectie (~11–23 MB) en de optionele audio-encoder om stemmen te maskeren (~2 MB) worden de eerste keer lokaal gedownload als dat nodig is.",
  "airplaneReadyBtn": "Volledige vliegtuigmodus voorbereiden",
- "airplaneDownloading": "Lokale bestanden downloaden (~11–13 MB)…",
- "airplaneReadyOk": "De lokale bestanden (gezichtsherkenning en de audio-encoder als je browser die nodig heeft) staan op je apparaat. Alle functies zijn klaar in vliegtuigmodus.",
+ "airplaneDownloading": "Lokale bestanden downloaden (~11–25 MB)…",
+ "airplaneReadyOk": "De lokale bestanden (gezichtsdetectie en de audio-encoder als je browser die nodig heeft) staan op je apparaat. Alle functies zijn klaar in vliegtuigmodus.",
  "airplaneOfflineErr": "Downloaden mislukt (offline?). Maak eenmalig verbinding.",
  "helpFlow": "<b>1.</b> Kies een video of foto · <b>2.</b> Voeg lagen toe · <b>3.</b> Pas positie, grootte of tracking aan · <b>4.</b> Exporteer.",
  "helpPrivacy": "Volledige privacy: geen bestand verlaat uw toestel en exporteren verwijdert metadata (EXIF, locatie, camera en datum), ook zonder lagen. Eenmaal geladen werkt alles in vliegtuigmodus.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["nl-BE"] = {
  "resetRotation": "Rotatie resetten (0°)",
  "backToVideo": "Terug naar voorbeeld",
  "airplaneModalBody": "Alle verwerking gebeurt op je gsm of computer, zonder iets naar een server te uploaden. Je hoeft niet offline te gaan, maar voor extra gerustheid kan je nu de vliegtuigmodus aanzetten voor je een video of foto kiest en gewoon offline werken.",
- "airplaneModalFaceNote": "Wil je alle functies offline (gezichtsherkenning en stemmen bedekken in elke browser), sla dan eerst deze lokale bestanden op (~11–13 MB) en zet daarna de vliegtuigmodus aan. Handmatig bedekken of zonder audio exporteren werkt zonder extra download.",
+ "airplaneModalFaceNote": "Wil je alle functies offline (gezichtsdetectie en stemmen bedekken in elke browser), sla dan eerst deze lokale bestanden op (~11–25 MB) en zet daarna de vliegtuigmodus aan. Handmatig bedekken of zonder audio exporteren werkt zonder extra download.",
  "dontShowAgain": "Deze melding niet meer tonen",
  "airplaneGotIt": "Begrepen",
  "tourBtnTitle": "Stapsgewijze uitleg",
@@ -188,7 +188,7 @@ window.TAPA_I18N.DICT["nl-BE"] = {
  "animCombineHint": "Je kunt meerdere effecten tegelijk combineren (bijv. Letter voor letter + Vervagen + Pop).",
  "airplaneModalTitleLocal": "Je foto’s en video’s verlaten nooit je toestel",
  "tourStep7BodyLocal": "Tik op Exporteren voor JPG/PNG bij foto’s (of MP4-lus met geanimeerde GIF) en MP4 bij video’s, zonder upload en zonder EXIF, GPS, camera of datum, zelfs zonder lagen. Op oudere toestellen kan video trager zijn.",
- "legalPrivacyBodyLocal": "Alle video-, audio-, beeldverwerking en gezichtsherkenning gebeuren uitsluitend in je browser en geen enkel bestand verlaat je toestel. Er zijn geen reclame- of analysecookies; de lokale opslag bewaart taal, thema, voorkeuren, opgeslagen projecten, een automatisch lagenconcept (zonder bestand of bestandsnaam) en offline bestanden.",
+ "legalPrivacyBodyLocal": "Alle video-, audio-, beeldverwerking en gezichtsdetectie gebeuren uitsluitend in je browser en geen enkel bestand verlaat je toestel. Er zijn geen reclame- of analysecookies; de lokale opslag bewaart taal, thema, voorkeuren, opgeslagen projecten, een automatisch lagenconcept (zonder bestand of bestandsnaam) en offline bestanden.",
  "contrastLabel": "Contrast",
  "contrastAuto": "Auto",
  "contrastNormal": "Normaal",
@@ -519,7 +519,7 @@ Object.assign(window.TAPA_I18N.DICT["nl-BE"], {
  "timelineEmpty": "Voeg een laag toe met + Censuur, + Emoji, + Tekst, + Afb./GIF of + Stem",
  "emojiHint": "Open het emoji-klavier van je toestel en kies een emoji.",
  "privacyTitle": "Privacy & vliegtuigmodus",
- "airplaneReadyOk": "De lokale bestanden (gezichtsherkenning en de audio-encoder als je browser die nodig heeft) staan op je toestel. Alle functies zijn klaar in vliegtuigmodus.",
+ "airplaneReadyOk": "De lokale bestanden (gezichtsdetectie en de audio-encoder als je browser die nodig heeft) staan op je toestel. Alle functies zijn klaar in vliegtuigmodus.",
  "helpPrivacy": "Volledige privacy: geen bestand verlaat je toestel en exporteren verwijdert metadata (EXIF, locatie, camera en datum), ook zonder lagen. Eenmaal geladen werkt alles in vliegtuigmodus.",
  "exportDone": "Video lokaal geëxporteerd! Niets heeft je toestel verlaten.",
  "tourStep1Body": "Tik hier om een video of foto te openen. In Eenvoudig worden gezichten automatisch op je toestel bedekt. Niets wordt geüpload.",
@@ -575,3 +575,5 @@ Object.assign(window.TAPA_I18N.DICT["nl-BE"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"timeLeft":"Resterende tijd","timeElapsed":"Verstreken tijd"});
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"legalYunetDesc":"Lokale gezichtsdetectie op trage toestellen (Shiqi Yu). MIT-licentie — broncode:","legalOnnxDesc":"Engine die YuNet in de browser uitvoert (Microsoft). MIT-licentie — broncode:"});
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"resultReview":"Bekijk alles voor je het deelt: er kan een gezicht gemist zijn."});

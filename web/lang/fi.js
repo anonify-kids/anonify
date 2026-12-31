@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["fi"] = {
  "catSymbols": "Symbolit",
  "languageLabel": "Kieli",
  "privacyTitle": "Yksityisyys ja lentokonetila",
- "privacyText": "Mikään ei poistu laitteeltasi. Kun sivu on latautunut, voit ottaa lentokonetilan käyttöön ja jatkaa videoiden tai kuvien valintaa, muokkaamista ja vientiä offline-tilassa. Automaattinen kasvojen seuranta (~11 MB) ja valinnainen äänenkooderi äänten peittämiseen (~2 MB) ladataan paikallisesti ensimmäisellä kerralla tarvittaessa.",
+ "privacyText": "Mikään ei poistu laitteeltasi. Kun sivu on latautunut, voit ottaa lentokonetilan käyttöön ja jatkaa videoiden tai kuvien valintaa, muokkaamista ja vientiä offline-tilassa. Automaattinen kasvojen seuranta (~11–23 MB) ja valinnainen äänenkooderi äänten peittämiseen (~2 MB) ladataan paikallisesti ensimmäisellä kerralla tarvittaessa.",
  "airplaneReadyBtn": "Valmistele täysi lentotila",
- "airplaneDownloading": "Ladataan paikallisia tiedostoja (~11–13 MB)…",
+ "airplaneDownloading": "Ladataan paikallisia tiedostoja (~11–25 MB)…",
  "airplaneReadyOk": "Paikalliset tiedostot (kasvojen seuranta ja äänikooderi, jos selain sitä tarvitsee) on tallennettu laitteelle. Kaikki ominaisuudet ovat valmiina lentotilassa.",
  "airplaneOfflineErr": "Lataus epäonnistui (ei yhteyttä?). Yhdistä kerran ensin.",
  "helpFlow": "<b>1.</b> Valitse video tai kuva · <b>2.</b> Lisää tasoja · <b>3.</b> Säädä sijaintia, kokoa tai seurantaa · <b>4.</b> Vie.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["fi"] = {
  "resetRotation": "Nollaa kierto (0°)",
  "backToVideo": "Takaisin esikatseluun",
  "airplaneModalBody": "Kaikki käsittely tapahtuu puhelimessasi tai tietokoneellasi ilman latausta millekään palvelimelle. Sinun ei tarvitse katkaista yhteyttä, mutta mielenrauhan vuoksi voit nyt ottaa lentokonetilan käyttöön ennen videon tai kuvan valintaa ja työskennellä offline-tilassa.",
- "airplaneModalFaceNote": "Jos haluat kaikki ominaisuudet offline-tilaan (kasvojen seuranta ja äänten peittäminen kaikissa selaimissa), tallenna nämä paikalliset tiedostot (~11–13 MB) ennen lentotilaa. Käsin peittämiseen tai äänettömään vientiin ei tarvita lisälatausta.",
+ "airplaneModalFaceNote": "Jos haluat kaikki ominaisuudet offline-tilaan (kasvojen seuranta ja äänten peittäminen kaikissa selaimissa), tallenna nämä paikalliset tiedostot (~11–25 MB) ennen lentotilaa. Käsin peittämiseen tai äänettömään vientiin ei tarvita lisälatausta.",
  "dontShowAgain": "Älä näytä tätä ilmoitusta uudelleen",
  "airplaneGotIt": "Selvä",
  "tourBtnTitle": "Vaiheittainen opas",
@@ -519,7 +519,7 @@ Object.assign(window.TAPA_I18N.DICT["fi"], {
  "airplaneReadyOk": "Paikalliset tiedostot (kasvojen seuranta ja äänikooderi, jos selain sitä tarvitsee) on tallennettu laitteelle. Kaikki ominaisuudet ovat valmiina lentokonetilassa.",
  "helpPrivacy": "Täysi yksityisyys: mikään tiedosto ei poistu laitteelta ja vienti poistaa metatiedot (EXIF, sijainti, kamera ja päiväys) myös ilman tasoja. Latauksen jälkeen lentokonetila toimii.",
  "noLayersExportConfirm": "Tasoja ei ole lisätty. Viedäänkö video silti ilman metatietoja (sijainti, malli ja päiväys)?",
- "airplaneModalFaceNote": "Jos haluat kaikki ominaisuudet offline-tilaan (kasvojen seuranta ja äänten peittäminen kaikissa selaimissa), tallenna nämä paikalliset tiedostot (~11–13 MB) ennen lentokonetilaa. Käsin peittämiseen tai äänettömään vientiin ei tarvita lisälatausta.",
+ "airplaneModalFaceNote": "Jos haluat kaikki ominaisuudet offline-tilaan (kasvojen seuranta ja äänten peittäminen kaikissa selaimissa), tallenna nämä paikalliset tiedostot (~11–25 MB) ennen lentokonetilaa. Käsin peittämiseen tai äänettömään vientiin ei tarvita lisälatausta.",
  "tourStep7BodyLocal": "Napauta ”Vie” luodaksesi kuvista JPG/PNG-tiedoston (tai silmukka-MP4:n animoidulla GIFillä) ja videoista MP4:n ilman lähetystä, poistaen EXIF-, GPS-, kamera- ja päiväystiedot myös ilman tasoja. Vaatimattomilla laitteilla video voi kestää kauemmin.",
  "resultAudioOrig": "alkuperäinen ääni (ilman uudelleenpakkausta)",
  "videoRemovedStatus": "Tiedosto poistettu muokkaimesta.",
@@ -547,7 +547,7 @@ Object.assign(window.TAPA_I18N.DICT["fi"], {
  "logTitle": "Tekniset tiedot",
  "logNote": "Näitä käytetään vain vikojen korjaamiseen. Mitään ei lähetetä: ne pysyvät laitteellasi, ellet kopioi niitä itse."
 });
-Object.assign(window.TAPA_I18N.DICT["fi"], {"simpleTapHint": "Puuttuuko kasvot? Napauta niitä kuvassa."});
+Object.assign(window.TAPA_I18N.DICT["fi"], {"simpleTapHint": "Puuttuuko kasvoja? Napauta niitä kuvassa."});
 
 Object.assign(window.TAPA_I18N.DICT["fi"], {
  "hideFromHereTxt": "Piilota tästä",
@@ -571,3 +571,6 @@ Object.assign(window.TAPA_I18N.DICT["fi"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["fi"], {"timeLeft":"Aikaa jäljellä","timeElapsed":"Aikaa kulunut"});
+Object.assign(window.TAPA_I18N.DICT["fi"], {"legalYunetDesc":"Paikallinen kasvojen havaitseminen hitailla laitteilla (Shiqi Yu). MIT-lisenssi — lähdekoodi:","legalOnnxDesc":"Moottori, joka suorittaa YuNetin selaimessa (Microsoft). MIT-lisenssi — lähdekoodi:"});
+Object.assign(window.TAPA_I18N.DICT["fi"], {"legalMediapipeDesc":"Paikallinen kasvojen havaitseminen & BlazeFace-malli (Google LLC). Apache-2.0-lisenssi — lähdekoodi:","legalPrivacyBodyLocal":"Kaikki video-, ääni- ja kuvankäsittely sekä kasvojen havaitseminen tapahtuvat yksinomaan selaimessasi eikä mikään tiedosto poistu laitteeltasi. Mainos- tai analytiikkaevästeitä ei ole; paikallinen tallennustila säilyttää kielen, teeman, asetukset, tallennetut projektit, automaattisen tasoluonnoksen (ilman tiedostoa tai sen nimeä) ja offline-tiedostot.","faceSwitchCpu":"Vaihdetaan kasvojen havaitseminen CPU:lle…","errFaceInit":"Kasvojen havaitsemista ei voitu käynnistää.","tourStep1Body":"Napauta tästä avataksesi videon tai kuvan. Helpossa tilassa kasvot etsitään ja peitetään automaattisesti laitteella. Mitään ei lähetetä.","reviewOk":"Peittämättömiä kasvoja ei löytynyt. Havaitseminen voi epäonnistua: tarkista tulos silti."});
+Object.assign(window.TAPA_I18N.DICT["fi"], {"resultReview":"Tarkista kaikki ennen jakamista: jotkin kasvot ovat voineet jäädä huomaamatta."});

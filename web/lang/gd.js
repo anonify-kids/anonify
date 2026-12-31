@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["gd"] = {
   "catSymbols": "Samhlaidhean",
   "languageLabel": "Cànan",
   "privacyTitle": "Dìomhaireachd agus modh itealain",
-  "privacyText": "Chan fhàg dad an inneal agad. Aon uair ’s gu bheil an duilleag air a luchdadh, faodaidh tu modh itealain a chur air agus leantainn ort a’ taghadh bhidiothan no dhealbhan, a’ deasachadh agus ag às-phortadh far loidhne. Thèid leantainn fèin-ghluasadach aodannan (~11 MB) agus an còdaichear fuaime roghainneil gus guthan a chòmhdach (~2 MB) a luchdadh sìos gu h-ionadail a’ chiad turas ma bhios feum orra.",
+  "privacyText": "Chan fhàg dad an inneal agad. Aon uair ’s gu bheil an duilleag air a luchdadh, faodaidh tu modh itealain a chur air agus leantainn ort a’ taghadh bhidiothan no dhealbhan, a’ deasachadh agus ag às-phortadh far loidhne. Thèid leantainn fèin-ghluasadach aodannan (~11–23 MB) agus an còdaichear fuaime roghainneil gus guthan a chòmhdach (~2 MB) a luchdadh sìos gu h-ionadail a’ chiad turas ma bhios feum orra.",
   "airplaneReadyBtn": "Ullaich modh itealain iomlan",
-  "airplaneDownloading": "A’ luchdadh sìos faidhlichean ionadail (~11–13 MB)…",
+  "airplaneDownloading": "A’ luchdadh sìos faidhlichean ionadail (~11–25 MB)…",
   "airplaneReadyOk": "Tha na faidhlichean ionadail (leantainn aodannan agus còdaichear fuaime ma tha feum aig do bhrabhsair air) air an sàbhaladh air an inneal agad mu thràth. Tha a h-uile feart deiseil ann am modh itealain.",
   "airplaneOfflineErr": "Cha b’ urrainn dhuinn luchdadh sìos (a bheil thu far loidhne?). Ceangail aon uair gus ullachadh.",
   "helpFlow": "<b>1.</b> Tagh do bhidio no dealbh · <b>2.</b> Cuir na sreathan a tha thu ag iarraidh ris · <b>3.</b> Atharraich an t-àite, am meud no an leantainn · <b>4.</b> Às-phort.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["gd"] = {
   "resetRotation": "Ath-shuidhich an cuairteachadh (0°)",
   "backToVideo": "Air ais dhan ro-shealladh",
   "airplaneModalBody": "Thèid a h-uile giullachd a dhèanamh air an fhòn no an coimpiutair agad, gun dad a luchdadh suas gu frithealaiche sam bith. Chan fheum thu dì-cheangal, ach ma tha thu airson a bhith eadhon nas socraiche, a-nis gu bheil an làrach air a luchdadh faodaidh tu modh itealain a chur air mus tagh thu do bhidio no dealbh agus obrachadh far loidhne.",
-  "airplaneModalFaceNote": "Ma tha thu cuideachd ag iarraidh a h-uile feart far loidhne (aodannan a leantainn gu fèin-ghluasadach agus guthan a chòmhdach ann am brabhsair sam bith), sàbhail na faidhlichean ionadail seo an toiseach (~11–13 MB) is an uair sin cuir modh itealain air. Mura bi thu a’ còmhdach aodannan ach le làimh no ag às-phortadh gun fhuaim, chan fheum thu dad a luchdadh sìos.",
+  "airplaneModalFaceNote": "Ma tha thu cuideachd ag iarraidh a h-uile feart far loidhne (aodannan a leantainn gu fèin-ghluasadach agus guthan a chòmhdach ann am brabhsair sam bith), sàbhail na faidhlichean ionadail seo an toiseach (~11–25 MB) is an uair sin cuir modh itealain air. Mura bi thu a’ còmhdach aodannan ach le làimh no ag às-phortadh gun fhuaim, chan fheum thu dad a luchdadh sìos.",
   "dontShowAgain": "Na seall an rabhadh seo a-rithist",
   "airplaneGotIt": "Thuig mi",
   "tourBtnTitle": "Stiùireadh ceum air cheum",
@@ -523,3 +523,5 @@ Object.assign(window.TAPA_I18N.DICT["gd"], {
 Object.assign(window.TAPA_I18N.DICT["gd"], {"simpleFaceHidden":"Còmhdaichte"});
 
 Object.assign(window.TAPA_I18N.DICT["gd"], {"timeLeft":"Ùine air fhàgail","timeElapsed":"Ùine a chaidh seachad"});
+Object.assign(window.TAPA_I18N.DICT["gd"], {"legalYunetDesc":"Lorg aodannan gu h-ionadail air innealan slaodach (Shiqi Yu). Cead MIT — còd tùsail:","legalOnnxDesc":"Einnsean a ruitheas YuNet sa bhrabhsair (Microsoft). Cead MIT — còd tùsail:"});
+Object.assign(window.TAPA_I18N.DICT["gd"], {"resultReview":"Thoir sùil air gu lèir mus co-roinn thu e: dh'fhaodadh gun deach aodann a chall."});

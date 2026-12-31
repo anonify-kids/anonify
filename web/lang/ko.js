@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ko"] = {
  "catSymbols": "기호",
  "languageLabel": "언어",
  "privacyTitle": "개인정보 보호 및 비행기 모드",
- "privacyText": "어떤 데이터도 기기 밖으로 나가지 않습니다. 페이지가 로드되면 비행기 모드를 켜고 오프라인으로 동영상이나 사진 선택, 편집, 내보내기를 계속할 수 있습니다. 자동 얼굴 추적(~11 MB)과 음성 가림용 선택 오디오 인코더(~2 MB)는 필요할 때 처음 한 번 로컬로 다운로드됩니다.",
+ "privacyText": "어떤 데이터도 기기 밖으로 나가지 않습니다. 페이지가 로드되면 비행기 모드를 켜고 오프라인으로 동영상이나 사진 선택, 편집, 내보내기를 계속할 수 있습니다. 자동 얼굴 추적(~11–23 MB)과 음성 가림용 선택 오디오 인코더(~2 MB)는 필요할 때 처음 한 번 로컬로 다운로드됩니다.",
  "airplaneReadyBtn": "전체 비행기 모드 준비",
- "airplaneDownloading": "로컬 파일 다운로드 중(~11–13 MB)…",
+ "airplaneDownloading": "로컬 파일 다운로드 중(~11–25 MB)…",
  "airplaneReadyOk": "로컬 파일(얼굴 추적 및 브라우저에 필요한 경우 오디오 인코더)이 기기에 저장되었습니다. 비행기 모드에서 모든 기능을 쓸 수 있습니다.",
  "airplaneOfflineErr": "다운로드 실패(오프라인?). 한 번 연결해 주세요.",
  "helpFlow": "<b>1.</b> 동영상 또는 사진 선택 · <b>2.</b> 레이어 추가 · <b>3.</b> 위치·크기·추적 조정 · <b>4.</b> 내보내기",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ko"] = {
  "resetRotation": "회전 초기화 (0°)",
  "backToVideo": "미리보기로 돌아가기",
  "airplaneModalBody": "모든 처리는 서버 업로드 없이 휴대폰이나 컴퓨터에서만 이루어집니다. 오프라인으로 전환할 필요는 없지만, 안심을 원하면 페이지가 로드된 지금 동영상이나 사진을 고르기 전에 비행기 모드를 켜고 오프라인으로 작업할 수 있습니다.",
- "airplaneModalFaceNote": "모든 기능을 오프라인으로 쓰려면(모든 브라우저에서 얼굴 추적 및 음성 가리기) 비행기 모드 전에 이 로컬 파일(~11–13 MB)을 저장하세요. 수동 편집이나 무음 내보내기에는 추가 다운로드가 필요 없습니다.",
+ "airplaneModalFaceNote": "모든 기능을 오프라인으로 쓰려면(모든 브라우저에서 얼굴 추적 및 음성 가리기) 비행기 모드 전에 이 로컬 파일(~11–25 MB)을 저장하세요. 수동 편집이나 무음 내보내기에는 추가 다운로드가 필요 없습니다.",
  "dontShowAgain": "이 안내 다시 보지 않기",
  "airplaneGotIt": "확인",
  "tourBtnTitle": "단계별 가이드",
@@ -559,3 +559,5 @@ Object.assign(window.TAPA_I18N.DICT["ko"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ko"], {"timeLeft":"남은 시간","timeElapsed":"경과 시간"});
+Object.assign(window.TAPA_I18N.DICT["ko"], {"legalYunetDesc":"느린 기기에서의 로컬 얼굴 감지 (Shiqi Yu). MIT 라이선스 — 소스:","legalOnnxDesc":"브라우저에서 YuNet을 실행하는 엔진 (Microsoft). MIT 라이선스 — 소스:"});
+Object.assign(window.TAPA_I18N.DICT["ko"], {"resultReview":"공유하기 전에 전체를 확인하세요. 놓친 얼굴이 있을 수 있습니다."});

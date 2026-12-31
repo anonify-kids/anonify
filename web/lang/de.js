@@ -101,10 +101,10 @@ window.TAPA_I18N.DICT["de"] = {
  "catSymbols": "Symbole",
  "languageLabel": "Sprache",
  "privacyTitle": "Datenschutz & Flugmodus",
- "privacyText": "Nichts verlässt dein Gerät. Nach dem Laden kannst du den Flugmodus aktivieren und weiterhin Videos oder Fotos wählen, bearbeiten und offline exportieren. Die automatische Gesichtserkennung (~11 MB) und der optionale Audio-Encoder zum Maskieren von Stimmen (~2 MB) werden bei Bedarf einmalig lokal geladen.",
+ "privacyText": "Nichts verlässt dein Gerät. Nach dem Laden kannst du den Flugmodus aktivieren und weiterhin Videos oder Fotos wählen, bearbeiten und offline exportieren. Die automatische Gesichtsdetektion (~11–23 MB) und der optionale Audio-Encoder zum Maskieren von Stimmen (~2 MB) werden bei Bedarf einmalig lokal geladen.",
  "airplaneReadyBtn": "Flugmodus komplett vorbereiten",
- "airplaneDownloading": "Lokale Dateien werden geladen (~11–13 MB)…",
- "airplaneReadyOk": "Die lokalen Dateien (Gesichtserkennung und Audio-Encoder, falls dein Browser ihn braucht) sind auf dem Gerät gespeichert. Alle Funktionen sind im Flugmodus bereit.",
+ "airplaneDownloading": "Lokale Dateien werden geladen (~11–25 MB)…",
+ "airplaneReadyOk": "Die lokalen Dateien (Gesichtsdetektion und Audio-Encoder, falls dein Browser ihn braucht) sind auf dem Gerät gespeichert. Alle Funktionen sind im Flugmodus bereit.",
  "airplaneOfflineErr": "Download fehlgeschlagen (offline?). Einmal online verbinden.",
  "helpFlow": "<b>1.</b> Video oder Foto wählen · <b>2.</b> Ebenen hinzufügen · <b>3.</b> Position, Größe oder Verfolgung anpassen · <b>4.</b> Exportieren.",
  "helpPrivacy": "Volle Privatsphäre: Keine Datei verlässt dein Gerät und beim Export werden Metadaten (EXIF, Standort, Kamera und Datum) auch ohne Ebenen entfernt. Danach funktioniert alles im Flugmodus.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["de"] = {
  "resetRotation": "Drehung zurücksetzen (0°)",
  "backToVideo": "Zurück zur Vorschau",
  "airplaneModalBody": "Die gesamte Verarbeitung läuft auf deinem Smartphone oder Computer, ohne etwas auf einen Server hochzuladen. Du musst nicht offline gehen, kannst aber jetzt nach dem Laden den Flugmodus aktivieren, bevor du Video oder Foto wählst, und problemlos offline weiterarbeiten.",
- "airplaneModalFaceNote": "Wenn du alle Funktionen offline möchtest (Gesichtserkennung und Stimmen verdecken in jedem Browser), speichere diese lokalen Dateien (~11–13 MB) und schalte dann den Flugmodus ein. Für manuelles Abdecken oder Export ohne Ton ist kein Download nötig.",
+ "airplaneModalFaceNote": "Wenn du alle Funktionen offline möchtest (Gesichtsdetektion und Stimmen verdecken in jedem Browser), speichere diese lokalen Dateien (~11–25 MB) und schalte dann den Flugmodus ein. Für manuelles Abdecken oder Export ohne Ton ist kein Download nötig.",
  "dontShowAgain": "Diesen Hinweis nicht mehr anzeigen",
  "airplaneGotIt": "Verstanden",
  "tourBtnTitle": "Schritt-für-Schritt-Anleitung",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["de"] = {
  "legalTermsBody": "Dieses Tool wird „wie besehen“ ohne jegliche Gewährleistung bereitgestellt. Prüfe die exportierte Datei immer vor dem Teilen und stelle sicher, dass du die nötigen Rechte oder Erlaubnisse am Inhalt hast.",
  "legalLicensesHeading": "Open-Source-Lizenzen",
  "legalMediabunnyDesc": "MP4-/MOV-Demux/Mux im Browser (unverändert). MPL-2.0-Lizenz — Quellcode:",
- "legalMediapipeDesc": "Lokale Gesichtserkennung & BlazeFace-Modell (Google LLC). Apache-2.0-Lizenz — Quellcode:",
+ "legalMediapipeDesc": "Lokale Gesichtsdetektion & BlazeFace-Modell (Google LLC). Apache-2.0-Lizenz — Quellcode:",
  "legalOwnDesc": "Der übrige Code, die Stimmverarbeitung, der GIF-Decoder und die Vektoricons stammen von Anonify. Videokodierung nutzt das native WebCodecs des Browsers und Emojis stammen vom Betriebssystem.",
  "legalFullTextBtn": "Vollständige Lizenztexte öffnen (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Anleitung beim Start anzeigen",
@@ -188,7 +188,7 @@ window.TAPA_I18N.DICT["de"] = {
  "animCombineHint": "Mehrere Effekte gleichzeitig kombinierbar (z. B. Buchstabe für Buchstabe + Blende + Pop).",
  "airplaneModalTitleLocal": "Deine Fotos und Videos verlassen dein Gerät nie",
  "tourStep7BodyLocal": "Tippe auf Exportieren für JPG/PNG bei Fotos (oder MP4-Schleife mit animiertem GIF) und MP4 bei Videos – ohne Upload und ohne EXIF, GPS, Kamera oder Datum, selbst ohne Ebenen. Auf älteren Geräten kann Video länger dauern.",
- "legalPrivacyBodyLocal": "Die gesamte Video-, Audio-, Bildverarbeitung und Gesichtserkennung läuft ausschließlich in deinem Browser und keine Datei verlässt dein Gerät. Es gibt keine Werbe- oder Analyse-Cookies; der lokale Speicher enthält Sprache, Design, Einstellungen, gespeicherte Projekte, einen automatischen Ebenenentwurf (ohne Datei oder Dateinamen) und Offline-Dateien.",
+ "legalPrivacyBodyLocal": "Die gesamte Video-, Audio-, Bildverarbeitung und Gesichtsdetektion läuft ausschließlich in deinem Browser und keine Datei verlässt dein Gerät. Es gibt keine Werbe- oder Analyse-Cookies; der lokale Speicher enthält Sprache, Design, Einstellungen, gespeicherte Projekte, einen automatischen Ebenenentwurf (ohne Datei oder Dateinamen) und Offline-Dateien.",
  "contrastLabel": "Kontrast",
  "contrastAuto": "Auto",
  "contrastNormal": "Normal",
@@ -232,8 +232,8 @@ window.TAPA_I18N.DICT["de"] = {
  "openBuildPreview": "Vorschau wird erstellt…",
  "openFirstFrame": "Erster Frame wird dekodiert…",
  "openVideoErr": "Fehler beim Öffnen des Videos: {msg}",
- "faceSwitchCpu": "Gesichtserkennung wechselt auf CPU…",
- "errFaceInit": "Gesichtserkennung konnte nicht gestartet werden.",
+ "faceSwitchCpu": "Gesichtsdetektion wechselt auf CPU…",
+ "errFaceInit": "Gesichtsdetektion konnte nicht gestartet werden.",
  "trackMoveBeforeEnd": "Setze die Abspielposition vor das Ende dieses Ebenen-Balkens, um dem Gesicht zu folgen.",
  "trackPrep": "Lokales Tracking wird vorbereitet…",
  "trackProgress": "Gesicht wird verfolgt {cur} / {total} (lokal)…",
@@ -563,3 +563,5 @@ Object.assign(window.TAPA_I18N.DICT["de"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["de"], {"timeLeft":"Verbleibende Zeit","timeElapsed":"Vergangene Zeit"});
+Object.assign(window.TAPA_I18N.DICT["de"], {"legalYunetDesc":"Lokale Gesichtsdetektion auf langsamen Geräten (Shiqi Yu). MIT-Lizenz — Quellcode:","legalOnnxDesc":"Laufzeitumgebung, die YuNet im Browser ausführt (Microsoft). MIT-Lizenz — Quellcode:"});
+Object.assign(window.TAPA_I18N.DICT["de"], {"resultReview":"Prüfe alles, bevor du es teilst: Ein Gesicht könnte übersehen worden sein."});

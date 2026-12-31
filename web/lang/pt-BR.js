@@ -224,9 +224,9 @@ window.TAPA_I18N.DICT["pt-BR"] = {
  "catSymbols": "Símbolos",
  "languageLabel": "Idioma",
  "privacyTitle": "Privacidade e modo avião",
- "privacyText": "Nada sai do seu dispositivo. Depois que a página carrega, você pode ativar o modo avião e continuar escolhendo vídeos ou fotos, editando e exportando sem conexão. O rastreamento automático de rostos (~11 MB) e o codificador de áudio opcional para cobrir vozes (~2 MB) são baixados localmente na primeira vez, se necessário.",
+ "privacyText": "Nada sai do seu dispositivo. Depois que a página carrega, você pode ativar o modo avião e continuar escolhendo vídeos ou fotos, editando e exportando sem conexão. O rastreamento automático de rostos (~11–23 MB) e o codificador de áudio opcional para cobrir vozes (~2 MB) são baixados localmente na primeira vez, se necessário.",
  "airplaneReadyBtn": "Preparar modo avião completo",
- "airplaneDownloading": "Baixando arquivos locais (~11–13 MB)…",
+ "airplaneDownloading": "Baixando arquivos locais (~11–25 MB)…",
  "airplaneReadyOk": "Os arquivos locais (rastreamento de rostos e codificador de áudio, se seu navegador precisar) já estão salvos no seu dispositivo. Todas as funções estão prontas no modo avião.",
  "airplaneOfflineErr": "Não foi possível baixar (você está sem conexão?). Conecte-se uma vez para preparar.",
  "helpFlow": "<b>1.</b> Escolha seu vídeo ou foto · <b>2.</b> Adicione as camadas que quiser · <b>3.</b> Ajuste posição, tamanho ou rastreamento · <b>4.</b> Exporte.",
@@ -259,7 +259,7 @@ window.TAPA_I18N.DICT["pt-BR"] = {
  "resetRotation": "Redefinir rotação (0°)",
  "backToVideo": "Voltar à pré-visualização",
  "airplaneModalBody": "Todo o processamento acontece no seu celular ou computador, sem enviar nada para nenhum servidor. Não precisa desconectar, mas se quiser ficar ainda mais tranquilo, agora que o site já carregou você pode ativar o modo avião antes de escolher seu vídeo ou foto e trabalhar sem conexão.",
- "airplaneModalFaceNote": "Se você também quiser todas as funções sem conexão (seguir rostos automaticamente e cobrir vozes em qualquer navegador), salve antes estes arquivos locais (~11–13 MB) e depois ative o modo avião. Se for cobrir rostos manualmente ou exportar sem áudio, não precisa baixar nada.",
+ "airplaneModalFaceNote": "Se você também quiser todas as funções sem conexão (seguir rostos automaticamente e cobrir vozes em qualquer navegador), salve antes estes arquivos locais (~11–25 MB) e depois ative o modo avião. Se for cobrir rostos manualmente ou exportar sem áudio, não precisa baixar nada.",
  "dontShowAgain": "Não mostrar este aviso novamente",
  "airplaneGotIt": "Entendi",
  "tourBtnTitle": "Tutorial passo a passo",
@@ -529,3 +529,5 @@ Object.assign(window.TAPA_I18N.DICT["pt-BR"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["pt-BR"], {"timeLeft":"Tempo restante","timeElapsed":"Tempo decorrido"});
+Object.assign(window.TAPA_I18N.DICT["pt-BR"], {"legalYunetDesc":"Detecção facial local em dispositivos lentos (Shiqi Yu). Licença MIT — código-fonte:","legalOnnxDesc":"Motor que executa o YuNet no navegador (Microsoft). Licença MIT — código-fonte:"});
+Object.assign(window.TAPA_I18N.DICT["pt-BR"], {"resultReview":"Revise tudo antes de compartilhar: algum rosto pode ter escapado."});

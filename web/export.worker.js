@@ -8,8 +8,17 @@ const MB = self.Mediabunny;
 const Comp = self.TapaCompositor;
 const VoiceFx = self.TapaVoiceFx;
 const Exp = self.TapaExporter;
-const WORKER_VER = '1.47';
+const WORKER_VER = '1.48';
 let aacEncLoaded = false;
+// El lector de la exportación usa el modo que ganó al abrir el vídeo. Mediabunny no deja elegirlo aparte del codificador
+let modoLector = null;
+if (typeof VideoDecoder === 'function') {
+  const configura = VideoDecoder.prototype.configure;
+  VideoDecoder.prototype.configure = function (c) {
+    self.TapaLectorN = (self.TapaLectorN || 0) + 1;
+    return configura.call(this, modoLector ? Object.assign({}, c, { hardwareAcceleration: modoLector }) : c);
+  };
+}
 async function ensureAacEncoder() {
   if (!aacEncLoaded) {
     importScripts('mediabunny-aac-encoder.min.js');
@@ -128,6 +137,7 @@ self.onmessage = async (e) => {
     return;
   }
 
+  modoLector = m.lector === 'prefer-software' ? 'prefer-software' : null;
   const layers = m.layers || [];
   let opfsTarget = null;
   let completed = false;
@@ -162,6 +172,7 @@ self.onmessage = async (e) => {
       withAudio: !!m.withAudio,
       forceWasmAac: !!m.forceWasmAac,
       metodo: m.metodo || null,
+      lector: modoLector,
       hwPref: m.hwPref || null,
       opfsTarget: opfsTarget,
       voiceFx: VoiceFx,

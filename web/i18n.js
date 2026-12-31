@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.46';
+  var LANG_VER = '1.48';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },
@@ -150,9 +150,9 @@
   "catSymbols": "Símbolos",
   "languageLabel": "Idioma",
   "privacyTitle": "Privacidad y modo avión",
-  "privacyText": "Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~11 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.",
+  "privacyText": "Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~11–23 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.",
   "airplaneReadyBtn": "Preparar modo avión completo",
-  "airplaneDownloading": "Descargando archivos locales (~11–13 MB)…",
+  "airplaneDownloading": "Descargando archivos locales (~11–25 MB)…",
   "airplaneReadyOk": "Los archivos locales (seguimiento de caras y codificador de audio si tu navegador lo necesita) ya están guardados en tu dispositivo. Ya tienes todas las funciones listas en modo avión.",
   "airplaneOfflineErr": "No se pudo descargar (¿estás sin conexión?). Conéctate una vez para prepararlo.",
   "helpFlow": "<b>1.</b> Elige tu vídeo o foto · <b>2.</b> Añade las capas que quieras · <b>3.</b> Ajusta posición, tamaño o seguimiento · <b>4.</b> Exporta.",
@@ -185,7 +185,7 @@
   "resetRotation": "Restablecer rotación (0°)",
   "backToVideo": "Volver a la vista previa",
   "airplaneModalBody": "Todo el procesado ocurre en tu móvil u ordenador, sin subir nada a ningún servidor. No hace falta desconectarse, pero si quieres quedarte aún más tranquilo, ahora que la web ya ha cargado puedes activar el modo avión antes de elegir tu vídeo o foto y trabajar igualmente sin conexión.",
-  "airplaneModalFaceNote": "Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~11–13 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.",
+  "airplaneModalFaceNote": "Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~11–25 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.",
   "dontShowAgain": "No volver a mostrar este aviso",
   "airplaneGotIt": "Entendido",
   "tourBtnTitle": "Tutorial paso a paso",
@@ -604,6 +604,9 @@
 });
 
   Object.assign(DICT.es, {"timeLeft":"Tiempo restante","timeElapsed":"Tiempo transcurrido"});
+
+  Object.assign(DICT.es, {"resultReview":"Revísalo entero antes de compartirlo: alguna cara puede haberse escapado."});
+  Object.assign(DICT.es, {"legalYunetDesc":"Detección facial local en aparatos lentos (Shiqi Yu). Licencia MIT — código fuente:","legalOnnxDesc":"Motor que ejecuta YuNet en el navegador (Microsoft). Licencia MIT — código fuente:"});
 
   var EXTRA = {};
 

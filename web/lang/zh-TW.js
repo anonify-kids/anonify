@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["zh-TW"] = {
  "catSymbols": "符號",
  "languageLabel": "語言",
  "privacyTitle": "隱私與飛航模式",
- "privacyText": "任何資料都不會離開你的裝置。頁面載入完成後即可開啟飛航模式，繼續離線選擇影片或相片、編輯與匯出。自動人臉追蹤（約 11 MB）與遮蓋人聲的選用音訊編碼器（約 2 MB）會在首次需要時下載至本機。",
+ "privacyText": "任何資料都不會離開你的裝置。頁面載入完成後即可開啟飛航模式，繼續離線選擇影片或相片、編輯與匯出。自動人臉追蹤（約 11–23 MB）與遮蓋人聲的選用音訊編碼器（約 2 MB）會在首次需要時下載至本機。",
  "airplaneReadyBtn": "準備完整飛航模式",
- "airplaneDownloading": "正在下載本地檔案（約 11–13 MB）…",
+ "airplaneDownloading": "正在下載本地檔案（約 11–25 MB）…",
  "airplaneReadyOk": "本地檔案（人臉追蹤，以及瀏覽器需要時的音訊編碼器）已儲存到你的裝置。全部功能已可在飛航模式下使用。",
  "airplaneOfflineErr": "下載失敗（是否離線？）。請先連線一次。",
  "helpFlow": "<b>1.</b> 選擇影片或相片 · <b>2.</b> 新增所需圖層 · <b>3.</b> 調整位置、大小或追蹤 · <b>4.</b> 匯出。",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["zh-TW"] = {
  "resetRotation": "重設旋轉 (0°)",
  "backToVideo": "返回預覽",
  "airplaneModalBody": "所有處理都在你的手機或電腦上完成，不會上傳到任何伺服器。你無需斷線，但若想更安心，頁面載入完成後現在即可開啟飛航模式，再選擇影片或相片離線處理。",
- "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本地檔案（約 11–13 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
+ "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本地檔案（約 11–25 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
  "dontShowAgain": "不再顯示此提示",
  "airplaneGotIt": "瞭解",
  "tourBtnTitle": "逐步教學",
@@ -515,9 +515,9 @@ window.TAPA_I18N.DICT["zh-TW"].guideBtn = "圖文指南";
 
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
  "timelineEmpty": "點擊 + 遮蔽、+ 表情、+ 文字、+ 圖片/GIF 或 + 語音新增圖層",
- "airplaneDownloading": "正在下載本機檔案（約 11–13 MB）…",
+ "airplaneDownloading": "正在下載本機檔案（約 11–25 MB）…",
  "airplaneReadyOk": "本機檔案（人臉追蹤，以及瀏覽器需要時的音訊編碼器）已儲存到你的裝置。全部功能已可在飛航模式下使用。",
- "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本機檔案（約 11–13 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
+ "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本機檔案（約 11–25 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
  "exportAudioSettingsNote": "如果你打算將影片上傳到社群平台並另行配樂，不含音訊匯出可節省裝置記憶體與資源。",
  "exportVoiceActiveHint": "你有已啟用的語音圖層。請選擇「保留音訊」以套用它們；無聲匯出會移除全部聲音。",
  "solidHint": "對兒童來說，「純色」最安全。",
@@ -577,3 +577,5 @@ Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"projNote":"所有內容（包含圖片與 GIF）都儲存在瀏覽器或本機 .json 檔案中。影片或照片不包含在專案中，也絕不會上傳。"});
 
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"timeLeft":"剩餘時間","timeElapsed":"已用時間"});
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"legalYunetDesc":"在較慢的裝置上進行本機人臉偵測（Shiqi Yu）。MIT 授權 — 原始碼：","legalOnnxDesc":"在瀏覽器中執行 YuNet 的引擎（Microsoft）。MIT 授權 — 原始碼："});
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"resultReview":"分享前請完整檢查一遍：可能有漏掉的人臉。"});

@@ -743,7 +743,7 @@
           </div>
         </div>
         <div class="help-pill-row is-loaded-row hidden" id="proHelpVerRow">
-          <span class="help-ver help-pill" id="proVerLabel">Anonify · v1.47</span>
+          <span class="help-ver help-pill" id="proVerLabel">Anonify · v1.48</span>
           <button type="button" id="helpOpenBtn" class="help-q-btn help-pill is-q-icon" aria-label="Ayuda" title="Ayuda" data-i18n-aria="helpTitle" data-i18n-title="helpTitle">?</button>
           <a id="proRowCoffeeLink" class="help-coffee-pill help-pill help-fill" href="https://buymeacoffee.com/anonify" target="_blank" rel="noopener noreferrer" aria-label="Invítame a un café" title="Invítame a un café" data-i18n-aria="buyCoffeeLink" data-i18n-title="buyCoffeeLink">
             <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>
@@ -759,7 +759,7 @@
       <div class="help simple-footer-links">
         <div class="help-empty-rows">
           <div class="help-pill-row is-empty-r1" id="simpleEmptyRow1">
-            <span class="help-ver help-pill" id="simpleVerLabel">Anonify · v1.47</span>
+            <span class="help-ver help-pill" id="simpleVerLabel">Anonify · v1.48</span>
             <button type="button" id="simpleFooterLegalBtn" class="help-legal-pill help-pill help-fill">
               <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span data-i18n="legalLink">Privacidad y licencias</span>
@@ -1143,13 +1143,13 @@
         <span id="settingsPrivacyIcon" aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
         <span id="settingsPrivacyTitle" data-i18n="privacyTitle">Privacidad y modo avión</span>
       </div>
-      <p class="proj-note" id="settingsPrivacyText" data-i18n="privacyText">Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~11 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.</p>
+      <p class="proj-note" id="settingsPrivacyText" data-i18n="privacyText">Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~11–23 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.</p>
       <button type="button" id="precacheFaceBtn" class="btn-track">
         <span id="precacheFaceLabel" data-i18n="airplaneReadyBtn">Preparar modo avión completo</span>
       </button>
       <div id="precacheProgressWrap" class="precache-progress hidden">
         <div class="progress-head">
-          <span id="precacheProgressText" data-i18n="airplaneDownloading">Descargando archivos locales (~11–13 MB)…</span>
+          <span id="precacheProgressText" data-i18n="airplaneDownloading">Descargando archivos locales (~11–25 MB)…</span>
           <span id="precacheProgressPct">0%</span>
         </div>
         <div class="progress-track"><div id="precacheProgressFill" class="progress-fill"></div></div>
@@ -1197,13 +1197,13 @@
       </div>
       <p class="modal-body-text" id="airplaneModalBodyText" data-i18n="airplaneModalBody">Todo el procesado ocurre en tu móvil u ordenador, sin subir nada a ningún servidor. No hace falta desconectarse, pero si quieres quedarte aún más tranquilo, ahora que la web ya ha cargado puedes activar el modo avión antes de elegir tu vídeo o foto y trabajar igualmente sin conexión.</p>
       <div class="settings-privacy-card">
-        <p id="airplaneModalFaceNote" class="proj-note" data-i18n="airplaneModalFaceNote">Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~11–13 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.</p>
+        <p id="airplaneModalFaceNote" class="proj-note" data-i18n="airplaneModalFaceNote">Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~11–25 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.</p>
         <button type="button" id="airplaneModalFaceBtn" class="btn-track">
           <span data-i18n="airplaneReadyBtn">Preparar modo avión completo</span>
         </button>
         <div id="airplaneModalProgWrap" class="precache-progress hidden">
           <div class="progress-head">
-            <span id="airplaneModalProgText" data-i18n="airplaneDownloading">Descargando archivos locales (~11–13 MB)…</span>
+            <span id="airplaneModalProgText" data-i18n="airplaneDownloading">Descargando archivos locales (~11–25 MB)…</span>
             <span id="airplaneModalProgPct">0%</span>
           </div>
           <div class="progress-track"><div id="airplaneModalProgFill" class="progress-fill"></div></div>
@@ -1290,6 +1290,8 @@
         <li><b>Mediabunny</b> — <span data-i18n="legalMediabunnyDesc">Demux/mux MP4 y MOV en navegador (sin modificar). Licencia MPL-2.0 — código fuente:</span> <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">github.com/Vanilagy/mediabunny</a></li>
         <li><b>@mediabunny/aac-encoder</b> — <span data-i18n="legalAacDesc">Codificador AAC opcional bajo demanda (sin modificar). MPL-2.0 + FFmpeg LGPL-2.1 — código fuente:</span> <a href="https://www.npmjs.com/package/@mediabunny/aac-encoder" target="_blank" rel="noopener">npmjs</a> &middot; <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">github.com/Vanilagy/mediabunny</a> &middot; <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">FFmpeg</a></li>
         <li><b>MediaPipe Tasks Vision &amp; BlazeFace</b> — <span data-i18n="legalMediapipeDesc">Detección facial local y modelo BlazeFace (Google LLC). Licencia Apache-2.0 — código fuente:</span> <a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">github.com/google-ai-edge/mediapipe</a> &middot; <a href="https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range" target="_blank" rel="noopener">BlazeFace Full Range</a></li>
+<li><strong>YuNet</strong> — <span data-i18n="legalYunetDesc">Detección facial local en aparatos lentos (Shiqi Yu). Licencia MIT — código fuente:</span> <a href="https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet" target="_blank" rel="noopener noreferrer">github.com/opencv/opencv_zoo</a></li>
+<li><strong>ONNX Runtime Web</strong> — <span data-i18n="legalOnnxDesc">Motor que ejecuta YuNet en el navegador (Microsoft). Licencia MIT — código fuente:</span> <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener noreferrer">github.com/microsoft/onnxruntime</a> · <a href="mediapipe/yunet/ThirdPartyNotices.txt" target="_blank" rel="noopener noreferrer">ThirdPartyNotices.txt</a></li>
       </ul>
       <p data-i18n="legalOwnDesc">El resto del código, el procesado de voz, el decodificador GIF y los iconos vectoriales son propios de Anonify. La codificación de vídeo usa WebCodecs nativo del navegador y los emojis provienen del sistema operativo.</p>
       <p>© 2026 Adolfo Mallenco. PolyForm Strict License 1.0.0. <a href="https://github.com/anonify-kids/anonify" target="_blank" rel="noopener noreferrer">GitHub</a></p>

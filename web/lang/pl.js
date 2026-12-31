@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["pl"] = {
  "catSymbols": "Symbole",
  "languageLabel": "Język",
  "privacyTitle": "Prywatność i tryb samolotowy",
- "privacyText": "Nic nie opuszcza Twojego urządzenia. Po załadowaniu strony możesz włączyć tryb samolotowy i nadal wybierać filmy lub zdjęcia, edytować oraz eksportować offline. Automatyczne śledzenie twarzy (~11 MB) i opcjonalny koder audio do maskowania głosów (~2 MB) pobierają się lokalnie przy pierwszym użyciu, jeśli są potrzebne.",
+ "privacyText": "Nic nie opuszcza Twojego urządzenia. Po załadowaniu strony możesz włączyć tryb samolotowy i nadal wybierać filmy lub zdjęcia, edytować oraz eksportować offline. Automatyczne śledzenie twarzy (~11–23 MB) i opcjonalny koder audio do maskowania głosów (~2 MB) pobierają się lokalnie przy pierwszym użyciu, jeśli są potrzebne.",
  "airplaneReadyBtn": "Przygotuj pełny tryb samolotowy",
- "airplaneDownloading": "Pobieranie lokalnych plików (~11–13 MB)…",
+ "airplaneDownloading": "Pobieranie lokalnych plików (~11–25 MB)…",
  "airplaneReadyOk": "Lokalne pliki (śledzenie twarzy i koder audio, jeśli przeglądarka go wymaga) są zapisane na urządzeniu. Wszystkie funkcje są gotowe w trybie samolotowym.",
  "airplaneOfflineErr": "Nie udało się pobrać (brak sieci?). Połącz się raz.",
  "helpFlow": "<b>1.</b> Wybierz film lub zdjęcie · <b>2.</b> Dodaj warstwy · <b>3.</b> Dostosuj położenie, rozmiar lub śledzenie · <b>4.</b> Eksportuj.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["pl"] = {
  "resetRotation": "Resetuj obrót (0°)",
  "backToVideo": "Wróć do podglądu",
  "airplaneModalBody": "Całe przetwarzanie odbywa się na telefonie lub komputerze bez wysyłania czegokolwiek na serwer. Nie musisz rozłączać sieci, ale dla większego spokoju możesz teraz włączyć tryb samolotowy przed wyborem filmu lub zdjęcia i pracować offline.",
- "airplaneModalFaceNote": "Aby mieć wszystkie funkcje offline (śledzenie twarzy i ukrywanie głosów w każdej przeglądarce), zapisz najpierw te lokalne pliki (~11–13 MB) i włącz tryb samolotowy. Do ręcznego zakrywania lub eksportu bez dźwięku nie trzeba nic pobierać.",
+ "airplaneModalFaceNote": "Aby mieć wszystkie funkcje offline (śledzenie twarzy i ukrywanie głosów w każdej przeglądarce), zapisz najpierw te lokalne pliki (~11–25 MB) i włącz tryb samolotowy. Do ręcznego zakrywania lub eksportu bez dźwięku nie trzeba nic pobierać.",
  "dontShowAgain": "Nie pokazuj ponownie tego komunikatu",
  "airplaneGotIt": "Rozumiem",
  "tourBtnTitle": "Samouczek krok po kroku",
@@ -542,7 +542,7 @@ Object.assign(window.TAPA_I18N.DICT["pl"], {
  "logTitle": "Dane techniczne",
  "logNote": "Służą wyłącznie do naprawiania błędów. Nic nie jest wysyłane: zostają na twoim urządzeniu, chyba że je skopiujesz."
 });
-Object.assign(window.TAPA_I18N.DICT["pl"], {"simpleTapHint": "Brakuje twarzy? Stuknij ją na zdjęciu."});
+Object.assign(window.TAPA_I18N.DICT["pl"], {"simpleTapHint": "Brakuje twarzy? Dotknij tego miejsca na zdjęciu."});
 
 Object.assign(window.TAPA_I18N.DICT["pl"], {
  "hideFromHereTxt": "Ukryj odtąd",
@@ -566,3 +566,5 @@ Object.assign(window.TAPA_I18N.DICT["pl"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["pl"], {"timeLeft":"Pozostało","timeElapsed":"Upłynęło"});
+Object.assign(window.TAPA_I18N.DICT["pl"], {"legalYunetDesc":"Lokalne wykrywanie twarzy na wolnych urządzeniach (Shiqi Yu). Licencja MIT — kod źródłowy:","legalOnnxDesc":"Silnik uruchamiający YuNet w przeglądarce (Microsoft). Licencja MIT — kod źródłowy:"});
+Object.assign(window.TAPA_I18N.DICT["pl"], {"resultReview":"Sprawdź całość przed udostępnieniem: jakaś twarz mogła zostać pominięta."});

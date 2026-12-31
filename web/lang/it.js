@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["it"] = {
  "catSymbols": "Simboli",
  "languageLabel": "Lingua",
  "privacyTitle": "Privacy e modalità aereo",
- "privacyText": "Nulla lascia il tuo dispositivo. Una volta caricata la pagina, puoi attivare la modalità aereo e continuare a scegliere video o foto, modificare ed esportare offline. Il tracciamento automatico dei volti (~11 MB) e il codificatore audio opzionale per mascherare le voci (~2 MB) vengono scaricati localmente la prima volta se necessari.",
+ "privacyText": "Nulla lascia il tuo dispositivo. Una volta caricata la pagina, puoi attivare la modalità aereo e continuare a scegliere video o foto, modificare ed esportare offline. Il tracciamento automatico dei volti (~11–23 MB) e il codificatore audio opzionale per mascherare le voci (~2 MB) vengono scaricati localmente la prima volta se necessari.",
  "airplaneReadyBtn": "Prepara modalità aereo completa",
- "airplaneDownloading": "Download file locali (~11–13 MB)…",
+ "airplaneDownloading": "Download file locali (~11–25 MB)…",
  "airplaneReadyOk": "I file locali (tracciamento volti e codificatore audio se il browser lo richiede) sono salvati sul dispositivo. Tutte le funzioni sono pronte in modalità aereo.",
  "airplaneOfflineErr": "Impossibile scaricare (offline?). Connettiti una volta per prepararlo.",
  "helpFlow": "<b>1.</b> Scegli un video o una foto · <b>2.</b> Aggiungi i livelli che vuoi · <b>3.</b> Regola posizione, dimensione o tracciamento · <b>4.</b> Esporta.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["it"] = {
  "resetRotation": "Azzera rotazione (0°)",
  "backToVideo": "Torna all’anteprima",
  "airplaneModalBody": "Tutta l’elaborazione avviene sul tuo telefono o computer, senza caricare nulla su alcun server. Non serve scollegarsi, ma per maggiore tranquillità, ora che la pagina è caricata puoi attivare la modalità aereo prima di scegliere video o foto e lavorare comunque offline.",
- "airplaneModalFaceNote": "Per avere tutte le funzioni offline (tracciamento volti e copertura voci in ogni browser), salva prima questi file locali (~11–13 MB) e poi attiva la modalità aereo. Per coprire i volti a mano o esportare senza audio non serve altro.",
+ "airplaneModalFaceNote": "Per avere tutte le funzioni offline (tracciamento volti e copertura voci in ogni browser), salva prima questi file locali (~11–25 MB) e poi attiva la modalità aereo. Per coprire i volti a mano o esportare senza audio non serve altro.",
  "dontShowAgain": "Non mostrare più questo avviso",
  "airplaneGotIt": "Ho capito",
  "tourBtnTitle": "Tutorial passo passo",
@@ -560,3 +560,5 @@ Object.assign(window.TAPA_I18N.DICT["it"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["it"], {"timeLeft":"Tempo rimanente","timeElapsed":"Tempo trascorso"});
+Object.assign(window.TAPA_I18N.DICT["it"], {"legalYunetDesc":"Rilevamento locale dei volti sui dispositivi lenti (Shiqi Yu). Licenza MIT — codice sorgente:","legalOnnxDesc":"Motore che esegue YuNet nel browser (Microsoft). Licenza MIT — codice sorgente:"});
+Object.assign(window.TAPA_I18N.DICT["it"], {"resultReview":"Controlla tutto prima di condividere: potrebbe essere sfuggito qualche volto."});

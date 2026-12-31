@@ -14,7 +14,7 @@ window.TAPA_DOC_PACKS["fi"] = {
   "risks": [
    [
     "Kasvot jäävät näkyviin.",
-    "Sivustolla on painike, joka etsii peittämättömiä kasvoja. Tarkista aina koko video, koska tunnistus voi epäonnistua."
+    "Sivustolla on painike, joka etsii peittämättömiä kasvoja. Tarkista aina koko video, koska havaitseminen voi epäonnistua."
    ],
    [
     "Joku voidaan tunnistaa.",

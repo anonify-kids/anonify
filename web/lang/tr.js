@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["tr"] = {
  "catSymbols": "Semboller",
  "languageLabel": "Dil",
  "privacyTitle": "Gizlilik ve uçak modu",
- "privacyText": "Cihazınızdan hiçbir şey çıkmaz. Sayfa yüklendikten sonra uçak modunu açıp çevrimdışı olarak video veya fotoğraf seçmeye, düzenlemeye ve dışa aktarmaya devam edebilirsiniz. Otomatik yüz takibi (~11 MB) ve sesleri gizlemek için isteğe bağlı ses kodlayıcı (~2 MB) gerekirse ilk seferde yerel olarak indirilir.",
+ "privacyText": "Cihazınızdan hiçbir şey çıkmaz. Sayfa yüklendikten sonra uçak modunu açıp çevrimdışı olarak video veya fotoğraf seçmeye, düzenlemeye ve dışa aktarmaya devam edebilirsiniz. Otomatik yüz takibi (~11–23 MB) ve sesleri gizlemek için isteğe bağlı ses kodlayıcı (~2 MB) gerekirse ilk seferde yerel olarak indirilir.",
  "airplaneReadyBtn": "Tam uçak modunu hazırla",
- "airplaneDownloading": "Yerel dosyalar indiriliyor (~11–13 MB)…",
+ "airplaneDownloading": "Yerel dosyalar indiriliyor (~11–25 MB)…",
  "airplaneReadyOk": "Yerel dosyalar (yüz takibi ve tarayıcınız gerektiriyorsa ses kodlayıcı) cihazınıza kaydedildi. Tüm özellikler uçak modunda hazır.",
  "airplaneOfflineErr": "İndirilemedi (çevrimdışı mısınız?). Hazırlamak için bir kez bağlanın.",
  "helpFlow": "<b>1.</b> Video veya fotoğraf seç · <b>2.</b> Katman ekle · <b>3.</b> Konum, boyut veya takibi ayarla · <b>4.</b> Dışa aktar.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["tr"] = {
  "resetRotation": "Döndürmeyi sıfırla (0°)",
  "backToVideo": "Önizlemeye dön",
  "airplaneModalBody": "Tüm işlemler hiçbir sunucuya yükleme yapmadan telefonunuzda veya bilgisayarınızda gerçekleşir. Çevrimdışı olmanız gerekmez, ancak içinizin rahat etmesi için sayfa yüklendikten sonra video veya fotoğraf seçmeden önce uçak modunu açıp çevrimdışı çalışabilirsiniz.",
- "airplaneModalFaceNote": "Tüm özellikleri çevrimdışı kullanmak istiyorsanız (her tarayıcıda yüz takibi ve ses kapatma), uçak modundan önce bu yerel dosyaları (~11–13 MB) kaydedin. Elle düzenleme veya sessiz dışa aktarma için ek indirme gerekmez.",
+ "airplaneModalFaceNote": "Tüm özellikleri çevrimdışı kullanmak istiyorsanız (her tarayıcıda yüz takibi ve ses kapatma), uçak modundan önce bu yerel dosyaları (~11–25 MB) kaydedin. Elle düzenleme veya sessiz dışa aktarma için ek indirme gerekmez.",
  "dontShowAgain": "Bu uyarıyı bir daha gösterme",
  "airplaneGotIt": "Anladım",
  "tourBtnTitle": "Adım adım rehber",
@@ -568,3 +568,5 @@ Object.assign(window.TAPA_I18N.DICT["tr"], {
 Object.assign(window.TAPA_I18N.DICT["tr"], {"simpleHideAll":"Tümünü kapat","simpleFaceHidden":"Kapalı","gapStartLabel":"Kapatmayı bırak (s)"});
 
 Object.assign(window.TAPA_I18N.DICT["tr"], {"timeLeft":"Kalan süre","timeElapsed":"Geçen süre"});
+Object.assign(window.TAPA_I18N.DICT["tr"], {"legalYunetDesc":"Yavaş cihazlarda yerel yüz algılama (Shiqi Yu). MIT lisansı — kaynak kod:","legalOnnxDesc":"YuNet'i tarayıcıda çalıştıran motor (Microsoft). MIT lisansı — kaynak kod:"});
+Object.assign(window.TAPA_I18N.DICT["tr"], {"resultReview":"Paylaşmadan önce tamamını kontrol edin: bir yüz gözden kaçmış olabilir."});

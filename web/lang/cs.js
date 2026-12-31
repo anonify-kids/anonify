@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["cs"] = {
  "catSymbols": "Symboly",
  "languageLabel": "Jazyk",
  "privacyTitle": "Soukromí a režim letadlo",
- "privacyText": "Nic neopouští vaše zařízení. Po načtení stránky můžete zapnout režim letadlo a dál vybírat videa nebo fotky, upravovat a exportovat offline. Automatické sledování obličejů (~11 MB) a volitelný zvukový kodér pro maskování hlasů (~2 MB) se při prvním použití stáhnou lokálně.",
+ "privacyText": "Nic neopouští vaše zařízení. Po načtení stránky můžete zapnout režim letadlo a dál vybírat videa nebo fotky, upravovat a exportovat offline. Automatické sledování obličejů (~11–23 MB) a volitelný zvukový kodér pro maskování hlasů (~2 MB) se při prvním použití stáhnou lokálně.",
  "airplaneReadyBtn": "Připravit plný režim letadlo",
- "airplaneDownloading": "Stahování místních souborů (~11–13 MB)…",
+ "airplaneDownloading": "Stahování místních souborů (~11–25 MB)…",
  "airplaneReadyOk": "Místní soubory (sledování obličejů a kodér zvuku, pokud ho prohlížeč potřebuje) jsou uloženy v zařízení. Všechny funkce jsou připraveny v režimu letadlo.",
  "airplaneOfflineErr": "Stahování selhalo (jste offline?). Připojte se jednou.",
  "helpFlow": "<b>1.</b> Vyberte video nebo fotku · <b>2.</b> Přidejte vrstvy · <b>3.</b> Upravte polohu, velikost nebo sledování · <b>4.</b> Exportujte.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["cs"] = {
  "resetRotation": "Obnovit otočení (0°)",
  "backToVideo": "Zpět na náhled",
  "airplaneModalBody": "Veškeré zpracování probíhá ve vašem telefonu nebo počítači bez nahrávání na jakýkoli server. Nemusíte se odpojovat, ale pro větší klid můžete po načtení stránky zapnout režim letadlo dříve, než vyberete video nebo fotku, a pracovat offline.",
- "airplaneModalFaceNote": "Chcete-li všechny funkce offline (sledování obličejů i zakrytí hlasů v každém prohlížeči), uložte si nejprve tyto místní soubory (~11–13 MB) a pak zapněte režim letadlo. Jinak není třeba nic stahovat.",
+ "airplaneModalFaceNote": "Chcete-li všechny funkce offline (sledování obličejů i zakrytí hlasů v každém prohlížeči), uložte si nejprve tyto místní soubory (~11–25 MB) a pak zapněte režim letadlo. Jinak není třeba nic stahovat.",
  "dontShowAgain": "Příště nezobrazovat",
  "airplaneGotIt": "Rozumím",
  "tourBtnTitle": "Návod krok za krokem",
@@ -569,3 +569,5 @@ Object.assign(window.TAPA_I18N.DICT["cs"], {
 Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleHideAll":"Zakrýt vše"});
 
 Object.assign(window.TAPA_I18N.DICT["cs"], {"timeLeft":"Zbývající čas","timeElapsed":"Uplynulý čas"});
+Object.assign(window.TAPA_I18N.DICT["cs"], {"legalYunetDesc":"Místní detekce obličejů na pomalých zařízeních (Shiqi Yu). Licence MIT — zdrojový kód:","legalOnnxDesc":"Běhové prostředí, které spouští YuNet v prohlížeči (Microsoft). Licence MIT — zdrojový kód:"});
+Object.assign(window.TAPA_I18N.DICT["cs"], {"resultReview":"Před sdílením vše zkontrolujte: některý obličej mohl uniknout."});

@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["nb"] = {
  "catSymbols": "Symboler",
  "languageLabel": "Språk",
  "privacyTitle": "Personvern & flymodus",
- "privacyText": "Ingenting forlater enheten din. Når siden er lastet inn, kan du slå på flymodus og fortsette å velge videoer eller bilder, redigere og eksportere uten nett. Automatisk ansiktssporing (~11 MB) og den valgfrie lydkoderen for å skjule stemmer (~2 MB) lastes ned lokalt første gang ved behov.",
+ "privacyText": "Ingenting forlater enheten din. Når siden er lastet inn, kan du slå på flymodus og fortsette å velge videoer eller bilder, redigere og eksportere uten nett. Automatisk ansiktssporing (~11–23 MB) og den valgfrie lydkoderen for å skjule stemmer (~2 MB) lastes ned lokalt første gang ved behov.",
  "airplaneReadyBtn": "Klargjør full flymodus",
- "airplaneDownloading": "Laster ned lokale filer (~11–13 MB)…",
+ "airplaneDownloading": "Laster ned lokale filer (~11–25 MB)…",
  "airplaneReadyOk": "De lokale filene (ansiktssporing og lydkoderen hvis nettleseren trenger den) er lagret på enheten. Alle funksjoner er klare i flymodus.",
  "airplaneOfflineErr": "Nedlasting mislyktes (frakoblet?). Koble til én gang.",
  "helpFlow": "<b>1.</b> Velg video eller bilde · <b>2.</b> Legg til lag · <b>3.</b> Juster posisjon, størrelse eller sporing · <b>4.</b> Eksporter.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["nb"] = {
  "resetRotation": "Nullstill rotasjon (0°)",
  "backToVideo": "Tilbake til forhåndsvisning",
  "airplaneModalBody": "All behandling skjer på telefonen eller datamaskinen din uten å laste opp noe til en server. Du trenger ikke gå offline, men for ekstra trygghet kan du slå på flymodus nå før du velger video eller bilde og jobbe videre uten nett.",
- "airplaneModalFaceNote": "Vil du ha alle funksjoner frakoblet (ansiktssporing og stemmeskjuling i alle nettlesere), lagre disse lokale filene først (~11–13 MB) og aktiver flymodus. Manuell redigering eller eksport uten lyd krever ingenting ekstra.",
+ "airplaneModalFaceNote": "Vil du ha alle funksjoner frakoblet (ansiktssporing og stemmeskjuling i alle nettlesere), lagre disse lokale filene først (~11–25 MB) og aktiver flymodus. Manuell redigering eller eksport uten lyd krever ingenting ekstra.",
  "dontShowAgain": "Ikke vis igjen",
  "airplaneGotIt": "Forstått",
  "tourBtnTitle": "Steg-for-steg guide",
@@ -564,3 +564,6 @@ Object.assign(window.TAPA_I18N.DICT["nb"], {
 Object.assign(window.TAPA_I18N.DICT["nb"], {"simpleHideAll":"Dekk alle","simpleFaceHidden":"Dekket"});
 
 Object.assign(window.TAPA_I18N.DICT["nb"], {"timeLeft":"Tid igjen","timeElapsed":"Tid brukt"});
+Object.assign(window.TAPA_I18N.DICT["nb"], {"legalYunetDesc":"Lokal ansiktsdeteksjon på trege enheter (Shiqi Yu). MIT-lisens — kildekode:","legalOnnxDesc":"Motor som kjører YuNet i nettleseren (Microsoft). MIT-lisens — kildekode:"});
+Object.assign(window.TAPA_I18N.DICT["nb"], {"legalMediapipeDesc":"Lokal ansiktsdeteksjon & BlazeFace (Google LLC). Apache-2.0-lisens — kildekode:","legalPrivacyBodyLocal":"All video-, lyd-, bildebehandling og ansiktsdeteksjon skjer utelukkende i nettleseren din, og ingen fil forlater enheten din. Det finnes ingen annonse- eller analysecookies; lokal lagring tar vare på språk, tema, innstillinger, lagrede prosjekter, et automatisk lagutkast (uten filen eller navnet) og offline-filer.","faceSwitchCpu":"Bytter ansiktsdeteksjon til CPU…","errFaceInit":"Kunne ikke starte ansiktsdeteksjon.","reviewOk":"Ingen utildekkede ansikter funnet. Deteksjonen kan glippe: kontroller resultatet likevel."});
+Object.assign(window.TAPA_I18N.DICT["nb"], {"resultReview":"Se gjennom alt før du deler det: et ansikt kan ha blitt oversett."});

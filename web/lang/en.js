@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["en"] = {
  "catSymbols": "Symbols",
  "languageLabel": "Language",
  "privacyTitle": "Privacy & airplane mode",
- "privacyText": "Nothing leaves your device. Once the page loads, you can turn on airplane mode and keep picking videos or photos, editing and exporting offline. Automatic face tracking (~11 MB) and the optional audio encoder for masking voices (~2 MB) download locally the first time if needed.",
+ "privacyText": "Nothing leaves your device. Once the page loads, you can turn on airplane mode and keep picking videos or photos, editing and exporting offline. Automatic face tracking (~11–23 MB) and the optional audio encoder for masking voices (~2 MB) download locally the first time if needed.",
  "airplaneReadyBtn": "Prepare full airplane mode",
- "airplaneDownloading": "Downloading local files (~11–13 MB)…",
+ "airplaneDownloading": "Downloading local files (~11–25 MB)…",
  "airplaneReadyOk": "The local files (face tracking and the audio encoder if your browser needs it) are saved on your device. All features are ready in airplane mode.",
  "airplaneOfflineErr": "Could not download (offline?). Connect once to prepare it.",
  "helpFlow": "<b>1.</b> Pick a video or photo · <b>2.</b> Add the layers you want · <b>3.</b> Adjust position, size or tracking · <b>4.</b> Export.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["en"] = {
  "resetRotation": "Reset rotation (0°)",
  "backToVideo": "Back to preview",
  "airplaneModalBody": "All processing happens on your phone or computer, without uploading anything to any server. You don’t need to go offline, but for extra peace of mind, now that the page has loaded you can turn on airplane mode before picking your video or photo and still work offline.",
- "airplaneModalFaceNote": "If you also want all features offline (automatic face tracking and covering voices in any browser), save these local files first (~11–13 MB) and then enable airplane mode. If you only cover faces manually or export without audio, nothing extra is needed.",
+ "airplaneModalFaceNote": "If you also want all features offline (automatic face tracking and covering voices in any browser), save these local files first (~11–25 MB) and then enable airplane mode. If you only cover faces manually or export without audio, nothing extra is needed.",
  "dontShowAgain": "Do not show this notice again",
  "airplaneGotIt": "Got it",
  "tourBtnTitle": "Step-by-step tutorial",
@@ -558,3 +558,5 @@ Object.assign(window.TAPA_I18N.DICT["en"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["en"], {"timeLeft":"Time left","timeElapsed":"Time elapsed"});
+Object.assign(window.TAPA_I18N.DICT["en"], {"legalYunetDesc":"Local face detection on slow devices (Shiqi Yu). MIT License — source code:","legalOnnxDesc":"Engine that runs YuNet in the browser (Microsoft). MIT License — source code:"});
+Object.assign(window.TAPA_I18N.DICT["en"], {"resultReview":"Check all of it before sharing: a face may have been missed."});

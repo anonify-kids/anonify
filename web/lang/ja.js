@@ -537,7 +537,7 @@ Object.assign(window.TAPA_I18N.DICT["ja"], {
  "logTitle": "技術データ",
  "logNote": "不具合の修正にのみ使います。何も送信されず、ご自身でコピーしない限り端末内に残ります。"
 });
-Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleTapHint": "顔が漏れていますか？写真をタップしてください。"});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleTapHint": "隠れていない顔がありますか？写真の顔をタップしてください。"});
 
 Object.assign(window.TAPA_I18N.DICT["ja"], {
  "hideFromHereTxt": "ここから非表示",
@@ -563,3 +563,6 @@ Object.assign(window.TAPA_I18N.DICT["ja"], {
 Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleFaceHidden":"隠し済み"});
 
 Object.assign(window.TAPA_I18N.DICT["ja"], {"timeLeft":"残り時間","timeElapsed":"経過時間"});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"legalYunetDesc":"低速な端末でのローカル顔検出（Shiqi Yu）。MIT — ソース：","legalOnnxDesc":"ブラウザーで YuNet を実行するエンジン（Microsoft）。MIT — ソース："});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"privacyText":"デバイスからデータが出ることは一切ありません。読み込み完了後は機内モードにして、オフラインで動画や写真の選択・編集・書き出しができます。自動顔追跡（約11〜23 MB）と音声マスク用の任意オーディオエンコーダー（約2 MB）は必要時に初回のみローカルへ保存されます。","airplaneDownloading":"ローカルファイルをダウンロード中（約11〜25 MB）…","airplaneModalFaceNote":"すべての機能をオフラインで使うには（どのブラウザーでも顔追跡と声隠し）、機内モード前にこのローカルファイル（約11〜25 MB）を保存してください。手動編集や無音書き出しなら追加ダウンロードは不要です。"});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"resultReview":"共有する前に全体を確認してください。見落とした顔があるかもしれません。"});

@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ca"] = {
  "catSymbols": "Símbols",
  "languageLabel": "Idioma",
  "privacyTitle": "Privadesa i mode avió",
- "privacyText": "Res no surt del teu dispositiu. Un cop carregada la pàgina, pots activar el mode avió i continuar triant vídeos o fotos, editant i exportant sense connexió. El seguiment automàtic de cares (~11 MB) i el codificador d’àudio opcional per tapar veus (~2 MB) es descarreguen localment la primera vegada si cal.",
+ "privacyText": "Res no surt del teu dispositiu. Un cop carregada la pàgina, pots activar el mode avió i continuar triant vídeos o fotos, editant i exportant sense connexió. El seguiment automàtic de cares (~11–23 MB) i el codificador d’àudio opcional per tapar veus (~2 MB) es descarreguen localment la primera vegada si cal.",
  "airplaneReadyBtn": "Prepara el mode avió complet",
- "airplaneDownloading": "Descarregant fitxers locals (~11–13 MB)…",
+ "airplaneDownloading": "Descarregant fitxers locals (~11–25 MB)…",
  "airplaneReadyOk": "Els fitxers locals (seguiment de cares i codificador d’àudio si el navegador ho necessita) ja estan desats al dispositiu. Tens totes les funcions llestes en mode avió.",
  "airplaneOfflineErr": "No s’ha pogut baixar (sense connexió?). Connecta’t un cop per preparar-ho.",
  "helpFlow": "<b>1.</b> Tria un vídeo o una foto · <b>2.</b> Afegeix les capes que vulguis · <b>3.</b> Ajusta posició, mida o seguiment · <b>4.</b> Exporta.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ca"] = {
  "resetRotation": "Restableix la rotació (0°)",
  "backToVideo": "Torna a la vista prèvia",
  "airplaneModalBody": "Tot el processament passa al teu mòbil o ordinador, sense pujar res a cap servidor. No cal desconnectar-se, però si vols estar encara més tranquil, ara que el web ja ha carregat pots activar el mode avió abans de triar el vídeo o la foto i treballar igualment sense connexió.",
- "airplaneModalFaceNote": "Si a més vols totes les funcions sense connexió (seguir cares automàticament i tapar veus a qualsevol navegador), desa abans aquests fitxers locals (~11–13 MB) i després activa el mode avió. Si només tapes cares a mà o exportes sense àudio, no cal baixar res.",
+ "airplaneModalFaceNote": "Si a més vols totes les funcions sense connexió (seguir cares automàticament i tapar veus a qualsevol navegador), desa abans aquests fitxers locals (~11–25 MB) i després activa el mode avió. Si només tapes cares a mà o exportes sense àudio, no cal baixar res.",
  "dontShowAgain": "No tornis a mostrar aquest avís",
  "airplaneGotIt": "Entesos",
  "tourBtnTitle": "Tutorial pas a pas",
@@ -557,3 +557,5 @@ Object.assign(window.TAPA_I18N.DICT["ca"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ca"], {"timeLeft":"Temps restant","timeElapsed":"Temps transcorregut"});
+Object.assign(window.TAPA_I18N.DICT["ca"], {"legalYunetDesc":"Detecció facial local en dispositius lents (Shiqi Yu). Llicència MIT — codi font:","legalOnnxDesc":"Motor que executa YuNet al navegador (Microsoft). Llicència MIT — codi font:"});
+Object.assign(window.TAPA_I18N.DICT["ca"], {"resultReview":"Revisa'l sencer abans de compartir-lo: es pot haver escapat alguna cara."});

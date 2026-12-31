@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["da"] = {
  "catSymbols": "Symboler",
  "languageLabel": "Sprog",
  "privacyTitle": "Privatliv & flytilstand",
- "privacyText": "Intet forlader din enhed. Når siden er indlæst, kan du slå flytilstand til og fortsætte med at vælge videoer eller billeder, redigere og eksportere offline. Automatisk ansigtssporing (~11 MB) og den valgfrie lydkoder til maskering af stemmer (~2 MB) hentes lokalt første gang, hvis det er nødvendigt.",
+ "privacyText": "Intet forlader din enhed. Når siden er indlæst, kan du slå flytilstand til og fortsætte med at vælge videoer eller billeder, redigere og eksportere offline. Automatisk ansigtssporing (~11–23 MB) og den valgfrie lydkoder til maskering af stemmer (~2 MB) hentes lokalt første gang, hvis det er nødvendigt.",
  "airplaneReadyBtn": "Klargør fuld flytilstand",
- "airplaneDownloading": "Henter lokale filer (~11–13 MB)…",
+ "airplaneDownloading": "Henter lokale filer (~11–25 MB)…",
  "airplaneReadyOk": "De lokale filer (ansigtssporing og lydkoderen hvis din browser har brug for den) er gemt på enheden. Alle funktioner er klar i flytilstand.",
  "airplaneOfflineErr": "Download mislykkedes (offline?). Opret forbindelse én gang.",
  "helpFlow": "<b>1.</b> Vælg video eller billede · <b>2.</b> Tilføj lag · <b>3.</b> Juster position, størrelse eller sporing · <b>4.</b> Eksporter.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["da"] = {
  "resetRotation": "Nulstil rotation (0°)",
  "backToVideo": "Tilbage til forhåndsvisning",
  "airplaneModalBody": "Al behandling sker på din telefon eller computer uden at uploade noget til en server. Du behøver ikke gå offline, men for ekstra ro i sindet kan du slå flytilstand til nu, før du vælger video eller billede, og arbejde videre offline.",
- "airplaneModalFaceNote": "Vil du have alle funktioner offline (ansigtssporing og stemmer i enhver browser), så gem først disse lokale filer (~11–13 MB) og slå flytilstand til. Til manuel redigering eller eksport uden lyd kræves intet ekstra.",
+ "airplaneModalFaceNote": "Vil du have alle funktioner offline (ansigtssporing og stemmer i enhver browser), så gem først disse lokale filer (~11–25 MB) og slå flytilstand til. Til manuel redigering eller eksport uden lyd kræves intet ekstra.",
  "dontShowAgain": "Vis ikke igen",
  "airplaneGotIt": "Forstået",
  "tourBtnTitle": "Trin-for-trin guide",
@@ -566,3 +566,6 @@ Object.assign(window.TAPA_I18N.DICT["da"], {
 Object.assign(window.TAPA_I18N.DICT["da"], {"simpleHideAll":"Dæk alle","simpleFaceHidden":"Dækket"});
 
 Object.assign(window.TAPA_I18N.DICT["da"], {"timeLeft":"Tid tilbage","timeElapsed":"Tid gået"});
+Object.assign(window.TAPA_I18N.DICT["da"], {"legalYunetDesc":"Lokal ansigtsdetektering på langsomme enheder (Shiqi Yu). MIT-licens — kildekode:","legalOnnxDesc":"Motor, der kører YuNet i browseren (Microsoft). MIT-licens — kildekode:"});
+Object.assign(window.TAPA_I18N.DICT["da"], {"legalMediapipeDesc":"Lokal ansigtsdetektering & BlazeFace (Google LLC). Apache-2.0-licens — kildekode:","legalPrivacyBodyLocal":"Al video-, audio-, billedbehandling og ansigtsdetektering sker udelukkende i din browser, og ingen fil forlader din enhed. Der er ingen reklame- eller analysecookies; lokal lagring gemmer sprog, tema, indstillinger, gemte projekter, et automatisk lagudkast (uden fil eller filnavn) og offlinefiler.","faceSwitchCpu":"Skifter ansigtsdetektering til CPU…","errFaceInit":"Kunne ikke starte ansigtsdetektering.","reviewOk":"Ingen udækkede ansigter fundet. Detekteringen kan fejle: gennemgå resultatet alligevel."});
+Object.assign(window.TAPA_I18N.DICT["da"], {"resultReview":"Gennemgå det hele, før du deler det: et ansigt kan være overset."});

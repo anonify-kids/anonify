@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["gl"] = {
  "catSymbols": "Símbolos",
  "languageLabel": "Idioma",
  "privacyTitle": "Privacidade e modo avión",
- "privacyText": "Nada sae do teu dispositivo. Unha vez cargada a páxina, podes activar o modo avión e seguir escollendo vídeos ou fotos, editando e exportando sen conexión. O seguimento automático de caras (~11 MB) e o codificador de audio opcional para tapar voces (~2 MB) descárganse localmente a primeira vez se fan falta.",
+ "privacyText": "Nada sae do teu dispositivo. Unha vez cargada a páxina, podes activar o modo avión e seguir escollendo vídeos ou fotos, editando e exportando sen conexión. O seguimento automático de caras (~11–23 MB) e o codificador de audio opcional para tapar voces (~2 MB) descárganse localmente a primeira vez se fan falta.",
  "airplaneReadyBtn": "Preparar modo avión completo",
- "airplaneDownloading": "Descargando ficheiros locais (~11–13 MB)…",
+ "airplaneDownloading": "Descargando ficheiros locais (~11–25 MB)…",
  "airplaneReadyOk": "Os ficheiros locais (seguimento de caras e codificador de audio se o teu navegador o precisa) xa están gardados no teu dispositivo. Xa tes todas as funcións listas en modo avión.",
  "airplaneOfflineErr": "Non se puido descargar (¿sen conexión?). Conéctate unha vez para preparalo.",
  "helpFlow": "<b>1.</b> Escolle o vídeo ou foto · <b>2.</b> Engade as capas que queiras · <b>3.</b> Axusta posición, tamaño ou seguimento · <b>4.</b> Exporta.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["gl"] = {
  "resetRotation": "Restablecer rotación (0°)",
  "backToVideo": "Volver á vista previa",
  "airplaneModalBody": "Todo o procesamento ocorre no teu móbil ou ordenador, sen subir nada a ningún servidor. Non fai falta desconectarse, pero se queres quedar aínda máis tranquilo, agora que a web xa cargou podes activar o modo avión antes de escoller o vídeo ou a foto e traballar igualmente sen conexión.",
- "airplaneModalFaceNote": "Se ademais queres todas as funcións sen conexión (seguir caras automaticamente e tapar voces en calquera navegador), garda antes estes ficheiros locais (~11–13 MB) e logo activa o modo avión. Se só tapas caras á man ou exportas sen audio, non fai falta baixar nada.",
+ "airplaneModalFaceNote": "Se ademais queres todas as funcións sen conexión (seguir caras automaticamente e tapar voces en calquera navegador), garda antes estes ficheiros locais (~11–25 MB) e logo activa o modo avión. Se só tapas caras á man ou exportas sen audio, non fai falta baixar nada.",
  "dontShowAgain": "No volver a mostrar este aviso",
  "airplaneGotIt": "Entendido",
  "tourBtnTitle": "Titorial paso a paso",
@@ -516,11 +516,11 @@ window.TAPA_I18N.DICT["gl"].guideBtn = "Guía con imaxes";
 Object.assign(window.TAPA_I18N.DICT["gl"], {
  "outOfRange": "Fóra do seu tramo",
  "projNote": "Todo se garda no teu navegador ou nun arquivo local .json, incluídas imaxes e GIFs. O vídeo ou a foto nunca se garda nin se sobe.",
- "airplaneDownloading": "Descargando arquivos locais (~11–13 MB)…",
+ "airplaneDownloading": "Descargando arquivos locais (~11–25 MB)…",
  "airplaneReadyOk": "Os arquivos locais (seguimento de caras e codificador de audio se o teu navegador o precisa) xa están gardados no teu dispositivo. Xa tes todas as funcións listas en modo avión.",
  "airplaneOfflineErr": "Non se puido descargar (sen conexión?). Conéctate unha vez para preparalo.",
  "trackNoFace": "Non se detectou ningunha cara preto da capa neste tramo.",
- "airplaneModalFaceNote": "Se ademais queres todas as funcións sen conexión (seguir caras automaticamente e tapar voces en calquera navegador), garda antes estes arquivos locais (~11–13 MB) e logo activa o modo avión. Se só tapas caras a man ou exportas sen audio, non fai falta baixar nada.",
+ "airplaneModalFaceNote": "Se ademais queres todas as funcións sen conexión (seguir caras automaticamente e tapar voces en calquera navegador), garda antes estes arquivos locais (~11–25 MB) e logo activa o modo avión. Se só tapas caras a man ou exportas sen audio, non fai falta baixar nada.",
  "dontShowAgain": "Non volver mostrar este aviso",
  "legalOwnDesc": "O resto do código, o procesado de voz, o descodificador GIF e as iconas vectoriais son propios de Anonify. A codificación de vídeo usa WebCodecs nativo do navegador e os emojis veñen do sistema operativo.",
  "errCannotDecode": "Este navegador non pode descodificar o vídeo ({codec}).",
@@ -575,3 +575,5 @@ Object.assign(window.TAPA_I18N.DICT["gl"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["gl"], {"timeLeft":"Tempo restante","timeElapsed":"Tempo transcorrido"});
+Object.assign(window.TAPA_I18N.DICT["gl"], {"legalYunetDesc":"Detección facial local en dispositivos lentos (Shiqi Yu). Licenza MIT — código fonte:","legalOnnxDesc":"Motor que executa YuNet no navegador (Microsoft). Licenza MIT — código fonte:"});
+Object.assign(window.TAPA_I18N.DICT["gl"], {"resultReview":"Revísao enteiro antes de compartilo: pode que escapase algunha cara."});

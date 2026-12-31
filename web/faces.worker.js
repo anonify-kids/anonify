@@ -3,7 +3,7 @@
  * Anonify — faces.worker.js
  * Detección y verificación de caras en segundo plano (worker clásico con import() dinámico de ES module).
  */
-const WORKER_VER = '1.47';
+const WORKER_VER = '1.48';
 let vision = null;
 let fileset = null;
 let dets = { far: null, near: null };
@@ -25,7 +25,9 @@ function closeAll() {
   });
 }
 
+let veces = 0;
 function detectRoi(kind) {
+  veces++;
   const res = dets[kind].detect(roi);
   return ((res && res.detections) || []).map((d) => ({
     x: (d.boundingBox.originX + d.boundingBox.width / 2) / 256,
@@ -176,6 +178,7 @@ self.onmessage = async (e) => {
       const bmp = m.bmp;
       const t0 = performance.now();
       try {
+        veces = 0;
         let faces = m.full === 'rapido' ? mergeFaces(detectIn('far', bmp, 0, 0, bmp.width, bmp.height), m.dispW, m.dispH)
           : (m.full ? detectFacesFull(bmp, m.dispW, m.dispH, m.full) : []);
         if (Array.isArray(m.nearList) && m.nearList.length) {
@@ -184,7 +187,7 @@ self.onmessage = async (e) => {
           }
           faces = mergeFaces(faces, m.dispW, m.dispH);
         }
-        self.postMessage({ type: 'faces', id: m.id, faces: faces, ms: performance.now() - t0 });
+        self.postMessage({ type: 'faces', id: m.id, faces: faces, ms: performance.now() - t0, veces: veces });
       } finally {
         if (bmp && typeof bmp.close === 'function') bmp.close();
       }

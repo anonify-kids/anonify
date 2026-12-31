@@ -103,7 +103,7 @@ window.TAPA_I18N.DICT["ga"] = {
  "privacyTitle": "Príobháideachas & mód eitleáin",
  "privacyText": "Ní fhágann aon rud do ghléas. Nuair a lódálann an leathanach, is féidir mód eitleáin a chur air agus físeáin nó grianghraif a roghnú, a chur in eagar agus a easpórtáil as líne. Íoslódáiltear rianú uathoibríoch aghaidhe (~11 MB) agus an ionchódóir fuaime roghnach chun guthanna a cheilt (~2 MB) go háitiúil an chéad uair más gá.",
  "airplaneReadyBtn": "Ullmhaigh modh eitleáin iomlán",
- "airplaneDownloading": "Comhaid áitiúla á n-íoslódáil (~11–13 MB)…",
+ "airplaneDownloading": "Comhaid áitiúla á n-íoslódáil (~11–25 MB)…",
  "airplaneReadyOk": "Tá na comhaid áitiúla (rianú aghaidhe agus an t-ionchódóir fuaime más gá don bhrabhsálaí é) sábháilte ar do ghléas. Tá gach gné réidh i modh eitleáin.",
  "airplaneOfflineErr": "Theip ar an íoslódáil (as líne?). Ceangail uair amháin.",
  "helpFlow": "<b>1.</b> Roghnaigh físeán nó grianghraf · <b>2.</b> Cuir sraitheanna leis · <b>3.</b> Coigeartaigh suíomh, méid nó rianú · <b>4.</b> Easpórtáil.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ga"] = {
  "resetRotation": "Athshocraigh rothlú (0°)",
  "backToVideo": "Ar ais chuig an réamhamharc",
  "airplaneModalBody": "Tarlaíonn an phróiseáil go léir ar d’fhón nó ar do ríomhaire gan aon rud a uaslódáil chuig freastalaí. Ní gá dul as líne, ach chun bheith níos suaimhní is féidir mód eitleáin a chur air anois sula roghnaíonn tú físeán nó grianghraf agus oibriú as líne.",
- "airplaneModalFaceNote": "Más mian leat na gnéithe go léir as líne (rianú aghaidhe agus clúdach gutha in aon bhrabhsálaí), sábháil na comhaid áitiúla seo ar dtús (~11–13 MB) roimh mhodh eitleáin. Ní gá aon rud eile chun eagarthóireacht láimhe nó gan fhuaim a dhéanamh.",
+ "airplaneModalFaceNote": "Más mian leat na gnéithe go léir as líne (rianú aghaidhe agus clúdach gutha in aon bhrabhsálaí), sábháil na comhaid áitiúla seo ar dtús (~11–25 MB) roimh mhodh eitleáin. Ní gá aon rud eile chun eagarthóireacht láimhe nó gan fhuaim a dhéanamh.",
  "dontShowAgain": "Ná taispeáin seo arís",
  "airplaneGotIt": "Tuigim",
  "tourBtnTitle": "Rang teagaisc céim ar chéim",
@@ -520,7 +520,7 @@ Object.assign(window.TAPA_I18N.DICT["ga"], {
  "privacyText": "Ní fhágann aon rud do ghléas. Nuair a lódálann an leathanach, is féidir mód eitleáin a chur air agus físeáin nó grianghraif a roghnú, a chur in eagar agus a easpórtáil as líne. Íoslódáiltear rianú uathoibríoch aghaidhe (~11 MB) agus an t-ionchódóir fuaime roghnach chun guthanna a cheilt (~2 MB) go háitiúil an chéad uair más gá.",
  "airplaneReadyBtn": "Ullmhaigh mód eitleáin iomlán",
  "airplaneReadyOk": "Tá na comhaid áitiúla (rianú aghaidhe agus an t-ionchódóir fuaime más gá don bhrabhsálaí é) sábháilte ar do ghléas. Tá gach gné réidh i mód eitleáin.",
- "airplaneModalFaceNote": "Más mian leat na gnéithe go léir as líne (rianú aghaidhe agus clúdach gutha in aon bhrabhsálaí), sábháil na comhaid áitiúla seo ar dtús (~11–13 MB) roimh mhód eitleáin. Ní gá aon rud eile chun eagarthóireacht láimhe nó gan fhuaim a dhéanamh.",
+ "airplaneModalFaceNote": "Más mian leat na gnéithe go léir as líne (rianú aghaidhe agus clúdach gutha in aon bhrabhsálaí), sábháil na comhaid áitiúla seo ar dtús (~11–25 MB) roimh mhód eitleáin. Ní gá aon rud eile chun eagarthóireacht láimhe nó gan fhuaim a dhéanamh.",
  "airplaneModalTitleLocal": "Ní fhágann do ghrianghraif ná d’fhíseáin do ghléas riamh",
  "exportAudioDiscarded": "Fágadh an rian fuaime ar lár ({reason}): á easpórtáil gan fhuaim.",
  "errHevcHint": "Ní dhíchódaíonn do bhrabhsálaí HEVC (H.265). Bain triail as Chrome/Edge nó Safari le luasghéarú crua-earraí, nó díchumasaigh HEVC / H.265 i socruithe an cheamara.",
@@ -587,3 +587,6 @@ Object.assign(window.TAPA_I18N.DICT["ga"], {
 Object.assign(window.TAPA_I18N.DICT["ga"], {"simpleHideAll":"Clúdaigh uile","simpleFaceHidden":"Clúdaithe"});
 
 Object.assign(window.TAPA_I18N.DICT["ga"], {"timeLeft":"Am fágtha","timeElapsed":"Am caite"});
+Object.assign(window.TAPA_I18N.DICT["ga"], {"legalYunetDesc":"Aghaidheanna a bhrath go háitiúil ar ghléasanna malla (Shiqi Yu). Ceadúnas MIT — cód foinseach:","legalOnnxDesc":"Inneall a ritheann YuNet sa bhrabhsálaí (Microsoft). Ceadúnas MIT — cód foinseach:"});
+Object.assign(window.TAPA_I18N.DICT["ga"], {"privacyText":"Ní fhágann aon rud do ghléas. Nuair a lódálann an leathanach, is féidir mód eitleáin a chur air agus físeáin nó grianghraif a roghnú, a chur in eagar agus a easpórtáil as líne. Íoslódáiltear rianú uathoibríoch aghaidhe (~11–23 MB) agus an t-ionchódóir fuaime roghnach chun guthanna a cheilt (~2 MB) go háitiúil an chéad uair más gá."});
+Object.assign(window.TAPA_I18N.DICT["ga"], {"resultReview":"Seiceáil an t-iomlán sula roinnfidh tú é: d'fhéadfadh sé gur cailleadh aghaidh éigin."});

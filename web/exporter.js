@@ -170,16 +170,74 @@
           throw e;
         }
       };
-      // De momento el método rápido va solo en Safari y en iPhone, donde está probado
+      // Las máscaras desenfocadas salen de unas copias pequeñas del fotograma limpio, hechas una vez por fotograma.
+      // Pintar cada máscara por su cuenta, con lienzos intermedios, es lo que más tarda en un móvil lento.
+      // Solo si todas son iguales: así una máscara floja nunca destapa lo que otra tapa más
+      const tapas = layers.filter((l) => l.type === 'censor' && !l.off), modelo = tapas[0] || {};
+      const iguales = tapas.length > 0 && ['blur', 'pixel'].includes(modelo.censorMode || 'blur') &&
+        tapas.every((l) => (l.censorMode || 'blur') === (modelo.censorMode || 'blur') && l.censorStrength === modelo.censorStrength);
+      const piramide = iguales ? Comp.creaPiramide(outW, outH) : null;
+      const pintura = piramide ? 'piramide' : 'lienzo';
+      const pintaEn = (s, t) => {
+        s.drawWithFit(ctx, { fit: 'fill' });
+        if (piramide) piramide.base((x) => s.drawWithFit(x, { fit: 'fill' }));
+        Comp.drawLayers(ctx, outW, outH, t, layers, { frameDur: s.duration, clean: piramide, cleanOnly: !!piramide, sourceOf: sourceOf });
+      };
+      const activas = (t) => tapas.filter((l) => t >= l.start && t <= l.end).length;
+      let tPrueba = 0;
+      tapas.forEach((l) => { if (activas(l.start + 0.1) > activas(tPrueba)) tPrueba = l.start + 0.1; });
+      // Al leer con el procesador puede escribir más rápido el chip: se prueban los dos con fotogramas reales y sus máscaras
+      let escritor = null;
+      const ritmoDe = async (como) => {
+        const tp = [], out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() });
+        const src = new MB.VideoSampleSource({ codec: como.codec, quality: MB.QUALITY_HIGH, hardwareAcceleration: como.hardwareAcceleration, onEncodedPacket: () => { tp.push(performance.now()); } });
+        const it = new MB.VideoSampleSink(vt, { hardwareAcceleration: 'prefer-software' }).samples();
+        try {
+          out.addVideoTrack(src);
+          await out.start();
+          for (let i = 0; i < 20; i++) {
+            const r = await it.next();
+            if (r.done) break;
+            const s = r.value;
+            pintaEn(s, tPrueba + i / 30);
+            s.close();
+            const v = new MB.VideoSample(canvas, { timestamp: i / 30, duration: 1 / 30 });
+            await src.add(v);
+            v.close();
+          }
+          src.close();
+          await out.finalize();
+          return tp.length > 4 ? Math.round((tp[tp.length - 1] - tp[0]) / (tp.length - 1)) : 9999;
+        } catch (e) {
+          try { await out.cancel(); } catch (x) {}
+          return 9999;
+        } finally {
+          try { await it.return(); } catch (e) {}
+        }
+      };
+      const conTope = (p) => Promise.race([p, new Promise((ok) => setTimeout(() => ok(9999), 10000))]);
+      if (opts.lector === 'prefer-software' && chosen.hardwareAcceleration === 'prefer-software') {
+        const chip = await chooseVideoCodec(MB, outW, outH, 'prefer-hardware');
+        if (chip) {
+          const antes = root.TapaLectorN || 0;
+          escritor = { procesador: await conTope(ritmoDe(chosen)), chip: await conTope(ritmoDe(chip)) };
+          // Solo vale si el vídeo se lee en este mismo hilo, donde el lector se puede fijar aparte del codificador
+          if ((root.TapaLectorN || 0) > antes && escritor.chip < escritor.procesador * 0.9) chosen = chip;
+          escritor.elegido = chosen === chip ? 'chip' : 'procesador';
+          escritor.mascaras = activas(tPrueba);
+        }
+      }
+      // El método rápido va en Safari y en iPhone, y en los demás si se lee y se escribe con el procesador: el fotograma ya está en memoria
       const nav = navigator.userAgent, safari = /AppleWebKit/.test(nav) && !/Chrome|Chromium|Android/.test(nav);
-      if (pintor && (opts.metodo === 'datos' || (opts.metodo !== 'lienzo' && safari))) {
+      const enMemoria = !/Android/.test(nav) && opts.lector === 'prefer-software' && chosen.hardwareAcceleration === 'prefer-software';
+      if (pintor && (opts.metodo === 'datos' || (opts.metodo !== 'lienzo' && (safari || enMemoria)))) {
         let s = null;
         try {
           const l = layers.find((v) => v.type !== 'voice' && !v.off), t = l ? l.start + Math.min(1, (l.end - l.start) / 2) : 0;
-          s = await new MB.VideoSampleSink(vt).getSample(Math.max(await vt.getFirstTimestamp(), t));
+          s = await new MB.VideoSampleSink(vt, enMemoria ? { hardwareAcceleration: 'prefer-software' } : undefined).getSample(Math.max(await vt.getFirstTimestamp(), t));
           if (!s || !Datos.vale(s, outW, outH)) throw new Error('formato ' + (s && s.format));
           prueba = { datos: await mide(async () => (await pintor(MB, s, t, layers, opcionesDe(s))).sale) };
-          if (opts.metodo !== 'datos' && prueba.datos > 50) {
+          if (opts.metodo !== 'datos' && (enMemoria || prueba.datos > 50)) {
             prueba.lienzo = await mide(async () => {
               s.drawWithFit(ctx, { fit: 'fill' });
               Comp.drawLayers(ctx, outW, outH, t, layers, opcionesDe(s));
@@ -232,10 +290,8 @@
                 }
               }
               const t0 = performance.now();
-              sample.drawWithFit(ctx, { fit: 'fill' });
-              const t1 = performance.now();
-              drawMs += t1 - t0;
-              Comp.drawLayers(ctx, outW, outH, tIn, layers, { frameDur: sample.duration, clean: null, sourceOf: sourceOf });
+              const t1 = t0;
+              pintaEn(sample, tIn);
               const t2 = performance.now();
               layersMs += t2 - t1;
               frames++;
@@ -320,7 +376,9 @@
         metodo: metodo,
         prueba: prueba,
         datosMs: Math.round(datosMs),
-        fallo: fallo
+        fallo: fallo,
+        escritor: escritor,
+        pintura: pintura
       };
 
       if (useStream) {

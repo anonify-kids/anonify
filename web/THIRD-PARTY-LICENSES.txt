@@ -28,6 +28,10 @@ Files / Archivos:
   - export.worker.js
   - faces.worker.js
   - frames.worker.js
+  - yunet.worker.js
+  - seguidor.js
+  - datos.js
+  - metadata-inspector.js
   - manifest.webmanifest
   - icon.svg, apple-touch-icon.png, icon-192.png, icon-512.png
 
@@ -133,6 +137,43 @@ BlazeFace Model Citation:
   Intended use note: BlazeFace short-range and full-range are used strictly for
   local, user-initiated face covering (privacy protection). They are NOT used
   for surveillance or identity recognition.
+
+-------------------------------------------------------------------------------
+3b. ONNX RUNTIME WEB (v1.21.0) & YUNET MODEL — MIT License
+-------------------------------------------------------------------------------
+Files / Archivos (unmodified, only renamed / sin modificar, solo con otro
+nombre; loaded only on slow devices / se cargan solo en dispositivos lentos):
+  - mediapipe/yunet/ort.js, ort-mjs.js, ort.wasm (ONNX Runtime Web)
+  - mediapipe/yunet/yunet.onnx (face_detection_yunet_2026may.onnx)
+
+Copyright:
+  - ONNX Runtime: Copyright (c) Microsoft Corporation
+  - YuNet: Copyright (c) 2020 Shiqi Yu
+
+License:
+  MIT License for both (included in full below).
+
+Source Code & Official Repositories:
+  - https://github.com/microsoft/onnxruntime
+  - https://www.npmjs.com/package/onnxruntime-web
+  - https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+  - https://github.com/ShiqiYu/libfacedetection.train
+
+Note on compiled WebAssembly dependencies:
+  ort.wasm includes other open-source libraries. Their notices are in
+  mediapipe/yunet/ThirdPartyNotices.txt, copied from the official repository
+  at tag v1.21.0.
+
+YuNet Model Citation:
+  Wu, W., Peng, H., & Yu, S. (2023). YuNet: A Tiny Millisecond-level Face
+  Detector. Machine Intelligence Research.
+
+  Training data note: its authors trained YuNet on the WIDER FACE dataset. No
+  image from that dataset is distributed with Anonify.
+
+  Intended use note: YuNet is used strictly for local, user-initiated face
+  covering (privacy protection). It is NOT used for surveillance or identity
+  recognition.
 
 -------------------------------------------------------------------------------
 4. PRIVACY & NO WARRANTY / PRIVACIDAD Y AUSENCIA DE GARANTÍAS
@@ -1235,3 +1276,28 @@ necessary.  Here is a sample; alter the names:
   Ty Coon, President of Vice
 
 That's all there is to it!
+
+===============================================================================
+FULL TEXT: MIT LICENSE (ONNX Runtime Web and YuNet)
+===============================================================================
+
+Copyright (c) Microsoft Corporation (ONNX Runtime Web)
+Copyright (c) 2020 Shiqi Yu (YuNet)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

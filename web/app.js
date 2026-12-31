@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.47';
+const APP_VER = '1.48';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -139,6 +139,8 @@ const tourStageDemo = $('tourStageDemo');
 const videoInput = $('videoInput');
 const videoBtn = $('videoBtn');
 const renderBtn = $('renderBtn');
+// Se mira antes de que la página guarde nada: así se sabe si quien entra ya usaba la web
+const USADA_ANTES = (() => { try { return Object.keys(localStorage).some((k) => k.startsWith('anonify_')); } catch (e) { return false; } })();
 const progressWrap = $('progressWrap');
 const progressText = $('progressText');
 const progressPct = $('progressPct');
@@ -1536,13 +1538,30 @@ function avisaNavegador() {
   } catch (e) { return; }
   showStatus('<span id="avisoNav">' + escapeHtml(tr('navLento')) + '</span>');
 }
-async function eligeDeco() {
-  const chip = await mideDeco('prefer-hardware');
-  const proc = await mideDeco('prefer-software');
-  modoDeco = proc > chip * 1.2 ? 'prefer-software' : 'prefer-hardware';
-  navLento = proc === 0;
+// Recuerda una semana qué lector ganó con este tipo de vídeo, para no medirlo cada vez
+const LECTOR_KEY = 'anonify_lector_v1';
+async function eligeDeco(codec) {
+  const lado = Math.max(dispW, dispH);
+  const base = APP_VER + '|' + (navigator.userAgent.match(/Chrome.[0-9]+/) || ['otro'])[0] + '|';
+  const clave = base + codec + '|' + (lado <= 960 ? 'S' : lado <= 1300 ? 'M' : lado <= 2000 ? 'L' : 'XL');
+  let todo = {};
+  try { todo = JSON.parse(localStorage.getItem(LECTOR_KEY)) || {}; } catch (e) {}
+  const visto = todo[clave], vale = !!(visto && Date.now() - visto.t < 604800000);
+  let r = visto;
+  if (!vale) {
+    r = { chip: Math.round(await mideDeco('prefer-hardware')), proc: Math.round(await mideDeco('prefer-software')), t: Date.now() };
+    if (r.chip || r.proc) {
+      const sigue = {};
+      Object.keys(todo).forEach((k) => { if (k.startsWith(base)) sigue[k] = todo[k]; });
+      sigue[clave] = r;
+      try { localStorage.setItem(LECTOR_KEY, JSON.stringify(sigue)); } catch (e) {}
+    }
+  }
+  // En Android, el chip parece rápido en esta medida, pero luego tarda mucho en entregar cada fotograma
+  modoDeco = r.proc > r.chip * (/Android/.test(navigator.userAgent) ? 0.5 : 1.2) ? 'prefer-software' : 'prefer-hardware';
+  navLento = r.proc === 0 && codec === 'avc';
   sampleSink = createSampleSink('prefer-hardware');
-  apunta('leer video: chip ' + chip.toFixed(0) + ' fps, procesador ' + proc.toFixed(0) + ' fps, elegido ' + modoDeco);
+  apunta('leer video: chip ' + r.chip + ' fps, procesador ' + r.proc + ' fps, elegido ' + modoDeco + (vale ? ', recordado' : ''));
 }
 function resetTransientInteractions() {
   if (activeNudgeStop) { activeNudgeStop(); activeNudgeStop = null; }
@@ -2573,6 +2592,7 @@ async function disposeCurrentVideo() {
 }
 
 async function loadVideo(file) {
+  const abreT0 = performance.now();
   demoSobreLaImagen(false);
   demoCapasSobreLaFoto(false);
   if (loading || exporting || tracking) return;
@@ -2680,6 +2700,8 @@ async function loadVideo(file) {
     sampleSink = createSampleSink('prefer-hardware');
 
     setProgress(tr('openFirstFrame'), 88);
+    // Si el detector se está preparando, se le espera: si no, falsearía la medida del lector
+    if (facesWorkerPrep) await Promise.race([facesWorkerPrep, sleep(6000)]);
     const openT0 = performance.now();
     let first = null;
     try { first = await sampleSink.getSample(firstTs); } catch (e) { console.warn('first sample', e); }
@@ -2740,7 +2762,15 @@ async function loadVideo(file) {
         }
       }
       setMeasuredSlow(avgMs > 45 || perfMetrics.firstFrameMs > 320);
-      if (measuredSlow) await eligeDeco();
+      if (measuredSlow) {
+        // El tamaño se eligió antes de saber que el móvil es lento
+        if (isSmallScreen && Math.max(previewBaseW, previewBaseH) > 480) {
+          const r = 480 / Math.max(dispW, dispH);
+          previewBaseW = even(dispW * r);
+          previewBaseH = even(dispH * r);
+        }
+        await eligeDeco(codec);
+      }
     }
     stage.classList.remove('empty');
     stageWrap.classList.add('has-video');
@@ -2765,7 +2795,7 @@ async function loadVideo(file) {
     renderVideoTrackLabel();
     updateVideoTrackSelectionUI();
     updateClearWorkBtn();
-    apunta('video: ' + dispW + 'x' + dispH + ' ' + codecName + ' ' + fps.toFixed(1) + ' fps, ' + duration.toFixed(1) + ' s, audio ' + audioMode + ', motor ' + (engineOn ? 2 : 1) + ', primer fotograma ' + (perfMetrics.firstFrameMs || 0).toFixed(0) + ' ms, vista ' + previewBaseW + 'x' + previewBaseH);
+    apunta('video: ' + dispW + 'x' + dispH + ' ' + codecName + ' ' + fps.toFixed(1) + ' fps, ' + duration.toFixed(1) + ' s, audio ' + audioMode + ', motor ' + (engineOn ? 2 : 1) + ', primer fotograma ' + (perfMetrics.firstFrameMs || 0).toFixed(0) + ' ms, vista ' + previewBaseW + 'x' + previewBaseH + ', abierto en ' + ((performance.now() - abreT0) / 1000).toFixed(1) + ' s');
     const myWfToken = ++waveformToken;
     if (aTrack) setTimeout(() => generateAudioWaveform(aTrack, myWfToken), 60);
 
@@ -3054,6 +3084,7 @@ const perfMetrics = {
   seekSamples: [],
   detectMsTotal: 0,
   detectFrames: 0,
+  detecciones: 0,
   maxBlockMs: 0,
   exportFps: null,
   lastExportMs: null,
@@ -4388,7 +4419,7 @@ function updateTimeUI() {
     simplePlayhead.style.left = spPct.toFixed(2) + '%';
     if (simpleFilmstripTrack) simpleFilmstripTrack.setAttribute('aria-valuenow', String(Math.round(spPct)));
   }
-  updateKfButtonState();
+  if (uiMode === 'pro') updateKfButtonState();
 }
 
 
@@ -8268,6 +8299,7 @@ async function isFaceModelCached() {
       mpReady = !!(b && mn && mf && ((w1 && j1) || (w2 && j2)));
     }
     if (!mpReady) return false;
+    if (usaYunet() && !(await Promise.all(YUNET_ARCHIVOS.map(([f]) => matchAny(yunetUrl(f))))).every(Boolean)) return false;
     if (await browserNeedsAacEncoder()) {
       const aacMin = new URL('mediabunny-aac-encoder.min.js', location.href).href;
       const aacWkr = new URL('mediabunny-aac-encoder.worker.js', location.href).href;
@@ -8347,6 +8379,11 @@ async function fetchAndCacheWithProgress(rawUrl, onBytes, fallbackMime, signal) 
   }
 }
 
+// Archivos del segundo detector, el de los aparatos lentos: nombre, tipo y tamaño
+const YUNET_ARCHIVOS = [["ort.js","text/javascript",46627],["ort-mjs.js","text/javascript",26583],["ort.wasm","application/wasm",12666427],["yunet.onnx","application/octet-stream",229738]];
+const yunetUrl = (f) => new URL('mediapipe/yunet/' + f, location.href).href;
+// En iPhone y iPad no arranca, porque Safari no le da memoria. Allí sigue el detector de siempre
+function usaYunet() { const q = QS.get('yunet'); return q === '1' || (q !== '0' && measuredSlow && !IS_IOS); }
 async function ensureFaceModelCached(onProgress, signal) {
   let bajando = false;
   const report = (pct) => { if (typeof onProgress === 'function') onProgress(clamp(pct, 2, 95), bajando); };
@@ -8375,6 +8412,8 @@ async function ensureFaceModelCached(onProgress, signal) {
     { url: nearUrl, mime: 'application/octet-stream', est: 230 * 1024 },
     { url: farUrl, mime: 'application/octet-stream', est: 1084 * 1024 }
   ];
+  // En los aparatos lentos también se baja el segundo detector. Si falla, se sigue con el de siempre
+  if (usaYunet()) YUNET_ARCHIVOS.forEach(([f, mime, est]) => targets.push({ url: yunetUrl(f), mime: mime, est: est, opcional: true }));
   const fallbackTotal = 12.7 * 1024 * 1024;
   let doneBytes = 0;
   let knownTotal = 0;
@@ -8384,7 +8423,7 @@ async function ensureFaceModelCached(onProgress, signal) {
     if (signal && signal.aborted) throw new Error('__CANCEL__');
     let fileLoaded = 0;
     let fileLenRecorded = false;
-    await fetchAndCacheWithProgress(item.url, (chunkLen, contentLength, wasCached) => {
+    const baja = () => fetchAndCacheWithProgress(item.url, (chunkLen, contentLength, wasCached) => {
       if (!wasCached) bajando = true;
       if (wasCached) {
         doneBytes += item.est;
@@ -8403,6 +8442,7 @@ async function ensureFaceModelCached(onProgress, signal) {
       const denom = Math.max(fallbackTotal, knownTotal + estRemaining, current * 1.04);
       report(5 + (current / denom) * 87);
     }, item.mime, signal);
+    try { await baja(); } catch (e) { if (!item.opcional || (signal && signal.aborted) || (e && e.message === '__CANCEL__')) throw e; }
     doneBytes += fileLoaded;
     if (!fileLenRecorded) estRemaining = Math.max(0, estRemaining - item.est);
   }
@@ -8486,9 +8526,15 @@ function facesWorkerCall(msg, transfer, timeoutMs) {
   });
 }
 function yaMedido() {
-  try { return localStorage.getItem('anonify_delegado_medido_v2') === '1'; } catch (e) { return false; }
+  try { return localStorage.getItem('anonify_delegado_medido_v3') === '1'; } catch (e) { return false; }
 }
-async function ensureFacesWorker(nearUrl, farUrl) {
+// Si ya se está preparando, todos esperan al mismo
+let facesWorkerPrep = null;
+function ensureFacesWorker(nearUrl, farUrl) {
+  if (!facesWorkerPrep) facesWorkerPrep = preparaFacesWorker(nearUrl, farUrl).finally(() => { facesWorkerPrep = null; });
+  return facesWorkerPrep;
+}
+async function preparaFacesWorker(nearUrl, farUrl) {
   if (!ENGINE2 || facesWorkerFailed || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof createImageBitmap !== 'function') {
     return false;
   }
@@ -8520,19 +8566,35 @@ async function ensureFacesWorker(nearUrl, farUrl) {
     });
     if (res && res.preferredDelegate) {
       saveCachedMpDelegate(res.preferredDelegate);
-      try { localStorage.setItem('anonify_delegado_medido_v2', '1'); } catch (e) {}
+      try { localStorage.setItem('anonify_delegado_medido_v3', '1'); } catch (e) {}
       apunta('detector: ' + JSON.stringify(res.medidas || {}) + ' ms, elegido ' + res.preferredDelegate);
       msDetector = Math.min(99, ...Object.values(res.medidas || {}));
     }
     facesWorkerReady = true;
     return true;
   } catch (err) {
-    console.warn('faces.worker no disponible, usando pagina', err);
-    facesWorkerFailed = true;
+    // Si se cerró a propósito (cancelar o exportar) no es un fallo: la próxima vez se prepara de nuevo
+    if (!/cerrado/.test(String(err && err.message))) {
+      console.warn('faces.worker no disponible, usando pagina', err);
+      facesWorkerFailed = true;
+    }
     closeFacesWorker();
     return false;
   }
 }
+
+// Deja el detector listo mientras se elige el vídeo: en un móvil lento son 4 o 5 segundos menos de espera
+let adelantando = false;
+async function adelantaDetector() {
+  if (adelantando || facesWorkerReady || facesWorkerFailed || loading || exporting || tracking || uiMode !== 'simple' || faceModelState !== 'ready') return;
+  adelantando = true;
+  try {
+    const { nearUrl, farUrl } = await ensureFaceModelCached(null, null);
+    if (!exporting && !tracking && !(await ensureFacesWorker(nearUrl, farUrl))) facesWorkerFailed = false;
+  } catch (e) {} finally { adelantando = false; }
+}
+videoBtn.addEventListener('click', adelantaDetector);
+videoInput.addEventListener('click', adelantaDetector);
 
 async function getFaceDetector(kind, forceCpu, onDownloadProgress) {
   const k = kind === 'near' ? 'near' : 'far';
@@ -8746,12 +8808,23 @@ function pickFace(faces, x, y, fw, maxR) {
   }
   return best;
 }
-async function scanVideoFrames(from, to, step, progressKey, onFrame) {
+async function scanVideoFrames(from, to, step, progressKey, onFrame, claves) {
   const start = Math.max(firstTs, from);
   const end = Math.max(start, Math.min(to, duration));
   const times = [];
   for (let t = start; t < end - 0.02; t += step) times.push(t);
   if (!times.length || end - times[times.length - 1] > 0.02) times.push(end);
+  // Para saber el sentido bastan fotogramas clave, que se leen sin pasar por los anteriores. Si no hay bastantes, todo sigue igual
+  if (claves) {
+    try {
+      const sink = new MB.EncodedPacketSink(vTrack), ks = [];
+      for (const t of times) {
+        const p = await sink.getKeyPacket(t, { metadataOnly: true });
+        if (p) ks.push(Math.max(firstTs, p.timestamp));
+      }
+      if (new Set(ks).size === times.length) ks.forEach((t, i) => { times[i] = t; });
+    } catch (e) {}
+  }
   const k = Math.min(1, getScanMaxDim() / Math.max(dispW, dispH));
   const w = even(dispW * k), h = even(dispH * k);
   let done = 0, analyzed = 0, lastUi = 0;
@@ -8792,7 +8865,7 @@ async function scanVideoFrames(from, to, step, progressKey, onFrame) {
           const now = performance.now();
           if (now - lastUi >= 80 || done >= times.length) {
             lastUi = now;
-            setProgress(tr(progressKey, { cur: done, total: times.length }), 10 + (done / times.length) * 89);
+            setProgress(tr(claves ? 'preparingEllipsis' : progressKey, { cur: done, total: times.length }), claves ? 8 + (done / times.length) * 2 : 10 + (done / times.length) * (progressKey === 'scanProgress' ? 78 : 89));
             if (progressKey !== 'facesChecking') cronoPaso(done, times.length);
             await sleep(0);
           }
@@ -8816,12 +8889,123 @@ async function scanVideoFrames(from, to, step, progressKey, onFrame) {
     slots.forEach((c) => { c.width = 0; c.height = 0; });
   }
 }
+// YuNet mira la imagen entera de una pasada, con el procesador. Trabajan dos a la vez
+let yunet = null;
+function cierraYunet() {
+  const y = yunet;
+  yunet = null;
+  if (!y) return;
+  y.obreros.forEach((o) => {
+    try { o.w.terminate(); } catch (e) {}
+    const q = [...o.cola.values()];
+    o.cola.clear();
+    q.forEach((p) => p.no(new Error('yunet cerrado')));
+  });
+}
+async function abreYunet(cuantos) {
+  cierraYunet();
+  const y = { obreros: [], n: 0, ms: 0 }, t0 = performance.now();
+  let seq = 0, turno = 0;
+  const manda = (o, msg, pasa, tope) => new Promise((ok, no) => {
+    const id = ++seq, reloj = setTimeout(() => { o.cola.delete(id); no(new Error('yunet no contesta')); }, tope);
+    o.cola.set(id, { ok: (m) => { clearTimeout(reloj); ok(m); }, no: (e) => { clearTimeout(reloj); no(e); } });
+    o.w.postMessage(Object.assign({ id: id }, msg), pasa || []);
+  });
+  for (let i = 0; i < cuantos; i++) {
+    const o = { w: new Worker('yunet.worker.js'), cola: new Map() };
+    o.w.onmessage = (e) => {
+      const m = e.data || {}, p = o.cola.get(m.id);
+      if (!p) return;
+      o.cola.delete(m.id);
+      if (m.error) p.no(new Error(m.error)); else p.ok(m);
+    };
+    o.w.onerror = (e) => {
+      const q = [...o.cola.values()];
+      o.cola.clear();
+      q.forEach((p) => p.no(new Error((e && e.message) || 'yunet no arranca')));
+    };
+    y.obreros.push(o);
+  }
+  yunet = y;
+  try { await Promise.all(y.obreros.map((o) => manda(o, { type: 'init' }, null, 120000))); }
+  catch (e) { if (yunet === y) cierraYunet(); throw e; }
+  apunta('yunet: listo en ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s');
+  y.mira = async (canvas, lado, mini) => {
+    const o = y.obreros[turno++ % y.obreros.length], bmp = await createImageBitmap(canvas);
+    const r = await manda(o, { type: 'mira', bmp: bmp, lado: lado || 0, mini: mini || null }, [bmp], 30000);
+    y.n++;
+    y.ms += r.ms;
+    if (r.mini) r.caras.mini = r.mini;
+    return r.caras;
+  };
+  return y;
+}
+// Como scanVideoFrames, pero el detector va mirando los fotogramas siguientes mientras se atiende el actual
+async function scanAdelantado(paso, mira, onFrame) {
+  const start = firstTs, end = Math.max(start, duration), times = [], N = 4;
+  for (let t = start; t < end - 0.02; t += paso) times.push(t);
+  if (!times.length || end - times[times.length - 1] > 0.02) times.push(end);
+  const k = Math.min(1, getScanMaxDim() / Math.max(dispW, dispH)), w = even(dispW * k), h = even(dispH * k);
+  const slots = Array.from({ length: N + 1 }, () => makeCanvas(w, h)), ctxs = slots.map((c) => c.getContext('2d', { alpha: false }));
+  const sink = new MB.CanvasSink(vTrack, { width: w, height: h, fit: 'fill', poolSize: 2, decoderOptions: { hardwareAcceleration: modoDeco } });
+  const it = sink.canvasesAtTimestamps(times), cola = [];
+  let leidos = 0, done = 0, analyzed = 0, lastUi = 0, pend = it.next();
+  pend.catch(() => {});
+  try {
+    for (;;) {
+      if (trackCancelRequested) throw new Error('__CANCEL__');
+      if (pend && cola.length < N) {
+        const r = await pend;
+        if (!r || r.done) pend = null;
+        else {
+          const i = leidos++, q = { t: times[Math.min(i, times.length - 1)], canvas: null, vista: null };
+          if (r.value && r.value.canvas) {
+            ctxs[i % slots.length].drawImage(r.value.canvas, 0, 0, w, h);
+            q.canvas = slots[i % slots.length];
+            q.vista = mira(q.canvas, i, q.t);
+            q.vista.catch(() => {});
+          }
+          cola.push(q);
+          pend = it.next();
+          pend.catch(() => {});
+        }
+        if (pend && cola.length < N) continue;
+      }
+      if (!cola.length) break;
+      const q = cola.shift();
+      done++;
+      if (q.canvas) {
+        const vista = await q.vista;
+        analyzed++;
+        const hueco = clamp(Math.floor(((q.t - start) / Math.max(0.05, end - start)) * FILMSTRIP_SLOTS), 0, FILMSTRIP_SLOTS - 1);
+        if (!filmstripFilled[hueco]) {
+          paintSimpleFilmstripSlot(hueco, q.canvas);
+          filmstripFilled[hueco] = true;
+        }
+        await onFrame(q.canvas, q.t, vista);
+      }
+      const now = performance.now();
+      if (now - lastUi >= 80 || !cola.length) {
+        lastUi = now;
+        setProgress(tr('scanProgress', { cur: done, total: times.length }), 10 + (done / times.length) * 78);
+        cronoPaso(done, times.length);
+        await sleep(0);
+      }
+    }
+    if (!analyzed) throw new Error('no sale ningún fotograma');
+    return { total: times.length, analyzed: analyzed, missed: Math.max(0, times.length - analyzed) };
+  } finally {
+    try { await it.return(); } catch (e) {}
+    slots.forEach((c) => { c.width = 0; c.height = 0; });
+  }
+}
 async function detectOnBackend(st, canvas, full, nearList, dw, dh) {
   if (st && st.worker) {
     try {
       const bmp = await createImageBitmap(canvas);
       const res = await facesWorkerCall({ type: 'detectFrame', bmp: bmp, dispW: dw || dispW, dispH: dh || dispH, full: full, nearList: nearList || [] }, [bmp], full === 'foto' ? 60000 : 0);
       perfMetrics.detectMsTotal += (res && res.ms) || 0;
+      perfMetrics.detecciones += (res && res.veces) || 0;
       perfMetrics.detectFrames++;
       return (res && res.faces) || [];
     } catch (err) {
@@ -8858,13 +9042,15 @@ async function runFaceJob(job) {
   faceFetchAbort = typeof AbortController === 'function' ? new AbortController() : null;
   try {
     const { nearUrl, farUrl } = await ensureFaceModelCached((pct, bajando) => {
-      setProgress(tr(bajando ? 'airplaneDownloading' : 'preparingEllipsis'), Math.max(5, Math.round(pct * 0.9)));
+      setProgress(tr(bajando ? 'airplaneDownloading' : 'preparingEllipsis'), bajando ? Math.max(5, Math.round(pct * 0.9)) : 5);
     }, faceFetchAbort ? faceFetchAbort.signal : null);
     faceFetchAbort = null;
     setProgress(tr('preparingEllipsis'), 8);
     if (trackCancelRequested) throw new Error('__CANCEL__');
     let st = null;
-    if (await ensureFacesWorker(nearUrl, farUrl)) {
+    const listo = await ensureFacesWorker(nearUrl, farUrl);
+    if (trackCancelRequested) throw new Error('__CANCEL__');
+    if (listo) {
       perfMetrics.facesWorkerUsed = true;
       faceModelState = 'ready';
       faceModelPct = 100;
@@ -8988,7 +9174,7 @@ async function trackActiveLayerFace() {
       if (giroMedia === null) {
         giroMedia = await sentidoDe(st, 1.5, async (mira) => {
           const paso = Math.max(0.2, (duration - firstTs) / 2);
-          await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
+          await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira, true);
         });
       }
       scanStats = await scanVideoFrames(startT, endT, 0.14, 'trackProgress', async (canvas, t) => {
@@ -9172,6 +9358,8 @@ function facePoint(f, t) {
 const SAME_LOOK = 0.65;
 // Las máscaras automáticas tapan un poco más que la cara, porque al moverse pueden ir algo por detrás
 const MASCARA_EXTRA = 1.15;
+// En las caras grandes sobra margen: al moverse, se desplazan poco para lo que miden
+const conMargen = (s) => clamp(s * (MASCARA_EXTRA - 0.25 * clamp((s - 0.35) / 0.35, 0, 1)), 0.03, 1.2);
 let people = [];
 let scanState = 'idle';
 const medidas = (m) => (m ? { duration: m.duration, width: m.width, height: m.height } : null);
@@ -9323,13 +9511,37 @@ function addShot(k, canvas, f, t) {
   k.shots.sort((a, b) => b.q - a.q);
 }
 
-function matchFaces(tracks, faces, canvas, t) {
+const vigila = { n: 0, no: 0, ms: 0 };
+// Adónde ha ido la cabeza desde la última vez que se vio la cara. null si no se sabe
+function cabezaEn(k, fr) {
+  const fin = fr.length - 1, q = k.raw[k.raw.length - 1];
+  let i = fin;
+  while (i >= 0 && Math.abs(fr[i].t - q.time) > 0.002) i--;
+  if (i < 0 || i === fin) return null;
+  const t0 = performance.now(), W = fr[i].w, H = fr[i].h;
+  const r = self.TapaSeguidor.sigue(fr, i, 1, { x: q.x * W, y: q.y * H, ancho: q.size * W }, { segundos: fr[fin].t - fr[i].t + 0.05 });
+  const u = r.puntos[r.puntos.length - 1];
+  vigila.ms += performance.now() - t0;
+  return u && u.i === fin ? { x: u.x / W, y: u.y / H, size: q.size } : null;
+}
+function matchFaces(tracks, faces, canvas, t, fr) {
+  const cabezas = new Map();
   const live = tracks.filter((k) => t - k.t <= 1.5);
   const pairs = [];
   live.forEach((k) => faces.forEach((f) => {
     const lim = Math.max(0.04, k.fw * (t - k.t > 0.6 ? 1.5 : 1.3 + k.missed * 0.4));
     const d = trackDist(f, k), sd = Math.abs(Math.log(f.fw / k.fw));
-    if (d <= lim && sd <= 0.9) pairs.push({ k: k, f: f, c: d / lim + 0.4 * sd });
+    // Una detección floja solo vale donde ya estaba la cara. Si no, al girarse alguien, la máscara se iba a un adorno cercano
+    const floja = f.yu && f.score < 0.68;
+    if (!(d <= (floja ? Math.min(lim, Math.max(0.02, k.fw * 0.6)) : lim) && sd <= (floja ? 0.35 : 0.9))) return;
+    // Si la cara reaparece en otro sitio, la cabeza tiene que haber ido hacia allí. Si no, es otra cara, una mano o un dibujo
+    if (fr && k.fw >= 0.08 && d > k.fw * (k.missed ? 0.35 : 0.5)) {
+      if (!cabezas.has(k)) cabezas.set(k, cabezaEn(k, fr));
+      const c = cabezas.get(k), v = facePoint(f, t);
+      vigila.n++;
+      if (c ? entrePuntos(c, v) > 0.6 * Math.max(c.size, v.size) : d > k.fw * 0.6 || sd > 0.35) { vigila.no++; return; }
+    }
+    pairs.push({ k: k, f: f, c: d / lim + 0.4 * sd });
   }));
   pairs.sort((a, b) => a.c - b.c);
   const used = new Set();
@@ -9339,13 +9551,19 @@ function matchFaces(tracks, faces, canvas, t) {
     used.add(f);
     if (t - k.t > 0.35) k.lost.push([k.t, t]);
     Object.assign(k, { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: Math.max(k.max || 0, f.score) });
+    if (f.yu) {
+      k.yu = (k.yu || 0) + 1;
+      k.yuSuma = (k.yuSuma || 0) + f.score;
+      k.yuMax = Math.max(k.yuMax || 0, f.score);
+    }
     k.raw.push(facePoint(f, t));
     addShot(k, canvas, f, t);
   });
   live.forEach((k) => { if (!used.has(k)) k.missed++; });
   faces.forEach((f) => {
-    if (used.has(f)) return;
-    const k = { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: f.score, lost: [], raw: [facePoint(f, t)], shots: [] };
+    // Con mala nota, el detector nuevo puede seguir a una cara que ya se veía, pero no empezar una nueva
+    if (used.has(f) || f.cerca || (f.yu && f.score < 0.6)) return;
+    const k = { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: f.score, lost: [], raw: [facePoint(f, t)], shots: [], yu: f.yu ? 1 : 0, yuSuma: f.yu ? f.score : 0, yuMax: f.yu ? f.score : 0 };
     addShot(k, canvas, f, t);
     tracks.push(k);
   });
@@ -9529,7 +9747,7 @@ async function verifyTrackBackend(st, k, opts) {
   const singleFrame = !!(opts && opts.singleFrame);
   if (st && st.worker) {
     try {
-      const bitmaps = await Promise.all(k.shots.map((s) => createImageBitmap(s.c)));
+      const bitmaps = await Promise.all((measuredSlow ? k.shots.slice(0, 2) : k.shots).map((s) => createImageBitmap(s.c)));
       const res = await facesWorkerCall({ type: 'verifyShots', shots: bitmaps, checks: CHECKS }, bitmaps);
       const hits = res.hits || 0, sum = res.sum || 0, n = res.n || 0;
       perfMetrics.detectMsTotal += res.ms || 0;
@@ -9602,6 +9820,8 @@ function creaMinis(paso) {
   const c = makeCanvas(w, h), x = c.getContext('2d', { willReadFrequently: true }), lista = [];
   return {
     lista: lista,
+    w: w,
+    h: h,
     guarda(src, t) {
       x.drawImage(src, 0, 0, w, h);
       lista.push(self.TapaSeguidor.empaqueta(x.getImageData(0, 0, w, h).data, w, h, +t.toFixed(3)));
@@ -9630,7 +9850,8 @@ async function sigueCabezas(personas, fr) {
     p.tracks.forEach((k) => tareas.push({ k: k, sure: !!p.sure, mejor: mejor }));
   });
   tareas.sort((a, b) => b.sure - a.sure || b.mejor - a.mejor || b.k.raw.length - a.k.raw.length);
-  for (const { k, sure, mejor } of tareas) {
+  for (const [i, { k, sure, mejor }] of tareas.entries()) {
+    setProgress(tr('facesChecking'), 95 + (4 * i) / tareas.length);
     k.antes = [];
     k.despues = [];
     k.finAntes = k.finDespues = 'tiempo';
@@ -9693,6 +9914,26 @@ async function sigueCabezas(personas, fr) {
   }
   apunta('seguir cabezas: ' + tareas.length + ' caras en ' + Math.round(performance.now() - t0) + ' ms');
 }
+// Mientras busca, va enseñando las caras que encuentra
+let vivoT = 0;
+function carasEnVivo(tracks) {
+  const t = performance.now();
+  if (uiMode !== 'simple' || !simpleFaceGrid || t - vivoT < 900) return;
+  vivoT = t;
+  try {
+    const lista = tracks.filter((k) => k.raw.length >= 6 && (k.max || 0) >= 0.6 && k.shots[0] && k.shots[0].c).sort((a, b) => b.raw.length - a.raw.length).slice(0, 12);
+    simpleFaceGrid.replaceChildren(...lista.map((k) => {
+      const caja = document.createElement('div'), mini = document.createElement('span'), c = makeCanvas(96, 96);
+      caja.className = 'simple-face-card face-tile';
+      caja.setAttribute('aria-hidden', 'true');
+      mini.className = 'simple-face-thumb';
+      c.getContext('2d').drawImage(k.shots[0].c, 46, 46, 164, 164, 0, 0, 96, 96);
+      mini.appendChild(c);
+      caja.appendChild(mini);
+      return caja;
+    }));
+  } catch (e) {}
+}
 async function findPeople(opts) {
   opts = opts || {};
   const photoModeNow = isPhotoMode() && !!photoCanvas;
@@ -9705,6 +9946,11 @@ async function findPeople(opts) {
     let scanStats = null;
     let giro = 0;
     const paso = duration <= 30 ? 0.1 : (measuredSlow ? 0.17 : 0.14);
+    // Tiempos por fase, para el registro
+    const fases = [], fase = (n) => { const t = performance.now(); fases.push(n + ' ' + ((t - fase.t) / 1000).toFixed(1) + ' s'); fase.t = t; };
+    fase.t = performance.now();
+    Object.assign(vigila, { n: 0, no: 0, ms: 0 });
+    perfMetrics.detectMsTotal = perfMetrics.detectFrames = perfMetrics.detecciones = 0;
     const minis = !photoModeNow ? creaMinis(paso) : null;
     try {
     if (photoModeNow) {
@@ -9736,12 +9982,67 @@ async function findPeople(opts) {
       // Las caras pequeñas se buscan a trozos cada poco. Con un detector lento, más espaciado
       const cadaFina = clamp(msDetector * 0.045, 0.6, 2) * (duration > 60 ? 1.6 : 1);
       let idx = 0, proxFina = 0, finas = 0;
+      // En aparatos lentos se usa el detector de una pasada. Arranca mientras se mira el sentido del vídeo
+      const prepYu = usaYunet()
+        ? abreYunet(2).catch((e) => { apunta('yunet: no arranca, ' + String((e && e.message) || e).slice(0, 120)); return null; })
+        : null;
       giro = await sentidoDe(st, 1.5, async (mira) => {
         const pasoG = Math.max(0.2, (duration - firstTs) / 2);
-        await scanVideoFrames(firstTs + pasoG / 2, duration, pasoG, 'facesChecking', mira);
+        await scanVideoFrames(firstTs + pasoG / 2, duration, pasoG, 'facesChecking', mira, true);
       });
       giroMedia = giro;
-      scanStats = await scanVideoFrames(firstTs, duration, paso, 'scanProgress', async (canvas, t) => {
+      fase('sentido');
+      const yu = prepYu ? await prepYu : null;
+      if (yu && !giro) {
+        const escalas = [];
+        const sinMirar = [];
+        let ultimo = firstTs, intentos = 0, vuelta = 0;
+        const vivos = () => tracks.filter((k) => ultimo - k.t <= 1.5 && k.raw.length >= 3).length;
+        try {
+          // Con una o dos caras ya localizadas, uno de cada dos fotogramas se resuelve mirando solo donde estaban
+          scanStats = await scanAdelantado(paso, (c, i, tt) => (i % 2 && modoDeco === 'prefer-software' && vivos() <= 2 ? Promise.resolve(sinMirar) : yu.mira(c, i % 2 ? 448 : 0, minis && { w: minis.w, h: minis.h, t: +tt.toFixed(3) })), async (canvas, t, vista) => {
+            ultimo = t;
+            if (minis && vista.mini) minis.lista.push(vista.mini);
+            else if (minis) minis.guarda(canvas, t);
+            let faces = vista;
+            const nearList = [], miro = vista !== sinMirar;
+            // Cada segundo, el de siempre mira la imagen entera: ve las caras enormes que al nuevo se le pueden escapar
+            if (vuelta++ % 10 === 0) {
+              const grandes = await buscaCaras(st, canvas, 'rapido', [], 0);
+              faces = vista.concat(grandes.filter((g) => !vista.some((f) => trackDist(f, { x: g.cx, y: g.cy }) < 0.7 * Math.max(f.fw, g.fw))));
+            }
+            // Las caras que el detector nuevo no ve en este fotograma las sigue el de siempre
+            tracks.forEach((k) => {
+              // Un fallo suelto no se persigue, porque el hueco se rellena solo. A las que el nuevo nunca ve, solo si son grandes
+              if (t - k.t > 1.5 || k.missed >= (k.raw.length < 3 ? 2 : 4) || (miro && !k.missed && k.raw.length >= 3) || (!k.yu && k.fw < 0.25) || faces.some((f) => trackDist(f, k) < k.fw * 0.7)) return;
+              nearList.push({ x: k.x, y: k.y, fw: k.fw, grow: 1 + k.missed * 0.25 });
+            });
+            nearList.splice(4);
+            // Mirar cerca sirve para seguir a quien ya se veía, no para empezar caras nuevas
+            if (nearList.length) faces = mergeFaces(faces.concat((await buscaCaras(st, canvas, false, nearList, 0)).map((f) => ({ ...f, cerca: true }))));
+            // Compara el tamaño de la misma cara en los dos detectores, para el registro
+            const clara = escalas.length < 10 && intentos < 25 ? vista.find((f) => f.score >= 0.75) : null;
+            if (clara) {
+              intentos++;
+              const otras = await buscaCaras(st, canvas, false, [{ x: clara.cx, y: clara.cy, fw: clara.fw, grow: 1 }], 0);
+              const g = otras.find((f) => trackDist(f, { x: clara.cx, y: clara.cy }) < clara.fw * 0.5);
+              if (g) escalas.push(g.fw / clara.fw);
+            }
+            matchFaces(tracks, faces, canvas, t, minis && minis.lista);
+            carasEnVivo(tracks);
+          });
+          escalas.sort((a, b) => a - b);
+          apunta('yunet: ' + yu.n + ' fotogramas, ' + Math.round(yu.ms / Math.max(1, yu.n)) + ' ms cada uno, escala ' + (escalas.length ? escalas[escalas.length >> 1].toFixed(2) : '?') + ' con ' + escalas.length);
+        } catch (err) {
+          if (trackCancelRequested || (err && err.message === '__CANCEL__')) throw err;
+          apunta('yunet: falla, ' + String((err && err.message) || err).slice(0, 120));
+          tracks.length = 0;
+          if (minis) minis.lista.length = 0;
+          scanStats = null;
+        }
+      }
+      cierraYunet();
+      if (!scanStats) scanStats = await scanVideoFrames(firstTs, duration, paso, 'scanProgress', async (canvas, t) => {
         if (minis) minis.guarda(canvas, t);
         const doFull = idx++ % 2 === 0, fina = doFull && t >= proxFina;
         if (fina) { proxFina = t + cadaFina - 0.01; finas++; }
@@ -9757,8 +10058,11 @@ async function findPeople(opts) {
           .sort((a, b) => b.t - a.t).slice(0, 3)
           .forEach((k) => nearList.push({ x: k.x, y: k.y, fw: k.fw, grow: 1, lejos: true }));
         if (nearList.length) faces = mergeFaces(faces.concat(await buscaCaras(st, canvas, false, nearList, giro)));
-        matchFaces(tracks, faces, canvas, t);
+        matchFaces(tracks, faces, canvas, t, minis && minis.lista);
+        carasEnVivo(tracks);
       });
+      fase('barrer');
+      apunta('cambios de sitio: ' + vigila.n + ' mirados, ' + vigila.no + ' rechazados, ' + Math.round(vigila.ms) + ' ms');
       apunta('buscar: ' + getScanMaxDim() + ' px, ' + finas + ' repasos de caras pequeñas');
     }
     if (!scanStats || scanStats.analyzed === 0) {
@@ -9769,18 +10073,33 @@ async function findPeople(opts) {
     }
     setProgress(tr('facesChecking'), 90);
     const keep = [];
-    for (const k of tracks) {
+    for (const [i, k] of tracks.entries()) {
       if (trackCancelRequested) throw new Error('__CANCEL__');
+      setProgress(tr('facesChecking'), 90 + (5 * i) / tracks.length);
       const brief = !photoModeNow && k.raw.length < 3 && duration >= 1;
-      if (await verifyTrackBackend(st, k, { singleFrame: photoModeNow })) {
+      // Lo que ve el detector nuevo necesita indicios claros: que la viera bien varias veces o que el de siempre la confirme
+      const yuNota = k.yu ? k.yuSuma / k.yu : 0, muyClara = k.yu >= 8 && yuNota >= 0.72 && k.yuMax >= 0.8;
+      let pasa = muyClara || await verifyTrackBackend(st, k, { singleFrame: photoModeNow });
+      if (k.yu) {
+        const c = k.confirm || 0, porYu = muyClara || (k.yu >= 3 && k.yuMax >= 0.8) || (k.yu >= 5 && yuNota >= 0.66);
+        pasa = porYu || c >= 0.4 || (c >= 0.2 && k.yu >= 3 && yuNota >= 0.6);
+        if (porYu) {
+          k.confirm = Math.max(c, Math.min(1, k.yu / k.raw.length) * yuNota);
+          k.nota = Math.max(k.nota || 0, yuNota);
+        }
+        if (muyClara) k.sure = true;
+        else if (!porYu && k.yuMax < 0.7) k.sure = false;
+      }
+      if (pasa) {
         if (brief && k.confirm < 0.4 && (k.max || 0) < 0.6) continue;
         if (brief) k.sure = false;
         keep.push(k);
       }
       await sleep(0);
     }
+    fase('comprobar');
     const fuera = photoModeNow ? [] : tracks.filter((k) => !keep.includes(k)).sort((a, b) => (b.max || 0) - (a.max || 0));
-    if (fuera.length) apunta('descartadas ' + fuera.length + ': ' + fuera.slice(0, 15).map((k) => k.raw[0].time.toFixed(1) + 's en ' + Math.round(k.raw[0].x * 100) + ',' + Math.round(k.raw[0].y * 100) + ' nota ' + Math.round((k.max || 0) * 100) + ' comp ' + Math.round((k.confirm || 0) * 100)).join(' | '));
+    if (fuera.length) apunta('descartadas ' + fuera.length + ': ' + fuera.slice(0, 15).map((k) => k.raw[0].time.toFixed(1) + 's en ' + Math.round(k.raw[0].x * 100) + ',' + Math.round(k.raw[0].y * 100) + ' nota ' + Math.round((k.max || 0) * 100) + ' comp ' + Math.round((k.confirm || 0) * 100) + (k.yu ? ' yu ' + k.yu + '/' + Math.round(100 * (k.yuMax || 0)) : '')).join(' | '));
     const isNew = (k) => k.raw.filter((q) => faceCoverage({ cx: q.x, cy: q.y, fw: q.size / 1.5 }, q.time) >= FACE_COVER_MIN).length < k.raw.length * 0.7 || (!prevKeep.length && expuestos(k).length > 0);
     const prevKeep = people.filter((p) => personCoverState(p) !== 'none');
     const prevKeepSet = new Set(prevKeep);
@@ -9798,10 +10117,12 @@ async function findPeople(opts) {
       setProgress(tr('facesChecking'), 95);
       await sigueCabezas(nuevas, minis.lista);
     }
+    fase('seguir');
     if (!photoModeNow) nuevas.forEach(unePistas);
     scanState = 'done';
     apunta('caras: ' + people.length + ', ' + perfMetrics.detectFrames + ' analisis, ' + (perfMetrics.detectFrames ? (perfMetrics.detectMsTotal / perfMetrics.detectFrames).toFixed(0) : '?') + ' ms cada uno, ' + (perfMetrics.facesWorkerUsed ? 'worker' : 'pagina') + ', ' + getCachedMpDelegate());
     hideProgress();
+    apunta('tiempos: ' + fases.join(', ') + '; ' + perfMetrics.detecciones + ' detecciones');
     if (opts.autoCoverSure && people.length) {
       coverPeople(people.slice(), true);
     }
@@ -9817,6 +10138,7 @@ async function findPeople(opts) {
         ', ' + k.raw.length + ' pts' +
         ', comp ' + Math.round((k.confirm || 0) * 100) + '%' +
         ', nota ' + Math.round((k.nota || 0) * 100) + '%' +
+        (k.yu ? ', yu ' + k.yu + ' media ' + Math.round((100 * k.yuSuma) / k.yu) + ' max ' + Math.round(100 * (k.yuMax || 0)) : '') +
         ', tapada ' + covTxt + tamTxt +
         ', finAntes ' + (k.finAntes || '-') + (k.parAntes != null ? ' (' + k.parAntes.toFixed(2) + ')' : '') +
         ', finDespues ' + (k.finDespues || '-') + (k.parDespues != null ? ' (' + k.parDespues.toFixed(2) + ')' : ''));
@@ -9837,6 +10159,7 @@ async function findPeople(opts) {
       showStatus(escapeHtml(tr('reviewIncomplete', { analyzed: scanStats.analyzed, total: scanStats.total })), 'err');
     }
     } finally {
+      cierraYunet();
       if (minis) minis.cierra();
     }
   });
@@ -10026,8 +10349,8 @@ function coverPeople(list, on, rehacer) {
         }
       }
       if (!p.manual) {
-        l.pos.size = clamp(l.pos.size * MASCARA_EXTRA, 0.03, 1.2);
-        l.keyframes.forEach((q) => { q.size = clamp(q.size * MASCARA_EXTRA, 0.03, 1.2); });
+        l.pos.size = conMargen(l.pos.size);
+        l.keyframes.forEach((q) => { q.size = conMargen(q.size); });
       }
       const enBorde = (q) => q && (q.x - q.size * 0.6 <= 0.02 || q.x + q.size * 0.6 >= 0.98 || q.y - q.size * 0.78 <= 0.02 || q.y + q.size * 0.78 >= 0.98);
       if (!isPhotoMode() && p.sure && l.end - l.start > 0.35) {
@@ -10298,6 +10621,50 @@ if (simpleToggleAllBtn) {
     coverPeople(people.slice(), !anyCovered);
   };
 }
+// En ordenador, el selector de archivos solo enseña lo que la web sabe abrir. En el móvil sigue igual, para no perder la galería
+{
+  const COMPATIBLES = 'image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,video/mp4,video/quicktime,video/webm,video/x-matroska,video/mp2t,.mp4,.m4v,.mov,.mkv,.webm,.ts';
+  const ua = navigator.userAgent, movil = /Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  const safariMac = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
+  if (!movil) videoInput.accept = COMPATIBLES + (safariMac ? ',image/heic,image/heif,.heic,.heif' : '');
+}
+// En pantallas anchas, la versión, la ayuda y el café van en la barra de arriba, donde sobra sitio
+{
+  const pantallaAncha = window.matchMedia('(min-width: 1360px) and (min-height: 561px)'), fila = $('proHelpVerRow'), medio = document.querySelector('.topbar-mid');
+  if (fila && medio) {
+    const sitio = document.createComment('pie de Avanzado');
+    fila.before(sitio);
+    const coloca = () => { if (pantallaAncha.matches) medio.after(fila); else sitio.after(fila); };
+    coloca();
+    pantallaAncha.addEventListener('change', coloca);
+  }
+}
+// Alto real de la barra de arriba, para que en ordenador todo quepa justo en la pantalla
+{
+  const barra = document.querySelector('.topbar');
+  const mideBarra = () => document.documentElement.style.setProperty('--barra', barra.offsetHeight + 'px');
+  mideBarra();
+  if (window.ResizeObserver) new ResizeObserver(mideBarra).observe(barra);
+}
+// La detección puede fallar: se recuerda justo cuando se va a compartir
+{
+  const p = document.createElement('p');
+  p.className = 'result-hint';
+  p.setAttribute('data-i18n', 'resultReview');
+  p.textContent = tr('resultReview');
+  resultInfo.insertAdjacentElement('afterend', p);
+}
+// Si la web se ha actualizado desde la última visita, lo dice abajo, en pequeño
+{
+  let vista = '';
+  try { vista = localStorage.getItem('anonify_version_vista') || ''; localStorage.setItem('anonify_version_vista', APP_VER); } catch (e) {}
+  const avisa = () => {
+    if (videoLoaded || loading || exporting || tracking) return;
+    if (activeModalEl || tourActive || statusMsg.getBoundingClientRect().height > 2) { setTimeout(avisa, 1000); return; }
+    showStatus(escapeHtml(tr('updNone')) + ' (' + APP_VER + ')', 'ok');
+  };
+  if (USADA_ANTES && vista !== APP_VER) window.addEventListener('load', () => setTimeout(avisa, 1200));
+}
 // En Sencillo, Exportar va antes que la versión, la ayuda y el café, y se queda pegado abajo al deslizar
 {
   const cuerpo = $('simpleScrollBody'), barra = document.querySelector('.simple-export-bar'), pie = cuerpo && cuerpo.querySelector('.simple-loaded-footer');
@@ -10375,7 +10742,7 @@ function renderFaceBoxes() {
     const toggle = (e) => { e.preventDefault(); e.stopPropagation(); coverPeople([p], !cov, true); };
     b.type = 'button';
     b.className = 'face-box' + (cov ? ' is-covered' : '') + (p.sure ? '' : ' is-doubt') + (p.id === caraAviso ? ' is-aviso' : '');
-    Object.assign(b.style, { left: s.x * 100 + '%', top: s.y * 100 + '%', width: (p.manual ? s.size : clamp(s.size * MASCARA_EXTRA, 0.03, 1.2)) * 100 + '%', aspectRatio: '1 / 1.3', borderColor: col });
+    Object.assign(b.style, { left: s.x * 100 + '%', top: s.y * 100 + '%', width: (p.manual ? s.size : conMargen(s.size)) * 100 + '%', aspectRatio: '1 / 1.3', borderColor: col });
     b.setAttribute('aria-label', tr(cov ? 'faceUncover' : 'faceCover'));
     b.onpointerdown = (e) => {
       if (e.button > 0) return;
@@ -10480,7 +10847,7 @@ async function reviewUncoveredFaces() {
       if (giroMedia === null) {
         giroMedia = await sentidoDe(st, 1.5, async (mira) => {
           const paso = Math.max(0.2, (duration - firstTs) / 2);
-          await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira);
+          await scanVideoFrames(firstTs + paso / 2, duration, paso, 'facesChecking', mira, true);
         });
       }
       scanStats = await scanVideoFrames(firstTs, duration, 0.5, 'scanProgress', async (canvas, t) => {
@@ -10738,6 +11105,7 @@ async function runExportInWorker(opts) {
         forceWasmAac: exportWasmAac,
         hwPref: opts.hwPref || null,
         metodo: QS.get('metodo'),
+        lector: opts.hwPref === 'no-preference' ? null : modoDeco,
         totalFrames: opts.totalFrames,
         duration: duration,
         thumbW: opts.thumbW,
@@ -12560,11 +12928,13 @@ importProjFileInput.addEventListener('change', async (e) => {
 
 if ('serviceWorker' in navigator && IS_SECURE) {
   const hadController = !!navigator.serviceWorker.controller;
-  let swReloaded = false;
+  let swReloaded = false, tocada = false;
+  // Si ya se ha tocado algo, no se recarga sola: podría cortar a quien está eligiendo el vídeo
+  ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, () => { tocada = true; }, { once: true, capture: true, passive: true }));
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || swReloaded) return;
     swReloaded = true;
-    if (!videoLoaded && !loading && !exporting && !tracking && !layers.length && !activeModalEl && !tourActive && faceModelState !== 'downloading') {
+    if (!tocada && !videoLoaded && !loading && !exporting && !tracking && !layers.length && !activeModalEl && !tourActive && faceModelState !== 'downloading') {
       location.reload();
     } else {
       showStatus(

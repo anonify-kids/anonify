@@ -236,6 +236,34 @@
   let censorTmpC = null, censorCtxC = null;
   let censorNoise = null, censorNoiseCtx = null, censorNoiseImgData = null;
 
+  // Copias cada vez más pequeñas del fotograma limpio. Se hacen una vez por fotograma y sirven para todas las máscaras
+  function creaPiramide(W, H) {
+    const niveles = [];
+    for (let d = 4; d <= 128; d *= 2) {
+      const c = makeCanvas(Math.max(2, Math.round(W / d)), Math.max(2, Math.round(H / d)));
+      niveles.push({ c: c, x: c.getContext('2d', { alpha: false }) });
+    }
+    let hechos = 0;
+    return {
+      base(pinta) {
+        pinta(niveles[0].x);
+        hechos = 1;
+      },
+      // Devuelve la copia que tiene como mucho ese detalle. Nunca una con más, para no enseñar de más
+      para(escala) {
+        let i = 0;
+        while (i < niveles.length - 1 && niveles[i].c.width / W > escala) i++;
+        while (hechos <= i) {
+          const n = niveles[hechos], a = niveles[hechos - 1].c;
+          n.x.imageSmoothingEnabled = true;
+          n.x.drawImage(a, 0, 0, a.width, a.height, 0, 0, n.c.width, n.c.height);
+          hechos++;
+        }
+        return niveles[i].c;
+      }
+    };
+  }
+
   function ensureAuxCanvases() {
     if (!censorTmpA) {
       censorTmpA = makeCanvas(1, 1); censorCtxA = censorTmpA.getContext('2d');
@@ -314,6 +342,20 @@
     if (mode === 'solid') {
       ctx.fillStyle = '#000';
       ctx.fillRect(sx, sy, sw, sh);
+    } else if (src && src.para && (mode === 'pixel' || mode === 'blur')) {
+      // Al exportar, sin lienzos intermedios para cada máscara
+      const grano = mode === 'pixel'
+        ? 1 / Math.max(2, Math.max(rw, rh) / Math.max(3, Math.round(28 - s * 23)))
+        : Math.min(0.45, Math.max(4, Math.round(30 - s * 25)) / (Math.max(sw, sh) * 1.24));
+      const c = src.para(grano), kx = c.width / W, ky = c.height / H;
+      const pinta = (dx, dy) => ctx.drawImage(c, sx * kx, sy * ky, sw * kx, sh * ky, sx + dx, sy + dy, sw, sh);
+      ctx.imageSmoothingEnabled = mode === 'blur';
+      pinta(0, 0);
+      if (mode === 'blur') {
+        ctx.globalAlpha = op * 0.35;
+        pinta(-0.17 / kx, -0.17 / ky);
+        pinta(0.17 / kx, 0.17 / ky);
+      }
     } else if (mode === 'pixel') {
       const blocks = Math.max(3, Math.round(28 - s * 23));
       const blockSize = Math.max(2, Math.max(rw, rh) / blocks);
@@ -515,6 +557,7 @@
     ensureAuxCanvas,
     drawCensorSource,
     censorSourceFor,
+    creaPiramide,
     applyCensorLayer,
     normalizeHiddenRanges,
     isTimeInHiddenRange,

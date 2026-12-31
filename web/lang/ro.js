@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ro"] = {
  "catSymbols": "Simboluri",
  "languageLabel": "Limbă",
  "privacyTitle": "Confidențialitate și mod avion",
- "privacyText": "Nimic nu părăsește dispozitivul tău. Odată încărcată pagina, poți activa modul avion și continua să alegi videoclipuri sau fotografii, să editezi și să exporți offline. Urmărirea automată a fețelor (~11 MB) și codorul audio opțional pentru mascarea vocilor (~2 MB) se descarcă local prima dată dacă sunt necesare.",
+ "privacyText": "Nimic nu părăsește dispozitivul tău. Odată încărcată pagina, poți activa modul avion și continua să alegi videoclipuri sau fotografii, să editezi și să exporți offline. Urmărirea automată a fețelor (~11–23 MB) și codorul audio opțional pentru mascarea vocilor (~2 MB) se descarcă local prima dată dacă sunt necesare.",
  "airplaneReadyBtn": "Pregătește modul avion complet",
- "airplaneDownloading": "Se descarcă fișierele locale (~11–13 MB)…",
+ "airplaneDownloading": "Se descarcă fișierele locale (~11–25 MB)…",
  "airplaneReadyOk": "Fișierele locale (urmărirea fețelor și codorul audio dacă browserul îl cere) sunt salvate pe dispozitiv. Toate funcțiile sunt gata în modul avion.",
  "airplaneOfflineErr": "Descărcare eșuată (fără internet?). Conectează-te o dată.",
  "helpFlow": "<b>1.</b> Alege un videoclip sau o foto · <b>2.</b> Adaugă straturi · <b>3.</b> Reglează poziția, mărimea sau urmărirea · <b>4.</b> Exportă.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ro"] = {
  "resetRotation": "Resetează rotația (0°)",
  "backToVideo": "Înapoi la previzualizare",
  "airplaneModalBody": "Toată procesarea are loc pe telefon sau calculator, fără a încărca nimic pe vreun server. Nu trebuie să te deconectezi, dar pentru liniște poți activa modul avion acum, înainte de a alege videoclipul sau fotografia, și lucra fără conexiune.",
- "airplaneModalFaceNote": "Dacă vrei toate funcțiile offline (urmărire fețe și acoperire voci în orice browser), salvează mai întâi aceste fișiere locale (~11–13 MB), apoi activează modul avion. Pentru editare manuală sau fără sunet nu mai e nevoie de nimic.",
+ "airplaneModalFaceNote": "Dacă vrei toate funcțiile offline (urmărire fețe și acoperire voci în orice browser), salvează mai întâi aceste fișiere locale (~11–25 MB), apoi activează modul avion. Pentru editare manuală sau fără sunet nu mai e nevoie de nimic.",
  "dontShowAgain": "Nu mai arăta acest mesaj",
  "airplaneGotIt": "Am înțeles",
  "tourBtnTitle": "Tutorial pas cu pas",
@@ -564,3 +564,5 @@ Object.assign(window.TAPA_I18N.DICT["ro"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ro"], {"timeLeft":"Timp rămas","timeElapsed":"Timp scurs"});
+Object.assign(window.TAPA_I18N.DICT["ro"], {"legalYunetDesc":"Detectare locală a fețelor pe dispozitive lente (Shiqi Yu). Licența MIT — cod sursă:","legalOnnxDesc":"Motor care rulează YuNet în browser (Microsoft). Licența MIT — cod sursă:"});
+Object.assign(window.TAPA_I18N.DICT["ro"], {"resultReview":"Verifică totul înainte de a distribui: este posibil să fi scăpat vreo față."});
