@@ -8,7 +8,7 @@ const MB = self.Mediabunny;
 const Comp = self.TapaCompositor;
 const VoiceFx = self.TapaVoiceFx;
 const Exp = self.TapaExporter;
-const WORKER_VER = '1.50';
+const WORKER_VER = '1.51';
 let aacEncLoaded = false;
 // El lector de la exportación usa el modo que ganó al abrir el vídeo. Mediabunny no deja elegirlo aparte del codificador
 let modoLector = null;

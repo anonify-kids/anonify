@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.50';
+const APP_VER = '1.51';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -14331,6 +14331,7 @@ const simpleEmptyRow1 = $('simpleEmptyRow1');
 const simpleEmptyRow2 = $('simpleEmptyRow2');
 const simpleVerLabelEl = $('simpleVerLabel');
 const helpTourBtn = $('helpTourBtn');
+const helpGuideBtn = $('helpGuideBtn');
 const helpLegalBtn = $('helpLegalBtn');
 if (helpOpenBtn) helpOpenBtn.addEventListener('click', openHelpModalFn);
 if (simpleHelpOpenBtn) simpleHelpOpenBtn.addEventListener('click', openHelpModalFn);
@@ -14339,6 +14340,7 @@ if (proEmptyHelpOpenBtn) proEmptyHelpOpenBtn.addEventListener('click', openHelpM
 if (closeHelpModal) closeHelpModal.addEventListener('click', closeHelpModalFn);
 if (helpModal) helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeHelpModalFn(); });
 if (helpTourBtn) helpTourBtn.addEventListener('click', () => { closeHelpModalFn(); startTour(0); });
+if (helpGuideBtn) helpGuideBtn.addEventListener('click', () => { closeHelpModalFn(); window.open('guia/', '_blank', 'noopener'); });
 if (helpLegalBtn) helpLegalBtn.addEventListener('click', () => { closeHelpModalFn(); openLegalModal(); });
 
 const proHelpVerRow = $('proHelpVerRow');

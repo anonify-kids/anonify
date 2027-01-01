@@ -3,7 +3,7 @@
  * Anonify — faces.worker.js
  * Detección y verificación de caras en segundo plano (worker clásico con import() dinámico de ES module).
  */
-const WORKER_VER = '1.50';
+const WORKER_VER = '1.51';
 let vision = null;
 let fileset = null;
 let dets = { far: null, near: null };
