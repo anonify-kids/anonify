@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["sv"] = {
  "catSymbols": "Symboler",
  "languageLabel": "Språk",
  "privacyTitle": "Integritet & flygplansläge",
- "privacyText": "Inget lämnar din enhet. När sidan har laddats kan du slå på flygplansläge och fortsätta välja videor eller foton, redigera och exportera offline. Automatisk ansiktsspårning (~11–23 MB) och den valfria ljudkodaren för att maskera röster (~2 MB) laddas ned lokalt första gången vid behov.",
+ "privacyText": "Inget lämnar din enhet. När sidan har laddats kan du slå på flygplansläge och fortsätta välja videor eller foton, redigera och exportera offline. Automatisk ansiktsspårning (~15–20 MB) och den valfria ljudkodaren för att maskera röster (~2 MB) laddas ned lokalt första gången vid behov.",
  "airplaneReadyBtn": "Förbered fullt flygplansläge",
- "airplaneDownloading": "Hämtar lokala filer (~11–25 MB)…",
+ "airplaneDownloading": "Hämtar lokala filer (~15–22 MB)…",
  "airplaneReadyOk": "De lokala filerna (ansiktsspårning och ljudkodaren om webbläsaren behöver den) är sparade på enheten. Alla funktioner är redo i flygplansläge.",
  "airplaneOfflineErr": "Kunde inte hämta (offline?). Anslut en gång först.",
  "helpFlow": "<b>1.</b> Välj video eller foto · <b>2.</b> Lägg till lager · <b>3.</b> Justera läge, storlek eller spårning · <b>4.</b> Exportera.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["sv"] = {
  "resetRotation": "Återställ rotation (0°)",
  "backToVideo": "Tillbaka till förhandsvisning",
  "airplaneModalBody": "All bearbetning sker på din telefon eller dator utan att något laddas upp till en server. Du behöver inte gå offline, men för extra trygghet kan du slå på flygplansläge nu innan du väljer video eller foto och fortsätta arbeta offline.",
- "airplaneModalFaceNote": "Om du vill ha alla funktioner offline (ansiktsspårning och rösttäckning i alla webbläsare), spara dessa lokala filer (~11–25 MB) innan du slår på flygplansläge. Annars behövs ingen extra nedladdning.",
+ "airplaneModalFaceNote": "Om du vill ha alla funktioner offline (ansiktsspårning och rösttäckning i alla webbläsare), spara dessa lokala filer (~20–22 MB) innan du slår på flygplansläge. Annars behövs ingen extra nedladdning.",
  "dontShowAgain": "Visa inte detta meddelande igen",
  "airplaneGotIt": "Uppfattat",
  "tourBtnTitle": "Steg-för-steg-guide",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["sv"] = {
  "legalTermsBody": "Detta verktyg tillhandahålls ”i befintligt skick” utan några garantier. Granska alltid den exporterade filen innan du delar den och se till att du har nödvändiga rättigheter eller tillstånd.",
  "legalLicensesHeading": "Öppen källkodslicenser",
  "legalMediabunnyDesc": "MP4/MOV demux/mux i webbläsaren (oförändrad). MPL-2.0-licens — källkod:",
- "legalMediapipeDesc": "Lokal ansiktsdetektering & BlazeFace-modell (Google LLC). Apache-2.0-licens — källkod:",
+ "legalMediapipeDesc": "Lokal ansiktsdetektering & BlazeFace / BlazePose-modell (Google LLC). Apache-2.0-licens — källkod:",
  "legalOwnDesc": "Resten av koden, röstbehandlingen, GIF-avkodaren och vektorikonerna är Anonifys egna. Videokodning använder webbläsarens inbyggda WebCodecs och emojis kommer från systemet.",
  "legalFullTextBtn": "Visa fullständiga licenstexter (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Visa guiden vid start",
@@ -568,6 +568,8 @@ Object.assign(window.TAPA_I18N.DICT["sv"], {
 Object.assign(window.TAPA_I18N.DICT["sv"], {"simpleHideAll":"Täck alla","simpleFaceHidden":"Täckt"});
 
 Object.assign(window.TAPA_I18N.DICT["sv"], {"timeLeft":"Tid kvar","timeElapsed":"Förfluten tid"});
-Object.assign(window.TAPA_I18N.DICT["sv"], {"legalYunetDesc":"Lokal ansiktsdetektering på långsamma enheter (Shiqi Yu). MIT-licens — källkod:","legalOnnxDesc":"Motor som kör YuNet i webbläsaren (Microsoft). MIT-licens — källkod:"});
+Object.assign(window.TAPA_I18N.DICT["sv"], {"legalYunetDesc":"Lokal ansiktsdetektering i videor (Shiqi Yu). MIT-licens — källkod:","legalOnnxDesc":"Motor som kör YuNet i webbläsaren (Microsoft). MIT-licens — källkod:"});
 Object.assign(window.TAPA_I18N.DICT["sv"], {"legalPrivacyBodyLocal":"All video-, ljud- och bildbehandling samt ansiktsdetektering sker enbart i din webbläsare och ingen fil lämnar din enhet. Det finns inga reklam- eller analyscookies; lokal lagring sparar språk, tema, inställningar, sparade projekt, ett automatiskt lagerutkast (utan filen eller dess namn) och offlinefiler."});
 Object.assign(window.TAPA_I18N.DICT["sv"], {"resultReview":"Granska allt innan du delar det: ett ansikte kan ha missats."});
+Object.assign(window.TAPA_I18N.DICT["sv"], {"simpleTapHintVideo":"Saknas ett ansikte? Pausa videon och tryck på det."});
+Object.assign(window.TAPA_I18N.DICT["sv"], {"descargaAsk":"För att hitta ansikten måste detektorn laddas ned till din enhet (~15–20 MB). Bara första gången. Vill du hellre inte det kan du täcka ansikten genom att trycka på dem."});

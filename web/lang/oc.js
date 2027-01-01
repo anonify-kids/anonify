@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["oc"] = {
  "catSymbols": "Simbòls",
  "languageLabel": "Lengua",
  "privacyTitle": "Privacitat e mòde avion",
- "privacyText": "Arren non gès deth tòn dispositiu. Un còp era pagina cargada, pòs activar eth mòde avion e contunhar de causir vidèos o fòtos, editar e exportar sense connexion. Eth seguiment automatic de cares (~11–23 MB) e eth codificador d’àudio opcionau entà tapar votzes (~2 MB) se telecarguen localament eth prumèr còp s’ei de besonh.",
+ "privacyText": "Arren non gès deth tòn dispositiu. Un còp era pagina cargada, pòs activar eth mòde avion e contunhar de causir vidèos o fòtos, editar e exportar sense connexion. Eth seguiment automatic de cares (~15–20 MB) e eth codificador d’àudio opcionau entà tapar votzes (~2 MB) se telecarguen localament eth prumèr còp s’ei de besonh.",
  "airplaneReadyBtn": "Preparar eth mòde avion complèt",
- "airplaneDownloading": "Descargant fichèrs locaus (~11–25 MB)…",
+ "airplaneDownloading": "Descargant fichèrs locaus (~15–22 MB)…",
  "airplaneReadyOk": "Es fichèrs locaus (seguiment de cares e codificador d’àudio s’eth navegador lo cau) ja son sauvats ath ton dispositiu. As totes es foncions prèstes en mòde avion.",
  "airplaneOfflineErr": "Non s’a pogut descargar (sense connexion?). Connècta-te un còp entà preparar-lo.",
  "helpFlow": "<b>1.</b> Causís ua vidèo o fòto · <b>2.</b> Híca es jacas que vòs · <b>3.</b> Ajusta posicion, mida o seguiment · <b>4.</b> Expòrta.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["oc"] = {
  "resetRotation": "Restablir rotacion (0°)",
  "backToVideo": "Tornar ara vista prèvia",
  "airplaneModalBody": "Tot eth tractament se hè en tòn mobil o ordenador, sense pujar arren a cap servidor. Non cau desconnectar-se, mès se vòs demorar mès tranquil, ara que era web ei cargada pòs activar eth mòde avion abans de causir era tua vidèo o fòto e trabalhar sense connexion.",
- "airplaneModalFaceNote": "Se tanben vòs totes es foncions sense connexion (séguer cares automaticament e tapar votzes en quinsevol navegador), sauva abans aguesti fichèrs locaus (~11–25 MB) e activa eth mòde avion. Se sonque tapes cares a man o expòrtes sense àudio, non cau baixar arren.",
+ "airplaneModalFaceNote": "Se tanben vòs totes es foncions sense connexion (séguer cares automaticament e tapar votzes en quinsevol navegador), sauva abans aguesti fichèrs locaus (~20–22 MB) e activa eth mòde avion. Se sonque tapes cares a man o expòrtes sense àudio, non cau baixar arren.",
  "dontShowAgain": "Non tornar a mostrar aguest avís",
  "airplaneGotIt": "Entenut",
  "tourBtnTitle": "Tutoriau pas a pas",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["oc"] = {
  "legalTermsBody": "Aquesta aisina s’aufrís «tal qu’ei», sense garanties de cap tipe. Revisa tostemp eth fichièr exportat abans de compartir-lo e assegura’t d’aver es drets o permisi des necessaris sus eth contengut.",
  "legalLicensesHeading": "Licéncies de còde dubèrt",
  "legalMediabunnyDesc": "Demux/mux MP4 e MOV en navegador (sense modificar). Licéncia MPL-2.0 — còde hònt:",
- "legalMediapipeDesc": "Deteccion faciau locau e modèl BlazeFace (Google LLC). Licéncia Apache-2.0 — còde hònt:",
+ "legalMediapipeDesc": "Deteccion faciau locau e modèl BlazeFace / BlazePose (Google LLC). Licéncia Apache-2.0 — còde hònt:",
  "legalOwnDesc": "Era rèsta deth còde, eth processat de votz, eth descodificador GIF e es icònes vectoriaus son pròpis d’Anonify. Era codificacion de vidèo emplegue WebCodecs natiu deth navegador e es emojis vien deth sistèma operatiu.",
  "legalFullTextBtn": "Veir tèxtes complets de licéncies (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Mostrar tutoriau ath inici",
@@ -524,7 +524,7 @@ Object.assign(window.TAPA_I18N.DICT["oc"], {
  "noLayersExportConfirm": "Non as hijut capes. Exportar eth vidèo parièr sense metadades (localizacion, modèl ne data)?",
  "pointsReset": "Punts reiniciadi (pòs clicar Des·hèr).",
  "airplaneModalBody": "Tot eth tractament se hè en tòn mobil o ordenador, sense pujar arren a cap servidor. Non cau desconnectar-se, mès se vòs demorar mès tranquil, ara que era web ei cargada pòs activar eth mòde avion abans de causir eth tòn vidèo o fòto e trabalhar sense connexion.",
- "airplaneModalFaceNote": "Se tanben vòs totes es foncions sense connexion (seguir cares automaticament e tapar votzes en quinsevolh navegador), sauva abans aguesti fichèrs locaus (~11–25 MB) e activa eth mòde avion. Se sonque tapes cares a man o expòrtes sense àudio, non cau baishar arren.",
+ "airplaneModalFaceNote": "Se tanben vòs totes es foncions sense connexion (seguir cares automaticament e tapar votzes en quinsevolh navegador), sauva abans aguesti fichèrs locaus (~20–22 MB) e activa eth mòde avion. Se sonque tapes cares a man o expòrtes sense àudio, non cau baishar arren.",
  "tourStep1Body": "Prem aciu entà cargar un vidèo o ua fòto. En Mòde Simple cèrca e tapa es cares automaticament en tòn dispositiu. Arren non se puge.",
  "tourStep3Body": "En Simple, tòca cada cara entà tapar-la o mostrar-la. En Avançat, arròssega, redimensiona e gira cada capa sus era fòto o eth vidèo.",
  "legalTermsBody": "Aguesta aisina s’aufrís «tal qu’ei», sense garanties de cap tipe. Revisa tostemp eth fichèr exportat abans de compartir-lo e assegura’t d’aver es drets o permisi necessaris sus eth contengut.",
@@ -628,5 +628,7 @@ Object.assign(window.TAPA_I18N.DICT["oc"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["oc"], {"timeLeft":"Temps restant","timeElapsed":"Temps passat"});
-Object.assign(window.TAPA_I18N.DICT["oc"], {"legalYunetDesc":"Deteccion faciau locau en aparelhs lents (Shiqi Yu). Licéncia MIT — còde hònt:","legalOnnxDesc":"Motor qu'execute YuNet en navegador (Microsoft). Licéncia MIT — còde hònt:"});
+Object.assign(window.TAPA_I18N.DICT["oc"], {"legalYunetDesc":"Deteccion faciau locau en vidèos (Shiqi Yu). Licéncia MIT — còde hònt:","legalOnnxDesc":"Motor qu'execute YuNet en navegador (Microsoft). Licéncia MIT — còde hònt:"});
 Object.assign(window.TAPA_I18N.DICT["oc"], {"resultReview":"Revisa-lo sancer abans de compartir-lo: se pòt auer escapat bèra cara."});
+Object.assign(window.TAPA_I18N.DICT["oc"], {"simpleTapHintVideo":"Manque ua cara? Bota eth vidèo en pausa e tòca-la."});
+Object.assign(window.TAPA_I18N.DICT["oc"], {"descargaAsk":"Entà trobar es cares cau descargar eth cercador en tòn dispositiu (~15–20 MB). Sonque eth prumèr còp. S'estimes mès non hè'c, pòdes tapar es cares en tocar-les."});

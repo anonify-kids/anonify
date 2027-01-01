@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ko"] = {
  "catSymbols": "기호",
  "languageLabel": "언어",
  "privacyTitle": "개인정보 보호 및 비행기 모드",
- "privacyText": "어떤 데이터도 기기 밖으로 나가지 않습니다. 페이지가 로드되면 비행기 모드를 켜고 오프라인으로 동영상이나 사진 선택, 편집, 내보내기를 계속할 수 있습니다. 자동 얼굴 추적(~11–23 MB)과 음성 가림용 선택 오디오 인코더(~2 MB)는 필요할 때 처음 한 번 로컬로 다운로드됩니다.",
+ "privacyText": "어떤 데이터도 기기 밖으로 나가지 않습니다. 페이지가 로드되면 비행기 모드를 켜고 오프라인으로 동영상이나 사진 선택, 편집, 내보내기를 계속할 수 있습니다. 자동 얼굴 추적(~15–20 MB)과 음성 가림용 선택 오디오 인코더(~2 MB)는 필요할 때 처음 한 번 로컬로 다운로드됩니다.",
  "airplaneReadyBtn": "전체 비행기 모드 준비",
- "airplaneDownloading": "로컬 파일 다운로드 중(~11–25 MB)…",
+ "airplaneDownloading": "로컬 파일 다운로드 중(~15–22 MB)…",
  "airplaneReadyOk": "로컬 파일(얼굴 추적 및 브라우저에 필요한 경우 오디오 인코더)이 기기에 저장되었습니다. 비행기 모드에서 모든 기능을 쓸 수 있습니다.",
  "airplaneOfflineErr": "다운로드 실패(오프라인?). 한 번 연결해 주세요.",
  "helpFlow": "<b>1.</b> 동영상 또는 사진 선택 · <b>2.</b> 레이어 추가 · <b>3.</b> 위치·크기·추적 조정 · <b>4.</b> 내보내기",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ko"] = {
  "resetRotation": "회전 초기화 (0°)",
  "backToVideo": "미리보기로 돌아가기",
  "airplaneModalBody": "모든 처리는 서버 업로드 없이 휴대폰이나 컴퓨터에서만 이루어집니다. 오프라인으로 전환할 필요는 없지만, 안심을 원하면 페이지가 로드된 지금 동영상이나 사진을 고르기 전에 비행기 모드를 켜고 오프라인으로 작업할 수 있습니다.",
- "airplaneModalFaceNote": "모든 기능을 오프라인으로 쓰려면(모든 브라우저에서 얼굴 추적 및 음성 가리기) 비행기 모드 전에 이 로컬 파일(~11–25 MB)을 저장하세요. 수동 편집이나 무음 내보내기에는 추가 다운로드가 필요 없습니다.",
+ "airplaneModalFaceNote": "모든 기능을 오프라인으로 쓰려면(모든 브라우저에서 얼굴 추적 및 음성 가리기) 비행기 모드 전에 이 로컬 파일(~20–22 MB)을 저장하세요. 수동 편집이나 무음 내보내기에는 추가 다운로드가 필요 없습니다.",
  "dontShowAgain": "이 안내 다시 보지 않기",
  "airplaneGotIt": "확인",
  "tourBtnTitle": "단계별 가이드",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["ko"] = {
  "legalTermsBody": "이 도구는 어떠한 보증도 없이 “있는 그대로” 제공됩니다. 공유하기 전에 항상 내보낸 파일을 확인하고 콘텐츠에 대한 필요한 권리나 허가가 있는지 확인하세요.",
  "legalLicensesHeading": "오픈소스 라이선스",
  "legalMediabunnyDesc": "브라우저 MP4/MOV 디먹스/먹스(미수정). MPL-2.0 라이선스 — 소스:",
- "legalMediapipeDesc": "로컬 얼굴 감지 및 BlazeFace 모델(Google LLC). Apache-2.0 라이선스 — 소스:",
+ "legalMediapipeDesc": "로컬 얼굴 감지 및 BlazeFace / BlazePose 모델(Google LLC). Apache-2.0 라이선스 — 소스:",
  "legalOwnDesc": "나머지 코드, 음성 처리, GIF 디코더 및 벡터 아이콘은 Anonify 자체 자산입니다. 동영상 인코딩은 브라우저 기본 WebCodecs를 사용하며 이모지는 운영체제에서 제공됩니다.",
  "legalFullTextBtn": "전체 라이선스 전문 보기 (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "시작할 때 가이드 표시",
@@ -559,5 +559,7 @@ Object.assign(window.TAPA_I18N.DICT["ko"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ko"], {"timeLeft":"남은 시간","timeElapsed":"경과 시간"});
-Object.assign(window.TAPA_I18N.DICT["ko"], {"legalYunetDesc":"느린 기기에서의 로컬 얼굴 감지 (Shiqi Yu). MIT 라이선스 — 소스:","legalOnnxDesc":"브라우저에서 YuNet을 실행하는 엔진 (Microsoft). MIT 라이선스 — 소스:"});
+Object.assign(window.TAPA_I18N.DICT["ko"], {"legalYunetDesc":"동영상에서의 로컬 얼굴 감지 (Shiqi Yu). MIT 라이선스 — 소스:","legalOnnxDesc":"브라우저에서 YuNet을 실행하는 엔진 (Microsoft). MIT 라이선스 — 소스:"});
 Object.assign(window.TAPA_I18N.DICT["ko"], {"resultReview":"공유하기 전에 전체를 확인하세요. 놓친 얼굴이 있을 수 있습니다."});
+Object.assign(window.TAPA_I18N.DICT["ko"], {"simpleTapHintVideo":"빠진 얼굴이 있나요? 동영상을 일시정지하고 얼굴을 탭하세요."});
+Object.assign(window.TAPA_I18N.DICT["ko"], {"descargaAsk":"얼굴을 찾으려면 감지기를 기기에 다운로드해야 합니다(~15–20 MB). 처음 한 번만 필요합니다. 원하지 않으면 얼굴을 탭해서 가릴 수 있습니다."});

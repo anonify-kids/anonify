@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["nl-BE"] = {
  "catSymbols": "Symbolen",
  "languageLabel": "Taal",
  "privacyTitle": "Privacy & vliegtuigstand",
- "privacyText": "Niets verlaat je toestel. Zodra de pagina geladen is, kan je de vliegtuigmodus aanzetten en offline video’s of foto’s kiezen, bewerken en exporteren. Automatische gezichtsdetectie (~11–23 MB) en de optionele audio-encoder om stemmen te maskeren (~2 MB) worden de eerste keer lokaal gedownload als dat nodig is.",
+ "privacyText": "Niets verlaat je toestel. Zodra de pagina geladen is, kan je de vliegtuigmodus aanzetten en offline video’s of foto’s kiezen, bewerken en exporteren. Automatische gezichtsdetectie (~15–20 MB) en de optionele audio-encoder om stemmen te maskeren (~2 MB) worden de eerste keer lokaal gedownload als dat nodig is.",
  "airplaneReadyBtn": "Volledige vliegtuigmodus voorbereiden",
- "airplaneDownloading": "Lokale bestanden downloaden (~11–25 MB)…",
+ "airplaneDownloading": "Lokale bestanden downloaden (~15–22 MB)…",
  "airplaneReadyOk": "De lokale bestanden (gezichtsdetectie en de audio-encoder als je browser die nodig heeft) staan op je apparaat. Alle functies zijn klaar in vliegtuigmodus.",
  "airplaneOfflineErr": "Downloaden mislukt (offline?). Maak eenmalig verbinding.",
  "helpFlow": "<b>1.</b> Kies een video of foto · <b>2.</b> Voeg lagen toe · <b>3.</b> Pas positie, grootte of tracking aan · <b>4.</b> Exporteer.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["nl-BE"] = {
  "resetRotation": "Rotatie resetten (0°)",
  "backToVideo": "Terug naar voorbeeld",
  "airplaneModalBody": "Alle verwerking gebeurt op je gsm of computer, zonder iets naar een server te uploaden. Je hoeft niet offline te gaan, maar voor extra gerustheid kan je nu de vliegtuigmodus aanzetten voor je een video of foto kiest en gewoon offline werken.",
- "airplaneModalFaceNote": "Wil je alle functies offline (gezichtsdetectie en stemmen bedekken in elke browser), sla dan eerst deze lokale bestanden op (~11–25 MB) en zet daarna de vliegtuigmodus aan. Handmatig bedekken of zonder audio exporteren werkt zonder extra download.",
+ "airplaneModalFaceNote": "Wil je alle functies offline (gezichtsdetectie en stemmen bedekken in elke browser), sla dan eerst deze lokale bestanden op (~20–22 MB) en zet daarna de vliegtuigmodus aan. Handmatig bedekken of zonder audio exporteren werkt zonder extra download.",
  "dontShowAgain": "Deze melding niet meer tonen",
  "airplaneGotIt": "Begrepen",
  "tourBtnTitle": "Stapsgewijze uitleg",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["nl-BE"] = {
  "legalTermsBody": "Deze tool wordt aangeboden ‘zoals hij is’, zonder enige garantie. Controleer het geëxporteerde bestand altijd voor je het deelt en zorg dat je de nodige rechten of toestemming hebt voor de inhoud.",
  "legalLicensesHeading": "Opensource-licenties",
  "legalMediabunnyDesc": "MP4/MOV demux/mux in de browser (ongewijzigd). MPL-2.0-licentie — broncode:",
- "legalMediapipeDesc": "Lokale gezichtsdetectie & BlazeFace-model (Google LLC). Apache-2.0-licentie — broncode:",
+ "legalMediapipeDesc": "Lokale gezichtsdetectie & BlazeFace / BlazePose-model (Google LLC). Apache-2.0-licentie — broncode:",
  "legalOwnDesc": "De overige code, stemverwerking, de GIF-decoder en vectoriconen zijn eigen aan Anonify. Videocodering gebruikt native WebCodecs en emoji’s komen van het besturingssysteem.",
  "legalFullTextBtn": "Volledige licentieteksten bekijken (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Uitleg tonen bij opstarten",
@@ -575,5 +575,7 @@ Object.assign(window.TAPA_I18N.DICT["nl-BE"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"timeLeft":"Resterende tijd","timeElapsed":"Verstreken tijd"});
-Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"legalYunetDesc":"Lokale gezichtsdetectie op trage toestellen (Shiqi Yu). MIT-licentie — broncode:","legalOnnxDesc":"Engine die YuNet in de browser uitvoert (Microsoft). MIT-licentie — broncode:"});
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"legalYunetDesc":"Lokale gezichtsdetectie in video's (Shiqi Yu). MIT-licentie — broncode:","legalOnnxDesc":"Engine die YuNet in de browser uitvoert (Microsoft). MIT-licentie — broncode:"});
 Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"resultReview":"Bekijk alles voor je het deelt: er kan een gezicht gemist zijn."});
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"simpleTapHintVideo":"Ontbreekt er een gezicht? Pauzeer de video en tik erop."});
+Object.assign(window.TAPA_I18N.DICT["nl-BE"], {"descargaAsk":"Om gezichten te vinden moet de detector op je toestel worden gedownload (~15–20 MB). Alleen de eerste keer. Wil je dat liever niet, dan kan je gezichten bedekken door erop te tikken."});

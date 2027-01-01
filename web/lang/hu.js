@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["hu"] = {
  "catSymbols": "Szimbólumok",
  "languageLabel": "Nyelv",
  "privacyTitle": "Adatvédelem és repülőgép mód",
- "privacyText": "Semmi nem hagyja el az eszközödet. Az oldal betöltése után bekapcsolhatod a repülőgép módot, és offline is választhatsz videókat vagy fotókat, szerkeszthetsz és exportálhatsz. Az automatikus arckövetés (~11–23 MB) és a hangmaszkoláshoz használt opcionális hangkódoló (~2 MB) szükség esetén első alkalommal helyben töltődik le.",
+ "privacyText": "Semmi nem hagyja el az eszközödet. Az oldal betöltése után bekapcsolhatod a repülőgép módot, és offline is választhatsz videókat vagy fotókat, szerkeszthetsz és exportálhatsz. Az automatikus arckövetés (~15–20 MB) és a hangmaszkoláshoz használt opcionális hangkódoló (~2 MB) szükség esetén első alkalommal helyben töltődik le.",
  "airplaneReadyBtn": "Teljes repülőgép mód előkészítése",
- "airplaneDownloading": "Helyi fájlok letöltése (~11–25 MB)…",
+ "airplaneDownloading": "Helyi fájlok letöltése (~15–22 MB)…",
  "airplaneReadyOk": "A helyi fájlok (arckövetés és a hangkódoló, ha a böngésződnek kell) el vannak mentve az eszközön. Minden funkció kész repülőgép módban.",
  "airplaneOfflineErr": "Letöltés sikertelen (offline?). Csatlakozz egyszer.",
  "helpFlow": "<b>1.</b> Válassz videót vagy fotót · <b>2.</b> Adj hozzá rétegeket · <b>3.</b> Állítsd be a helyet, méretet vagy követést · <b>4.</b> Exportálj.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["hu"] = {
  "resetRotation": "Forgatás alaphelyzetbe (0°)",
  "backToVideo": "Vissza az előnézethez",
  "airplaneModalBody": "Minden feldolgozás a telefonodon vagy a számítógépeden történik, semmi nem kerül szerverre. Nem szükséges lecsatlakozni, de a teljes nyugalom érdekében az oldal betöltése után bekapcsolhatod a repülőgép módot a videó vagy fotó kiválasztása előtt, és offline is dolgozhatsz.",
- "airplaneModalFaceNote": "Ha minden funkciót offline szeretnél (arckövetés és hangelfedés bármely böngészőben), mentsd el előbb ezeket a helyi fájlokat (~11–25 MB), majd kapcsold be a repülőgép módot. Kézi szerkesztéshez vagy hang nélküli exporthoz nincs rá szükség.",
+ "airplaneModalFaceNote": "Ha minden funkciót offline szeretnél (arckövetés és hangelfedés bármely böngészőben), mentsd el előbb ezeket a helyi fájlokat (~20–22 MB), majd kapcsold be a repülőgép módot. Kézi szerkesztéshez vagy hang nélküli exporthoz nincs rá szükség.",
  "dontShowAgain": "Ne jelenjen meg újra",
  "airplaneGotIt": "Rendben",
  "tourBtnTitle": "Útmutató lépésről lépésre",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["hu"] = {
  "legalTermsBody": "Az eszköz „ahogy van” alapon, bármiféle garancia nélkül érhető el. Megosztás előtt mindig ellenőrizd az exportált fájlt, és győződj meg róla, hogy rendelkezel a szükséges jogokkal vagy engedélyekkel.",
  "legalLicensesHeading": "Nyílt forráskódú licencek",
  "legalMediabunnyDesc": "MP4/MOV demux/mux a böngészőben (módosítatlan). MPL-2.0 licenc — forráskód:",
- "legalMediapipeDesc": "Helyi arcfelismerés és BlazeFace modell (Google LLC). Apache-2.0 licenc — forráskód:",
+ "legalMediapipeDesc": "Helyi arcfelismerés és BlazeFace / BlazePose modell (Google LLC). Apache-2.0 licenc — forráskód:",
  "legalOwnDesc": "A kód többi része, a hangfeldolgozás, a GIF-dekódoló és a vektorikonok az Anonify sajátjai. A videókódolás a böngésző natív WebCodecs-ét használja, az emojik a rendszerből jönnek.",
  "legalFullTextBtn": "Teljes licencszövegek (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Útmutató megjelenítése indításkor",
@@ -560,6 +560,8 @@ Object.assign(window.TAPA_I18N.DICT["hu"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["hu"], {"timeLeft":"Hátralévő idő","timeElapsed":"Eltelt idő"});
-Object.assign(window.TAPA_I18N.DICT["hu"], {"legalYunetDesc":"Helyi arcérzékelés lassú eszközökön (Shiqi Yu). MIT licenc — forráskód:","legalOnnxDesc":"A YuNetet a böngészőben futtató motor (Microsoft). MIT licenc — forráskód:"});
-Object.assign(window.TAPA_I18N.DICT["hu"], {"legalMediapipeDesc":"Helyi arcérzékelés és BlazeFace modell (Google LLC). Apache-2.0 licenc — forráskód:","legalPrivacyBodyLocal":"Minden videó-, hang-, képfeldolgozás és arcérzékelés kizárólag a böngésződben történik, és egyetlen fájl sem hagyja el az eszközödet. Nincsenek hirdetési vagy elemző sütik; a helyi tárhely a nyelvet, témát, beállításokat, mentett projekteket, egy automatikus rétegpiszkozatot (a fájl és a neve nélkül) és az offline fájlokat tárolja.","faceSwitchCpu":"Arcérzékelés átkapcsolása CPU-ra…","errFaceInit":"Nem sikerült elindítani az arcérzékelőt.","simpleNoFacesHint":"Még nincs észlelt arc. Keress újra vagy válts Haladó módra.","reviewOk":"Nem észleltünk fedetlen arcot. Az észlelés tévedhet: azért ellenőrizd az eredményt."});
+Object.assign(window.TAPA_I18N.DICT["hu"], {"legalYunetDesc":"Helyi arcérzékelés videókban (Shiqi Yu). MIT licenc — forráskód:","legalOnnxDesc":"A YuNetet a böngészőben futtató motor (Microsoft). MIT licenc — forráskód:"});
+Object.assign(window.TAPA_I18N.DICT["hu"], {"legalMediapipeDesc":"Helyi arcérzékelés és BlazeFace / BlazePose modell (Google LLC). Apache-2.0 licenc — forráskód:","legalPrivacyBodyLocal":"Minden videó-, hang-, képfeldolgozás és arcérzékelés kizárólag a böngésződben történik, és egyetlen fájl sem hagyja el az eszközödet. Nincsenek hirdetési vagy elemző sütik; a helyi tárhely a nyelvet, témát, beállításokat, mentett projekteket, egy automatikus rétegpiszkozatot (a fájl és a neve nélkül) és az offline fájlokat tárolja.","faceSwitchCpu":"Arcérzékelés átkapcsolása CPU-ra…","errFaceInit":"Nem sikerült elindítani az arcérzékelőt.","simpleNoFacesHint":"Még nincs észlelt arc. Keress újra vagy válts Haladó módra.","reviewOk":"Nem észleltünk fedetlen arcot. Az észlelés tévedhet: azért ellenőrizd az eredményt."});
 Object.assign(window.TAPA_I18N.DICT["hu"], {"resultReview":"Nézd át az egészet megosztás előtt: lehet, hogy egy arc kimaradt."});
+Object.assign(window.TAPA_I18N.DICT["hu"], {"simpleTapHintVideo":"Kimaradt egy arc? Állítsd meg a videót, és koppints rá."});
+Object.assign(window.TAPA_I18N.DICT["hu"], {"descargaAsk":"Az arcok megkereséséhez le kell tölteni az arckeresőt az eszközödre (~15–20 MB). Csak első alkalommal. Ha inkább nem szeretnéd, az arcokat koppintással is eltakarhatod."});

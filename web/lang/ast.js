@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ast"] = {
  "catSymbols": "Símbolos",
  "languageLabel": "Llingua",
  "privacyTitle": "Privacidá y mou avión",
- "privacyText": "Nada sal del to preséu. Cuando la páxina cargue, pues activar el modu avión y siguir escoyendo videus o semeyes, editando y esportando ensin conexón. El siguimientu automáticu de cares (~11–23 MB) y el codificador d’audiu opcional pa tapar voces (~2 MB) báxense llocalmente la primera vegada si fai falta.",
+ "privacyText": "Nada sal del to preséu. Cuando la páxina cargue, pues activar el modu avión y siguir escoyendo videus o semeyes, editando y esportando ensin conexón. El siguimientu automáticu de cares (~15–20 MB) y el codificador d’audiu opcional pa tapar voces (~2 MB) báxense llocalmente la primera vegada si fai falta.",
  "airplaneReadyBtn": "Preparar modu avión completu",
- "airplaneDownloading": "Descargando ficheros llocales (~11–25 MB)…",
+ "airplaneDownloading": "Descargando ficheros llocales (~15–22 MB)…",
  "airplaneReadyOk": "Los ficheros llocales (siguimientu de cares y codificador d’audiu si el navegador lu precisa) ya tán guardaos nel to preséu. Tienes toles funciones llistes en modu avión.",
  "airplaneOfflineErr": "Nun se pudo descargar (¿ensin conexón?). Conéutate una vegada pa preparalu.",
  "helpFlow": "<b>1.</b> Escueyi’l videu o semeya · <b>2.</b> Amiesta les capes que quieras · <b>3.</b> Axusta posición, tamañu o siguimientu · <b>4.</b> Exporta.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ast"] = {
  "resetRotation": "Restablecer rotación (0°)",
  "backToVideo": "Volver a la vista previa",
  "airplaneModalBody": "Tol procesu faise nel to móvil o ordenador, sin xubir nada a dengún servidor. Nun fai falta desconectase, pero si quies tar más sele, agora que la web yá cargó pues activar el modu avión enantes d’escoyer el videu o la semeya y trabayar igual ensin conexón.",
- "airplaneModalFaceNote": "Si amás quies toles funciones ensin conexón (siguir cares automáticamente y tapar voces en cualquier navegador), guarda enantes estos ficheros llocales (~11–25 MB) y depués activa el modu avión. Si namás tapes cares a mano o esportes ensin audiu, nun fai falta baxar nada.",
+ "airplaneModalFaceNote": "Si amás quies toles funciones ensin conexón (siguir cares automáticamente y tapar voces en cualquier navegador), guarda enantes estos ficheros llocales (~20–22 MB) y depués activa el modu avión. Si namás tapes cares a mano o esportes ensin audiu, nun fai falta baxar nada.",
  "dontShowAgain": "Nun volver amosar esti avisu",
  "airplaneGotIt": "Entendío",
  "tourBtnTitle": "Tutorial pasu a pasu",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["ast"] = {
  "legalTermsBody": "Esta ferramienta ufiértase «tal cual», sin garantíes de dengún tipu. Revisa siempre’l ficheru esportáu enantes de compartilu y asegúrate de tener los derechos o permisos necesarios sobre’l conteníu.",
  "legalLicensesHeading": "Llicencies de códigu abiertu",
  "legalMediabunnyDesc": "Demux/mux MP4 y MOV nel navegador (ensin camudar). Llicencia MPL-2.0 — códigu fonte:",
- "legalMediapipeDesc": "Deteición facial llocal y modelu BlazeFace (Google LLC). Llicencia Apache-2.0 — códigu fonte:",
+ "legalMediapipeDesc": "Deteición facial llocal y modelu BlazeFace / BlazePose (Google LLC). Llicencia Apache-2.0 — códigu fonte:",
  "legalOwnDesc": "El restu del códigu, el procesáu de voz, el decodificador GIF y los iconos vectoriales son propios d’Anonify. La codificación de vídeu usa WebCodecs nativu del navegador y los emojis vienen del sistema operativu.",
  "legalFullTextBtn": "Ver testos completos de llicencies (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Amosar tutorial al entamar",
@@ -603,5 +603,7 @@ Object.assign(window.TAPA_I18N.DICT["ast"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ast"], {"timeLeft":"Tiempu que queda","timeElapsed":"Tiempu pasáu"});
-Object.assign(window.TAPA_I18N.DICT["ast"], {"legalYunetDesc":"Deteición facial llocal en preseos lentos (Shiqi Yu). Llicencia MIT — códigu fonte:","legalOnnxDesc":"Motor qu'executa YuNet nel restolador (Microsoft). Llicencia MIT — códigu fonte:"});
+Object.assign(window.TAPA_I18N.DICT["ast"], {"legalYunetDesc":"Deteición facial llocal en videus (Shiqi Yu). Llicencia MIT — códigu fonte:","legalOnnxDesc":"Motor qu'executa YuNet nel restolador (Microsoft). Llicencia MIT — códigu fonte:"});
 Object.assign(window.TAPA_I18N.DICT["ast"], {"resultReview":"Revísalu enteru enantes de compartilu: pue que s'escapare dalguna cara."});
+Object.assign(window.TAPA_I18N.DICT["ast"], {"simpleTapHintVideo":"¿Falta una cara? Para'l videu y tócala."});
+Object.assign(window.TAPA_I18N.DICT["ast"], {"descargaAsk":"P'alcontrar les cares hai que baxar el buscador nel to preséu (~15–20 MB). Namás la primer vegada. Si nun quies facelo, pues tapar les cares tocándoles."});

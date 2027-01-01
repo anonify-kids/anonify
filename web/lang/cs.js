@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["cs"] = {
  "catSymbols": "Symboly",
  "languageLabel": "Jazyk",
  "privacyTitle": "Soukromí a režim letadlo",
- "privacyText": "Nic neopouští vaše zařízení. Po načtení stránky můžete zapnout režim letadlo a dál vybírat videa nebo fotky, upravovat a exportovat offline. Automatické sledování obličejů (~11–23 MB) a volitelný zvukový kodér pro maskování hlasů (~2 MB) se při prvním použití stáhnou lokálně.",
+ "privacyText": "Nic neopouští vaše zařízení. Po načtení stránky můžete zapnout režim letadlo a dál vybírat videa nebo fotky, upravovat a exportovat offline. Automatické sledování obličejů (~15–20 MB) a volitelný zvukový kodér pro maskování hlasů (~2 MB) se při prvním použití stáhnou lokálně.",
  "airplaneReadyBtn": "Připravit plný režim letadlo",
- "airplaneDownloading": "Stahování místních souborů (~11–25 MB)…",
+ "airplaneDownloading": "Stahování místních souborů (~15–22 MB)…",
  "airplaneReadyOk": "Místní soubory (sledování obličejů a kodér zvuku, pokud ho prohlížeč potřebuje) jsou uloženy v zařízení. Všechny funkce jsou připraveny v režimu letadlo.",
  "airplaneOfflineErr": "Stahování selhalo (jste offline?). Připojte se jednou.",
  "helpFlow": "<b>1.</b> Vyberte video nebo fotku · <b>2.</b> Přidejte vrstvy · <b>3.</b> Upravte polohu, velikost nebo sledování · <b>4.</b> Exportujte.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["cs"] = {
  "resetRotation": "Obnovit otočení (0°)",
  "backToVideo": "Zpět na náhled",
  "airplaneModalBody": "Veškeré zpracování probíhá ve vašem telefonu nebo počítači bez nahrávání na jakýkoli server. Nemusíte se odpojovat, ale pro větší klid můžete po načtení stránky zapnout režim letadlo dříve, než vyberete video nebo fotku, a pracovat offline.",
- "airplaneModalFaceNote": "Chcete-li všechny funkce offline (sledování obličejů i zakrytí hlasů v každém prohlížeči), uložte si nejprve tyto místní soubory (~11–25 MB) a pak zapněte režim letadlo. Jinak není třeba nic stahovat.",
+ "airplaneModalFaceNote": "Chcete-li všechny funkce offline (sledování obličejů i zakrytí hlasů v každém prohlížeči), uložte si nejprve tyto místní soubory (~20–22 MB) a pak zapněte režim letadlo. Jinak není třeba nic stahovat.",
  "dontShowAgain": "Příště nezobrazovat",
  "airplaneGotIt": "Rozumím",
  "tourBtnTitle": "Návod krok za krokem",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["cs"] = {
  "legalTermsBody": "Tento nástroj je poskytován „tak, jak je“, bez jakýchkoli záruk. Exportovaný soubor před sdílením vždy zkontrolujte a ujistěte se, že k obsahu máte potřebná práva nebo povolení.",
  "legalLicensesHeading": "Open-source licence",
  "legalMediabunnyDesc": "MP4/MOV demux/mux v prohlížeči (neupraveno). Licence MPL-2.0 — zdrojový kód:",
- "legalMediapipeDesc": "Lokální detekce tváří a model BlazeFace (Google LLC). Licence Apache-2.0 — zdrojový kód:",
+ "legalMediapipeDesc": "Lokální detekce tváří a model BlazeFace / BlazePose (Google LLC). Licence Apache-2.0 — zdrojový kód:",
  "legalOwnDesc": "Ostatní kód, zpracování hlasu, dekodér GIF a vektorové ikony jsou vlastní Anonify. Kódování videa využívá nativní WebCodecs prohlížeče a emodži pocházejí ze systému.",
  "legalFullTextBtn": "Zobrazit plné texty licencí (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Zobrazovat návod při spuštění",
@@ -569,5 +569,7 @@ Object.assign(window.TAPA_I18N.DICT["cs"], {
 Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleHideAll":"Zakrýt vše"});
 
 Object.assign(window.TAPA_I18N.DICT["cs"], {"timeLeft":"Zbývající čas","timeElapsed":"Uplynulý čas"});
-Object.assign(window.TAPA_I18N.DICT["cs"], {"legalYunetDesc":"Místní detekce obličejů na pomalých zařízeních (Shiqi Yu). Licence MIT — zdrojový kód:","legalOnnxDesc":"Běhové prostředí, které spouští YuNet v prohlížeči (Microsoft). Licence MIT — zdrojový kód:"});
+Object.assign(window.TAPA_I18N.DICT["cs"], {"legalYunetDesc":"Místní detekce obličejů ve videích (Shiqi Yu). Licence MIT — zdrojový kód:","legalOnnxDesc":"Běhové prostředí, které spouští YuNet v prohlížeči (Microsoft). Licence MIT — zdrojový kód:"});
 Object.assign(window.TAPA_I18N.DICT["cs"], {"resultReview":"Před sdílením vše zkontrolujte: některý obličej mohl uniknout."});
+Object.assign(window.TAPA_I18N.DICT["cs"], {"simpleTapHintVideo":"Chybí některý obličej? Pozastavte video a klepněte na něj."});
+Object.assign(window.TAPA_I18N.DICT["cs"], {"descargaAsk":"K nalezení obličejů je třeba stáhnout detektor do vašeho zařízení (~15–20 MB). Jen poprvé. Pokud nechcete, můžete obličeje zakrýt klepnutím na ně."});

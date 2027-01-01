@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["pl"] = {
  "catSymbols": "Symbole",
  "languageLabel": "Język",
  "privacyTitle": "Prywatność i tryb samolotowy",
- "privacyText": "Nic nie opuszcza Twojego urządzenia. Po załadowaniu strony możesz włączyć tryb samolotowy i nadal wybierać filmy lub zdjęcia, edytować oraz eksportować offline. Automatyczne śledzenie twarzy (~11–23 MB) i opcjonalny koder audio do maskowania głosów (~2 MB) pobierają się lokalnie przy pierwszym użyciu, jeśli są potrzebne.",
+ "privacyText": "Nic nie opuszcza Twojego urządzenia. Po załadowaniu strony możesz włączyć tryb samolotowy i nadal wybierać filmy lub zdjęcia, edytować oraz eksportować offline. Automatyczne śledzenie twarzy (~15–20 MB) i opcjonalny koder audio do maskowania głosów (~2 MB) pobierają się lokalnie przy pierwszym użyciu, jeśli są potrzebne.",
  "airplaneReadyBtn": "Przygotuj pełny tryb samolotowy",
- "airplaneDownloading": "Pobieranie lokalnych plików (~11–25 MB)…",
+ "airplaneDownloading": "Pobieranie lokalnych plików (~15–22 MB)…",
  "airplaneReadyOk": "Lokalne pliki (śledzenie twarzy i koder audio, jeśli przeglądarka go wymaga) są zapisane na urządzeniu. Wszystkie funkcje są gotowe w trybie samolotowym.",
  "airplaneOfflineErr": "Nie udało się pobrać (brak sieci?). Połącz się raz.",
  "helpFlow": "<b>1.</b> Wybierz film lub zdjęcie · <b>2.</b> Dodaj warstwy · <b>3.</b> Dostosuj położenie, rozmiar lub śledzenie · <b>4.</b> Eksportuj.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["pl"] = {
  "resetRotation": "Resetuj obrót (0°)",
  "backToVideo": "Wróć do podglądu",
  "airplaneModalBody": "Całe przetwarzanie odbywa się na telefonie lub komputerze bez wysyłania czegokolwiek na serwer. Nie musisz rozłączać sieci, ale dla większego spokoju możesz teraz włączyć tryb samolotowy przed wyborem filmu lub zdjęcia i pracować offline.",
- "airplaneModalFaceNote": "Aby mieć wszystkie funkcje offline (śledzenie twarzy i ukrywanie głosów w każdej przeglądarce), zapisz najpierw te lokalne pliki (~11–25 MB) i włącz tryb samolotowy. Do ręcznego zakrywania lub eksportu bez dźwięku nie trzeba nic pobierać.",
+ "airplaneModalFaceNote": "Aby mieć wszystkie funkcje offline (śledzenie twarzy i ukrywanie głosów w każdej przeglądarce), zapisz najpierw te lokalne pliki (~20–22 MB) i włącz tryb samolotowy. Do ręcznego zakrywania lub eksportu bez dźwięku nie trzeba nic pobierać.",
  "dontShowAgain": "Nie pokazuj ponownie tego komunikatu",
  "airplaneGotIt": "Rozumiem",
  "tourBtnTitle": "Samouczek krok po kroku",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["pl"] = {
  "legalTermsBody": "To narzędzie jest udostępniane „tak jak jest”, bez żadnych gwarancji. Przed udostępnieniem zawsze sprawdź wyeksportowany plik i upewnij się, że masz odpowiednie prawa lub zgody.",
  "legalLicensesHeading": "Licencje open source",
  "legalMediabunnyDesc": "Demux/mux MP4 i MOV w przeglądarce (bez zmian). Licencja MPL-2.0 — kod źródłowy:",
- "legalMediapipeDesc": "Lokalne wykrywanie twarzy i model BlazeFace (Google LLC). Licencja Apache-2.0 — kod źródłowy:",
+ "legalMediapipeDesc": "Lokalne wykrywanie twarzy i model BlazeFace / BlazePose (Google LLC). Licencja Apache-2.0 — kod źródłowy:",
  "legalOwnDesc": "Pozostały kod, przetwarzanie głosu, dekoder GIF i ikony wektorowe należą do Anonify. Kodowanie wideo używa natywnego WebCodecs przeglądarki, a emoji pochodzą z systemu.",
  "legalFullTextBtn": "Zobacz pełne teksty licencji (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Pokaż samouczek przy starcie",
@@ -566,5 +566,7 @@ Object.assign(window.TAPA_I18N.DICT["pl"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["pl"], {"timeLeft":"Pozostało","timeElapsed":"Upłynęło"});
-Object.assign(window.TAPA_I18N.DICT["pl"], {"legalYunetDesc":"Lokalne wykrywanie twarzy na wolnych urządzeniach (Shiqi Yu). Licencja MIT — kod źródłowy:","legalOnnxDesc":"Silnik uruchamiający YuNet w przeglądarce (Microsoft). Licencja MIT — kod źródłowy:"});
+Object.assign(window.TAPA_I18N.DICT["pl"], {"legalYunetDesc":"Lokalne wykrywanie twarzy w filmach (Shiqi Yu). Licencja MIT — kod źródłowy:","legalOnnxDesc":"Silnik uruchamiający YuNet w przeglądarce (Microsoft). Licencja MIT — kod źródłowy:"});
 Object.assign(window.TAPA_I18N.DICT["pl"], {"resultReview":"Sprawdź całość przed udostępnieniem: jakaś twarz mogła zostać pominięta."});
+Object.assign(window.TAPA_I18N.DICT["pl"], {"simpleTapHintVideo":"Brakuje twarzy? Zatrzymaj film i dotknij jej."});
+Object.assign(window.TAPA_I18N.DICT["pl"], {"descargaAsk":"Aby znaleźć twarze, trzeba pobrać wykrywacz na Twoje urządzenie (~15–20 MB). Tylko za pierwszym razem. Jeśli wolisz tego nie robić, możesz zakrywać twarze, dotykając ich."});

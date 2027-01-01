@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["id"] = {
  "catSymbols": "Simbol",
  "languageLabel": "Bahasa",
  "privacyTitle": "Privasi & mode pesawat",
- "privacyText": "Tidak ada yang keluar dari perangkat Anda. Setelah halaman dimuat, aktifkan mode pesawat dan tetap bisa memilih video atau foto, mengedit, dan mengekspor secara offline. Pelacakan wajah otomatis (~11–23 MB) dan encoder audio opsional untuk menyamarkan suara (~2 MB) diunduh secara lokal saat pertama kali diperlukan.",
+ "privacyText": "Tidak ada yang keluar dari perangkat Anda. Setelah halaman dimuat, aktifkan mode pesawat dan tetap bisa memilih video atau foto, mengedit, dan mengekspor secara offline. Pelacakan wajah otomatis (~15–20 MB) dan encoder audio opsional untuk menyamarkan suara (~2 MB) diunduh secara lokal saat pertama kali diperlukan.",
  "airplaneReadyBtn": "Siapkan mode pesawat lengkap",
- "airplaneDownloading": "Mengunduh file lokal (~11–25 MB)…",
+ "airplaneDownloading": "Mengunduh file lokal (~15–22 MB)…",
  "airplaneReadyOk": "File lokal (pelacakan wajah dan encoder audio jika browser memerlukannya) sudah tersimpan di perangkat. Semua fitur siap dalam mode pesawat.",
  "airplaneOfflineErr": "Gagal mengunduh (offline?). Hubungkan internet sekali.",
  "helpFlow": "<b>1.</b> Pilih video atau foto · <b>2.</b> Tambahkan lapisan · <b>3.</b> Atur posisi, ukuran, atau pelacakan · <b>4.</b> Ekspor.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["id"] = {
  "resetRotation": "Reset rotasi (0°)",
  "backToVideo": "Kembali ke pratinjau",
  "airplaneModalBody": "Semua proses berlangsung di ponsel atau komputer Anda tanpa mengunggah apa pun ke server. Anda tidak perlu offline, tetapi agar lebih tenang, setelah halaman dimuat Anda bisa mengaktifkan mode pesawat sebelum memilih video atau foto dan tetap bekerja tanpa koneksi.",
- "airplaneModalFaceNote": "Jika ingin semua fitur offline (pelacakan wajah otomatis dan menutup suara di browser mana pun), simpan file lokal ini (~11–25 MB) lalu aktifkan mode pesawat. Untuk edit manual atau ekspor tanpa audio, tidak perlu unduhan tambahan.",
+ "airplaneModalFaceNote": "Jika ingin semua fitur offline (pelacakan wajah otomatis dan menutup suara di browser mana pun), simpan file lokal ini (~20–22 MB) lalu aktifkan mode pesawat. Untuk edit manual atau ekspor tanpa audio, tidak perlu unduhan tambahan.",
  "dontShowAgain": "Jangan tampilkan lagi",
  "airplaneGotIt": "Mengerti",
  "tourBtnTitle": "Panduan langkah demi langkah",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["id"] = {
  "legalTermsBody": "Alat ini disediakan “sebagaimana adanya” tanpa jaminan apa pun. Selalu periksa file hasil ekspor sebelum dibagikan dan pastikan Anda memiliki hak atau izin yang diperlukan atas konten tersebut.",
  "legalLicensesHeading": "Lisensi sumber terbuka",
  "legalMediabunnyDesc": "MP4/MOV demux/mux di browser (tidak diubah). Lisensi MPL-2.0 — kode sumber:",
- "legalMediapipeDesc": "Deteksi wajah lokal & BlazeFace (Google LLC). Lisensi Apache-2.0 — kode sumber:",
+ "legalMediapipeDesc": "Deteksi wajah lokal & BlazeFace / BlazePose (Google LLC). Lisensi Apache-2.0 — kode sumber:",
  "legalOwnDesc": "Sisa kode, pemrosesan suara, dekoder GIF, dan ikon vektor adalah milik Anonify. Pengkodean video memakai WebCodecs bawaan browser dan emoji berasal dari sistem operasi.",
  "legalFullTextBtn": "Lihat teks lisensi lengkap (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Tampilkan panduan saat mulai",
@@ -558,5 +558,7 @@ Object.assign(window.TAPA_I18N.DICT["id"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["id"], {"timeLeft":"Sisa waktu","timeElapsed":"Waktu berjalan"});
-Object.assign(window.TAPA_I18N.DICT["id"], {"legalYunetDesc":"Deteksi wajah lokal di perangkat lambat (Shiqi Yu). Lisensi MIT — kode sumber:","legalOnnxDesc":"Mesin yang menjalankan YuNet di browser (Microsoft). Lisensi MIT — kode sumber:"});
+Object.assign(window.TAPA_I18N.DICT["id"], {"legalYunetDesc":"Deteksi wajah lokal dalam video (Shiqi Yu). Lisensi MIT — kode sumber:","legalOnnxDesc":"Mesin yang menjalankan YuNet di browser (Microsoft). Lisensi MIT — kode sumber:"});
 Object.assign(window.TAPA_I18N.DICT["id"], {"resultReview":"Periksa semuanya sebelum membagikannya: mungkin ada wajah yang terlewat."});
+Object.assign(window.TAPA_I18N.DICT["id"], {"simpleTapHintVideo":"Ada wajah yang terlewat? Jeda video lalu ketuk wajahnya."});
+Object.assign(window.TAPA_I18N.DICT["id"], {"descargaAsk":"Untuk menemukan wajah, pendeteksi perlu diunduh ke perangkat Anda (~15–20 MB). Hanya pertama kali. Jika tidak mau, Anda bisa menutup wajah dengan mengetuknya."});

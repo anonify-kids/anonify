@@ -3,7 +3,7 @@
  * Anonify — faces.worker.js
  * Detección y verificación de caras en segundo plano (worker clásico con import() dinámico de ES module).
  */
-const WORKER_VER = '1.48';
+const WORKER_VER = '1.50';
 let vision = null;
 let fileset = null;
 let dets = { far: null, near: null };
@@ -17,12 +17,43 @@ function clamp(v, a, b) {
 }
 
 function closeAll() {
+  if (postura) {
+    try { postura.close(); } catch (e) {}
+    postura = null;
+  }
   ['far', 'near'].forEach((k) => {
     if (dets[k]) {
       try { dets[k].close(); } catch (e) {}
       dets[k] = null;
     }
   });
+}
+
+// Cabezas por la postura del cuerpo, para cuando la cara no se ve. Se carga la primera vez que hace falta
+let postura = null;
+async function buscaCabezas(bmp, url) {
+  if (!postura) {
+    postura = await vision.PoseLandmarker.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath: url, delegate: 'CPU' },
+      runningMode: 'IMAGE',
+      numPoses: 3,
+      minPoseDetectionConfidence: 0.3,
+      minPosePresenceConfidence: 0.3
+    });
+  }
+  const W = bmp.width, H = bmp.height, res = postura.detect(bmp), out = [];
+  const lista = ((res && res.landmarks) || []).map((L) => {
+    const entre = (a, b) => Math.hypot((L[a].x - L[b].x) * W, (L[a].y - L[b].y) * H);
+    // Los once primeros puntos son la nariz, los ojos, las orejas y la boca
+    const media = (q) => L.slice(0, 11).reduce((s, p) => s + p[q], 0) / 11;
+    return { x: clamp(media('x'), 0, 1), y: clamp(media('y'), 0, 1), r: Math.max(entre(7, 8), entre(0, 7), entre(0, 8), entre(11, 12) * 0.45) / W };
+  });
+  if (res && typeof res.close === 'function') res.close();
+  // A veces sale la misma cabeza varias veces: se queda la más grande
+  lista.sort((a, b) => b.r - a.r).forEach((h) => {
+    if (!out.some((g) => Math.hypot(g.x - h.x, ((g.y - h.y) * H) / W) < Math.max(g.r, h.r))) out.push(h);
+  });
+  return out;
 }
 
 let veces = 0;
@@ -215,6 +246,14 @@ self.onmessage = async (e) => {
         self.postMessage({ type: 'verified', id: m.id, hits: hits, sum: sum, n: n, ms: performance.now() - t0 });
       } finally {
         shots.forEach((bmp) => { if (bmp && typeof bmp.close === 'function') bmp.close(); });
+      }
+    } else if (m.type === 'cabezas') {
+      const t0 = performance.now();
+      try {
+        const cabezas = await buscaCabezas(m.bmp, m.url);
+        self.postMessage({ type: 'cabezas', id: m.id, cabezas: cabezas, ms: performance.now() - t0 });
+      } finally {
+        if (m.bmp && typeof m.bmp.close === 'function') m.bmp.close();
       }
     } else if (m.type === 'close') {
       closeAll();

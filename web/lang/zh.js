@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["zh"] = {
  "catSymbols": "符号",
  "languageLabel": "语言",
  "privacyTitle": "隐私与飞行模式",
- "privacyText": "任何数据都不会离开你的设备。页面加载完成后即可开启飞行模式，继续离线选择视频或照片、编辑和导出。自动人脸追踪（约 11–23 MB）和用于遮盖人声的可选音频编码器（约 2 MB）会在首次需要时下载到本地。",
+ "privacyText": "任何数据都不会离开你的设备。页面加载完成后即可开启飞行模式，继续离线选择视频或照片、编辑和导出。自动人脸追踪（约 15–20 MB）和用于遮盖人声的可选音频编码器（约 2 MB）会在首次需要时下载到本地。",
  "airplaneReadyBtn": "准备完整飞行模式",
- "airplaneDownloading": "正在下载本地文件（约 11–25 MB）…",
+ "airplaneDownloading": "正在下载本地文件（约 15–22 MB）…",
  "airplaneReadyOk": "本地文件（人脸跟踪，以及浏览器需要时的音频编码器）已保存到你的设备。全部功能已可在飞行模式下使用。",
  "airplaneOfflineErr": "下载失败（当前离线？）。请先联网一次完成准备。",
  "helpFlow": "<b>1.</b> 选择视频或照片 · <b>2.</b> 添加所需图层 · <b>3.</b> 调整位置、大小或追踪 · <b>4.</b> 导出。",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["zh"] = {
  "resetRotation": "重置旋转 (0°)",
  "backToVideo": "返回预览",
  "airplaneModalBody": "所有处理都在你的手机或电脑上完成，不会上传到任何服务器。你无需断网，但如果想更安心，页面加载完成后现在即可开启飞行模式，再选择视频或照片离线处理。",
- "airplaneModalFaceNote": "如需离线使用全部功能（在任意浏览器中自动跟踪人脸并遮盖语音），请先保存这些本地文件（约 11–25 MB），再开启飞行模式。手动编辑或无声导出无需额外下载。",
+ "airplaneModalFaceNote": "如需离线使用全部功能（在任意浏览器中自动跟踪人脸并遮盖语音），请先保存这些本地文件（约 20–22 MB），再开启飞行模式。手动编辑或无声导出无需额外下载。",
  "dontShowAgain": "不再显示此提示",
  "airplaneGotIt": "知道了",
  "tourBtnTitle": "分步教程",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["zh"] = {
  "legalTermsBody": "本工具按“原样”提供，不附带任何担保。分享前请务必检查导出的文件，并确保你拥有内容所需的权利或授权。",
  "legalLicensesHeading": "开源许可",
  "legalMediabunnyDesc": "浏览器端 MP4/MOV 解封装与封装（未修改）。MPL-2.0 许可 — 源码：",
- "legalMediapipeDesc": "本地人脸检测与 BlazeFace 模型（Google LLC）。Apache-2.0 许可 — 源码：",
+ "legalMediapipeDesc": "本地人脸检测与 BlazeFace / BlazePose 模型（Google LLC）。Apache-2.0 许可 — 源码：",
  "legalOwnDesc": "其余代码、语音处理、GIF 解码器和矢量图标归 Anonify 所有。视频编码使用浏览器原生 WebCodecs，表情符号来自操作系统。",
  "legalFullTextBtn": "查看完整许可文本 (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "启动时显示教程",
@@ -564,5 +564,7 @@ Object.assign(window.TAPA_I18N.DICT["zh"], {
 Object.assign(window.TAPA_I18N.DICT["zh"], {"projNote":"所有内容（包括图片和 GIF）都保存在浏览器或本地 .json 文件中。视频或照片不包含在项目中，也绝不会上传。"});
 
 Object.assign(window.TAPA_I18N.DICT["zh"], {"timeLeft":"剩余时间","timeElapsed":"已用时间"});
-Object.assign(window.TAPA_I18N.DICT["zh"], {"legalYunetDesc":"在较慢设备上进行本地人脸检测（Shiqi Yu）。MIT 许可 — 源码：","legalOnnxDesc":"在浏览器中运行 YuNet 的引擎（Microsoft）。MIT 许可 — 源码："});
+Object.assign(window.TAPA_I18N.DICT["zh"], {"legalYunetDesc":"在视频中进行本地人脸检测（Shiqi Yu）。MIT 许可 — 源码：","legalOnnxDesc":"在浏览器中运行 YuNet 的引擎（Microsoft）。MIT 许可 — 源码："});
 Object.assign(window.TAPA_I18N.DICT["zh"], {"resultReview":"分享前请完整检查一遍：可能有漏掉的人脸。"});
+Object.assign(window.TAPA_I18N.DICT["zh"], {"simpleTapHintVideo":"有漏掉的人脸吗？暂停视频后点一下那张脸。"});
+Object.assign(window.TAPA_I18N.DICT["zh"], {"descargaAsk":"要查找人脸，需要将检测器下载到你的设备（约 15–20 MB）。仅第一次需要。如果不想下载，也可以点按人脸来遮盖。"});

@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["eu"] = {
  "catSymbols": "Sinboloak",
  "languageLabel": "Hizkuntza",
  "privacyTitle": "Pribatutasuna eta hegaldi modua",
- "privacyText": "Ezer ez da zure gailutik ateratzen. Orria kargatutakoan, hegazkin modua aktibatu eta bideoak edo argazkiak aukeratzen, editatzen eta esportatzen jarrai dezakezu konexiorik gabe. Aurpegien jarraipen automatikoa (~11–23 MB) eta ahotsak estaltzeko aukerako audio-kodetzailea (~2 MB) lokalean deskargatzen dira lehen aldian behar badira.",
+ "privacyText": "Ezer ez da zure gailutik ateratzen. Orria kargatutakoan, hegazkin modua aktibatu eta bideoak edo argazkiak aukeratzen, editatzen eta esportatzen jarrai dezakezu konexiorik gabe. Aurpegien jarraipen automatikoa (~15–20 MB) eta ahotsak estaltzeko aukerako audio-kodetzailea (~2 MB) lokalean deskargatzen dira lehen aldian behar badira.",
  "airplaneReadyBtn": "Prestatu hegazkin modu osoa",
- "airplaneDownloading": "Fitxategi lokalak deskargatzen (~11–25 MB)…",
+ "airplaneDownloading": "Fitxategi lokalak deskargatzen (~15–22 MB)…",
  "airplaneReadyOk": "Fitxategi lokalak (aurpegien jarraipena eta audio-kodetzailea nabigatzaileak behar badu) zure gailuan gordeta daude. Funtzio guztiak prest dituzu hegazkin moduan.",
  "airplaneOfflineErr": "Ezin izan da deskargatu (konexiorik gabe?). Konektatu behin prestatzeko.",
  "helpFlow": "<b>1.</b> Aukeratu bideoa edo argazkia · <b>2.</b> Gehitu nahi dituzun geruzak · <b>3.</b> Doitu kokapena, tamaina edo jarraipena · <b>4.</b> Esportatu.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["eu"] = {
  "resetRotation": "Berrezarri biraketa (0°)",
  "backToVideo": "Itzuli aurrebistara",
  "airplaneModalBody": "Prozesamendu guztia zure mugikorrean edo ordenagailuan egiten da, ezer inongo zerbitzaritara igo gabe. Ez da deskonektatu behar, baina lasaiago egoteko, orria kargatu ondoren hegazkin modua aktiba dezakezu bideoa edo argazkia aukeratu aurretik eta konexiorik gabe lan egin.",
- "airplaneModalFaceNote": "Gainera funtzio guztiak konexiorik gabe nahi badituzu (aurpegiak automatikoki jarraitzea eta ahotsak edozein nabigatzailetan estaltzea), gorde aurretik fitxategi lokal hauek (~11–25 MB) eta aktibatu hegazkin modua. Eskuz bakarrik estaliko baduzu edo audiorik gabe esportatu, ez da ezer jaitsi behar.",
+ "airplaneModalFaceNote": "Gainera funtzio guztiak konexiorik gabe nahi badituzu (aurpegiak automatikoki jarraitzea eta ahotsak edozein nabigatzailetan estaltzea), gorde aurretik fitxategi lokal hauek (~20–22 MB) eta aktibatu hegazkin modua. Eskuz bakarrik estaliko baduzu edo audiorik gabe esportatu, ez da ezer jaitsi behar.",
  "dontShowAgain": "Ez erakutsi berriro ohar hau",
  "airplaneGotIt": "Ulertuta",
  "tourBtnTitle": "Urratsez urratseko tutoriala",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["eu"] = {
  "legalTermsBody": "Tresna hau «dagoen bezala» eskaintzen da, inolako bermerik gabe. Berrikusi beti esportatutako fitxategia partekatu aurretik eta ziurtatu edukiaren gaineko eskubide edo baimen beharrezkoak dituzula.",
  "legalLicensesHeading": "Kode irekiko lizentziak",
  "legalMediabunnyDesc": "MP4 eta MOV demux/mux nabigatzailean (aldatu gabe). MPL-2.0 lizentzia — iturburu-kodea:",
- "legalMediapipeDesc": "Tokiko aurpegi-detekzioa eta BlazeFace eredua (Google LLC). Apache-2.0 lizentzia — iturburu-kodea:",
+ "legalMediapipeDesc": "Tokiko aurpegi-detekzioa eta BlazeFace / BlazePose eredua (Google LLC). Apache-2.0 lizentzia — iturburu-kodea:",
  "legalOwnDesc": "Gainerako kodea, ahots-prozesatzea, GIF deskodetzailea eta ikono bektorialak Anonifyrenak dira. Bideo-kodetzeak nabigatzailearen WebCodecs natiboa darabil eta emojiak sistema eragiletik datoz.",
  "legalFullTextBtn": "Ikusi lizentzien testu osoak (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Erakutsi tutoriala hastean",
@@ -568,5 +568,7 @@ Object.assign(window.TAPA_I18N.DICT["eu"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["eu"], {"timeLeft":"Geratzen den denbora","timeElapsed":"Igarotako denbora"});
-Object.assign(window.TAPA_I18N.DICT["eu"], {"legalYunetDesc":"Aurpegien detekzio lokala gailu moteletan (Shiqi Yu). MIT lizentzia — iturburu-kodea:","legalOnnxDesc":"YuNet nabigatzailean exekutatzen duen motorra (Microsoft). MIT lizentzia — iturburu-kodea:"});
+Object.assign(window.TAPA_I18N.DICT["eu"], {"legalYunetDesc":"Aurpegien detekzio lokala bideoetan (Shiqi Yu). MIT lizentzia — iturburu-kodea:","legalOnnxDesc":"YuNet nabigatzailean exekutatzen duen motorra (Microsoft). MIT lizentzia — iturburu-kodea:"});
 Object.assign(window.TAPA_I18N.DICT["eu"], {"resultReview":"Berrikusi osorik partekatu aurretik: baliteke aurpegiren batek ihes egin izana."});
+Object.assign(window.TAPA_I18N.DICT["eu"], {"simpleTapHintVideo":"Aurpegiren bat falta da? Pausatu bideoa eta ukitu."});
+Object.assign(window.TAPA_I18N.DICT["eu"], {"descargaAsk":"Aurpegiak aurkitzeko, bilatzailea zure gailura deskargatu behar da (~15–20 MB). Lehen aldian bakarrik. Nahiago ez baduzu, aurpegiak ukituta estal ditzakezu."});

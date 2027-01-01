@@ -1,5 +1,5 @@
 /* Copyright 2026 Adolfo Mallenco. PolyForm Strict 1.0.0, ver LICENSE. */
-const CACHE_NAME = 'anonify-local-v1.48';
+const CACHE_NAME = 'anonify-local-v1.50';
 const ROOT_PATH = new URL('./', self.location.href).pathname;
 const ML_CACHE_NAME = 'anonify-ml-v1';
 const ASSETS = [
@@ -162,6 +162,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => (k.startsWith('anonify-') || k.startsWith('tapacaras-')) && k !== CACHE_NAME && k !== ML_CACHE_NAME).map((k) => caches.delete(k)));
+    // El motor antiguo de YuNet ocupaba 12 MB: se borra del aparato
+    const ml = await caches.open(ML_CACHE_NAME);
+    await Promise.all((await ml.keys()).filter((r) => r.url.includes('/mediapipe/yunet/')).map((r) => ml.delete(r)));
     await self.clients.claim();
   })());
 });

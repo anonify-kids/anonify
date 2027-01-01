@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ja"] = {
  "catSymbols": "記号",
  "languageLabel": "言語",
  "privacyTitle": "プライバシーと機内モード",
- "privacyText": "デバイスからデータが出ることは一切ありません。読み込み完了後は機内モードにして、オフラインで動画や写真の選択・編集・書き出しができます。自動顔追跡（約11 MB）と音声マスク用の任意オーディオエンコーダー（約2 MB）は必要時に初回のみローカルへ保存されます。",
+ "privacyText": "デバイスからデータが出ることは一切ありません。読み込み完了後は機内モードにして、オフラインで動画や写真の選択・編集・書き出しができます。自動顔追跡（約15–20 MB）と音声マスク用の任意オーディオエンコーダー（約2 MB）は必要時に初回のみローカルへ保存されます。",
  "airplaneReadyBtn": "完全な機内モードを準備",
- "airplaneDownloading": "ローカルファイルをダウンロード中（約11〜13 MB）…",
+ "airplaneDownloading": "ローカルファイルをダウンロード中（約15–22 MB）…",
  "airplaneReadyOk": "ローカルファイル（顔追跡、およびブラウザーに必要な場合は音声エンコーダー）が端末に保存されました。機内モードですべての機能が利用できます。",
  "airplaneOfflineErr": "取得できませんでした（オフライン？）。一度接続してください。",
  "helpFlow": "<b>1.</b> 動画または写真を選択 · <b>2.</b> レイヤーを追加 · <b>3.</b> 位置・サイズ・追跡を調整 · <b>4.</b> 書き出し",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ja"] = {
  "resetRotation": "回転をリセット (0°)",
  "backToVideo": "プレビューに戻る",
  "airplaneModalBody": "すべての処理はサーバーへ送信せず、お使いのスマホやパソコン内で完結します。オフラインにする必要はありませんが、安心したい場合は読み込み完了後の今、動画や写真を選ぶ前に機内モードをオンにしてそのまま作業できます。",
- "airplaneModalFaceNote": "すべての機能をオフラインで使うには（どのブラウザーでも顔追跡と声隠し）、機内モード前にこのローカルファイル（約11〜13 MB）を保存してください。手動編集や無音書き出しなら追加ダウンロードは不要です。",
+ "airplaneModalFaceNote": "すべての機能をオフラインで使うには（どのブラウザーでも顔追跡と声隠し）、機内モード前にこのローカルファイル（約20–22 MB）を保存してください。手動編集や無音書き出しなら追加ダウンロードは不要です。",
  "dontShowAgain": "次回からこの案内を表示しない",
  "airplaneGotIt": "了解",
  "tourBtnTitle": "ステップガイド",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["ja"] = {
  "legalTermsBody": "本ツールはいかなる保証もなく「現状有姿」で提供されます。共有前に必ず書き出したファイルを確認し、コンテンツに必要な権利や許可があることを確かめてください。",
  "legalLicensesHeading": "オープンソースライセンス",
  "legalMediabunnyDesc": "ブラウザ向け MP4/MOV デマックス・マックス（未改変）。MPL-2.0 — ソース：",
- "legalMediapipeDesc": "ローカル顔検出と BlazeFace モデル（Google LLC）。Apache-2.0 — ソース：",
+ "legalMediapipeDesc": "ローカル顔検出と BlazeFace / BlazePose モデル（Google LLC）。Apache-2.0 — ソース：",
  "legalOwnDesc": "残りのコード、音声処理、GIFデコーダー、ベクターアイコンは Anonify 独自のものです。動画エンコードはブラウザー標準の WebCodecs を使用し、絵文字は OS 由来のものです。",
  "legalFullTextBtn": "ライセンス全文を見る (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "起動時にガイドを表示",
@@ -563,6 +563,8 @@ Object.assign(window.TAPA_I18N.DICT["ja"], {
 Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleFaceHidden":"隠し済み"});
 
 Object.assign(window.TAPA_I18N.DICT["ja"], {"timeLeft":"残り時間","timeElapsed":"経過時間"});
-Object.assign(window.TAPA_I18N.DICT["ja"], {"legalYunetDesc":"低速な端末でのローカル顔検出（Shiqi Yu）。MIT — ソース：","legalOnnxDesc":"ブラウザーで YuNet を実行するエンジン（Microsoft）。MIT — ソース："});
-Object.assign(window.TAPA_I18N.DICT["ja"], {"privacyText":"デバイスからデータが出ることは一切ありません。読み込み完了後は機内モードにして、オフラインで動画や写真の選択・編集・書き出しができます。自動顔追跡（約11〜23 MB）と音声マスク用の任意オーディオエンコーダー（約2 MB）は必要時に初回のみローカルへ保存されます。","airplaneDownloading":"ローカルファイルをダウンロード中（約11〜25 MB）…","airplaneModalFaceNote":"すべての機能をオフラインで使うには（どのブラウザーでも顔追跡と声隠し）、機内モード前にこのローカルファイル（約11〜25 MB）を保存してください。手動編集や無音書き出しなら追加ダウンロードは不要です。"});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"legalYunetDesc":"動画でのローカル顔検出（Shiqi Yu）。MIT — ソース：","legalOnnxDesc":"ブラウザーで YuNet を実行するエンジン（Microsoft）。MIT — ソース："});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"privacyText":"デバイスからデータが出ることは一切ありません。読み込み完了後は機内モードにして、オフラインで動画や写真の選択・編集・書き出しができます。自動顔追跡（約15–20 MB）と音声マスク用の任意オーディオエンコーダー（約2 MB）は必要時に初回のみローカルへ保存されます。","airplaneDownloading":"ローカルファイルをダウンロード中（約15–22 MB）…","airplaneModalFaceNote":"すべての機能をオフラインで使うには（どのブラウザーでも顔追跡と声隠し）、機内モード前にこのローカルファイル（約20–22 MB）を保存してください。手動編集や無音書き出しなら追加ダウンロードは不要です。"});
 Object.assign(window.TAPA_I18N.DICT["ja"], {"resultReview":"共有する前に全体を確認してください。見落とした顔があるかもしれません。"});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"simpleTapHintVideo":"見落とした顔がありますか？動画を一時停止して、その顔をタップしてください。"});
+Object.assign(window.TAPA_I18N.DICT["ja"], {"descargaAsk":"顔を見つけるには、検出用データを端末にダウンロードする必要があります（約15–20 MB）。初回だけです。ダウンロードしない場合は、顔をタップして隠せます。"});

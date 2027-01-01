@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.48';
+  var LANG_VER = '1.50';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },
@@ -150,9 +150,9 @@
   "catSymbols": "Símbolos",
   "languageLabel": "Idioma",
   "privacyTitle": "Privacidad y modo avión",
-  "privacyText": "Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~11–23 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.",
+  "privacyText": "Nada sale de tu dispositivo. Una vez cargada la página, puedes activar el modo avión y seguir eligiendo vídeos o fotos, editando y exportando sin conexión. El seguimiento automático de caras (~15–20 MB) y el codificador de audio opcional para tapar voces (~2 MB) se descargan localmente la primera vez si hacen falta.",
   "airplaneReadyBtn": "Preparar modo avión completo",
-  "airplaneDownloading": "Descargando archivos locales (~11–25 MB)…",
+  "airplaneDownloading": "Descargando archivos locales (~15–22 MB)…",
   "airplaneReadyOk": "Los archivos locales (seguimiento de caras y codificador de audio si tu navegador lo necesita) ya están guardados en tu dispositivo. Ya tienes todas las funciones listas en modo avión.",
   "airplaneOfflineErr": "No se pudo descargar (¿estás sin conexión?). Conéctate una vez para prepararlo.",
   "helpFlow": "<b>1.</b> Elige tu vídeo o foto · <b>2.</b> Añade las capas que quieras · <b>3.</b> Ajusta posición, tamaño o seguimiento · <b>4.</b> Exporta.",
@@ -185,7 +185,7 @@
   "resetRotation": "Restablecer rotación (0°)",
   "backToVideo": "Volver a la vista previa",
   "airplaneModalBody": "Todo el procesado ocurre en tu móvil u ordenador, sin subir nada a ningún servidor. No hace falta desconectarse, pero si quieres quedarte aún más tranquilo, ahora que la web ya ha cargado puedes activar el modo avión antes de elegir tu vídeo o foto y trabajar igualmente sin conexión.",
-  "airplaneModalFaceNote": "Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~11–25 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.",
+  "airplaneModalFaceNote": "Si además quieres todas las funciones sin conexión (seguir caras automáticamente y tapar voces en cualquier navegador), guarda antes estos archivos locales (~20–22 MB) y luego activa el modo avión. Si solo vas a tapar caras a mano o exportar sin audio, no hace falta bajar nada.",
   "dontShowAgain": "No volver a mostrar este aviso",
   "airplaneGotIt": "Entendido",
   "tourBtnTitle": "Tutorial paso a paso",
@@ -217,7 +217,7 @@
   "legalTermsBody": "Esta herramienta se ofrece «tal cual», sin garantías de ningún tipo. Revisa siempre el archivo exportado antes de compartirlo y asegúrate de contar con los derechos o permisos necesarios sobre el contenido.",
   "legalLicensesHeading": "Licencias de código abierto",
   "legalMediabunnyDesc": "Demux/mux MP4 y MOV en navegador (sin modificar). Licencia MPL-2.0 — código fuente:",
-  "legalMediapipeDesc": "Detección facial local y modelo BlazeFace (Google LLC). Licencia Apache-2.0 — código fuente:",
+  "legalMediapipeDesc": "Detección facial local y modelo BlazeFace / BlazePose (Google LLC). Licencia Apache-2.0 — código fuente:",
   "legalOwnDesc": "El resto del código, el procesado de voz, el decodificador GIF y los iconos vectoriales son propios de Anonify. La codificación de vídeo usa WebCodecs nativo del navegador y los emojis provienen del sistema operativo.",
   "legalFullTextBtn": "Ver textos completos de licencias (THIRD-PARTY-LICENSES.txt)",
   "tourShowOnStart": "Mostrar tutorial al inicio",
@@ -605,8 +605,11 @@
 
   Object.assign(DICT.es, {"timeLeft":"Tiempo restante","timeElapsed":"Tiempo transcurrido"});
 
+  Object.assign(DICT.es, {"simpleTapHintVideo":"¿Falta una cara? Pausa el vídeo y tócala."});
   Object.assign(DICT.es, {"resultReview":"Revísalo entero antes de compartirlo: alguna cara puede haberse escapado."});
-  Object.assign(DICT.es, {"legalYunetDesc":"Detección facial local en aparatos lentos (Shiqi Yu). Licencia MIT — código fuente:","legalOnnxDesc":"Motor que ejecuta YuNet en el navegador (Microsoft). Licencia MIT — código fuente:"});
+  Object.assign(DICT.es, {"legalYunetDesc":"Detección facial local en vídeos (Shiqi Yu). Licencia MIT — código fuente:","legalOnnxDesc":"Motor que ejecuta YuNet en el navegador (Microsoft). Licencia MIT — código fuente:"});
+
+  Object.assign(DICT.es, {"descargaAsk":"Para encontrar las caras hay que descargar el buscador en tu dispositivo (~15–20 MB). Solo la primera vez. Si prefieres no hacerlo, puedes tapar las caras tocándolas."});
 
   var EXTRA = {};
 

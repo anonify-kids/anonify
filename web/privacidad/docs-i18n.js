@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var DOCS_VER = '1.48';
+  var DOCS_VER = '1.50';
   var CF_URL = 'https://www.cloudflare.com/privacypolicy/';
   var AEPD_URL = 'https://www.aepd.es/';
   var ICO_URL = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/';
@@ -204,21 +204,111 @@
     root.appendChild(rp);
   }
 
-  function renderGuide(root, g, notice) {
-    root.innerHTML = '';
-    root.appendChild(el('h1', null, g.title));
-    root.appendChild(el('p', null, g.intro));
-    if (notice) root.appendChild(el('p', { className: 'doc-notice' }, notice));
-    var ol = el('ol', { className: 'guia-pasos' });
-    g.steps.forEach(function (s, i) {
-      var li = el('li');
-      li.appendChild(el('h2', null, (i + 1) + '. ' + s[0]));
-      li.appendChild(el('p', null, s[1]));
-      if (i < 5) li.appendChild(el('img', { src: 'paso' + (i + 1) + '.jpg', alt: '', loading: 'lazy' }));
-      ol.appendChild(li);
+  // Lo que va entre ⟦ ⟧ es el nombre de un botón de la web
+  function conNegrita(node, texto) {
+    String(texto).split(/(⟦[^⟧]*⟧|[a-z]+@anonify[.]kids)/).forEach(function (q) {
+      if (!q) return;
+      if (q.charAt(0) === '⟦') node.appendChild(el('strong', null, q.slice(1, -1)));
+      else if (/@anonify[.]kids$/.test(q)) node.appendChild(el('a', { href: 'mailto:' + q }, q));
+      else node.appendChild(document.createTextNode(q));
     });
-    root.appendChild(ol);
-    root.appendChild(el('a', { className: 'guia-abrir', href: '../' }, g.open));
+    return node;
+  }
+  // Las fotos sin palabras son las mismas en todos los idiomas
+  var COMUNES = ['tipo-solid', 'tipo-pixel', 'tipo-blur', 'tipo-emoji', 'casa-app'];
+  function fotoGuia(g, nombre, alt) {
+    var m = g.med[nombre], caja = el('div', { className: 'foto' }), n = 0;
+    if (!m) return caja;
+    var src = 'img/' + (COMUNES.indexOf(nombre) >= 0 ? 'comun' : g.fotos) + '/' + nombre + '.' + g.ext + '?v=' + DOCS_VER;
+    var a = el('a', { href: src, target: '_blank', rel: 'noopener' });
+    var i = el('img', { loading: 'lazy', width: m[0], height: m[1], alt: String(alt).replace(/[⟦⟧]/g, '') });
+    // Si una foto no carga a la primera, por ejemplo con mala cobertura, se vuelve a pedir
+    i.addEventListener('error', function () {
+      n++;
+      if (n <= 6) setTimeout(function () { i.setAttribute('src', src + '&r=' + n); }, 500 * n);
+    });
+    i.setAttribute('src', src);
+    a.appendChild(i);
+    caja.appendChild(a);
+    return caja;
+  }
+  // La guía con fotos. Los números del texto son los que se ven en la foto
+  function renderGuide(root, g, notice) {
+    var n = 0;
+    function parrafos(caja, l) { (l || []).forEach(function (q) { caja.appendChild(conNegrita(el('p'), q)); }); }
+    function lista(caja, l, tipo, clase) {
+      if (!l || !l.length) return;
+      var u = el(tipo, clase ? { className: clase } : null);
+      l.forEach(function (q) { u.appendChild(conNegrita(el('li'), q)); });
+      caja.appendChild(u);
+    }
+    root.innerHTML = '';
+    var cab = el('header', { className: 'portada' }), indice = el('ul', { className: 'indice' });
+    cab.appendChild(el('h1', null, g.title));
+    cab.appendChild(conNegrita(el('p'), g.intro));
+    cab.appendChild(el('a', { className: 'boton', href: '../' }, g.open));
+    g.partes.forEach(function (q, i) {
+      var li = el('li');
+      li.appendChild(el('a', { href: '#p' + (i + 1) }, q.t.replace(/[⟦⟧]/g, '')));
+      indice.appendChild(li);
+    });
+    cab.appendChild(indice);
+    cab.appendChild(el('p', { className: 'nota' }, g.nota));
+    if (notice) cab.appendChild(el('p', { className: 'nota' }, notice));
+    root.appendChild(cab);
+    g.partes.forEach(function (q, i) {
+      var parte = el('section', { className: 'parte', id: 'p' + (i + 1) }), tit = el('header', { className: 'parte-cab' });
+      tit.appendChild(conNegrita(el('h2'), q.t));
+      parrafos(tit, q.p);
+      parte.appendChild(tit);
+      q.s.forEach(function (s) {
+        var una = s.f && s.f.length === 1, paso = el('article', { className: 'paso' + (una ? ' con-foto' : '') }), cuerpo = una ? el('div') : paso, h = el('h3');
+        n++;
+        h.appendChild(el('span', { className: 'orden' }, n));
+        h.appendChild(document.createTextNode(' '));
+        h.appendChild(conNegrita(el('span'), s.t));
+        if (una) paso.appendChild(cuerpo);
+        cuerpo.appendChild(h);
+        parrafos(cuerpo, s.p);
+        if (una) lista(cuerpo, s.f[0][1], 'ol', 'marcas');
+        else if (s.f) {
+          var varias = el('div', { className: 'varias son-' + s.f.length });
+          s.f.forEach(function (f) {
+            var c = el('div');
+            if (f[2]) c.appendChild(conNegrita(el('h4'), f[2]));
+            c.appendChild(fotoGuia(g, f[0], f[2] || s.t));
+            lista(c, f[1], 'ol', 'marcas');
+            varias.appendChild(c);
+          });
+          cuerpo.appendChild(varias);
+        }
+        if (s.tipos) {
+          var tipos = el('div', { className: 'tipos' });
+          s.tipos.forEach(function (f) {
+            var c = el('figure'), pie = el('figcaption'), caja = fotoGuia(g, 'tipo-' + f[0], f[1]);
+            pie.appendChild(el('strong', null, g.tipos[f[0]]));
+            pie.appendChild(el('br'));
+            conNegrita(pie, f[1]);
+            while (caja.firstChild) c.appendChild(caja.firstChild);
+            c.appendChild(pie);
+            tipos.appendChild(c);
+          });
+          cuerpo.appendChild(tipos);
+        }
+        lista(cuerpo, s.lista, 'ul');
+        if (s.z) {
+          var truco = el('div', { className: 'truco' });
+          parrafos(truco, s.z);
+          cuerpo.appendChild(truco);
+        }
+        if (una) paso.appendChild(fotoGuia(g, s.f[0][0], s.t));
+        parte.appendChild(paso);
+      });
+      root.appendChild(parte);
+    });
+    var fin = el('div', { className: 'portada' });
+    fin.appendChild(el('a', { className: 'boton', href: '../' }, g.open));
+    root.appendChild(fin);
   }
 
   function renderMinors(root, m, notice) {

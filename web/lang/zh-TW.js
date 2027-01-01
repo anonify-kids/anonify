@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["zh-TW"] = {
  "catSymbols": "符號",
  "languageLabel": "語言",
  "privacyTitle": "隱私與飛航模式",
- "privacyText": "任何資料都不會離開你的裝置。頁面載入完成後即可開啟飛航模式，繼續離線選擇影片或相片、編輯與匯出。自動人臉追蹤（約 11–23 MB）與遮蓋人聲的選用音訊編碼器（約 2 MB）會在首次需要時下載至本機。",
+ "privacyText": "任何資料都不會離開你的裝置。頁面載入完成後即可開啟飛航模式，繼續離線選擇影片或相片、編輯與匯出。自動人臉追蹤（約 15–20 MB）與遮蓋人聲的選用音訊編碼器（約 2 MB）會在首次需要時下載至本機。",
  "airplaneReadyBtn": "準備完整飛航模式",
- "airplaneDownloading": "正在下載本地檔案（約 11–25 MB）…",
+ "airplaneDownloading": "正在下載本地檔案（約 15–22 MB）…",
  "airplaneReadyOk": "本地檔案（人臉追蹤，以及瀏覽器需要時的音訊編碼器）已儲存到你的裝置。全部功能已可在飛航模式下使用。",
  "airplaneOfflineErr": "下載失敗（是否離線？）。請先連線一次。",
  "helpFlow": "<b>1.</b> 選擇影片或相片 · <b>2.</b> 新增所需圖層 · <b>3.</b> 調整位置、大小或追蹤 · <b>4.</b> 匯出。",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["zh-TW"] = {
  "resetRotation": "重設旋轉 (0°)",
  "backToVideo": "返回預覽",
  "airplaneModalBody": "所有處理都在你的手機或電腦上完成，不會上傳到任何伺服器。你無需斷線，但若想更安心，頁面載入完成後現在即可開啟飛航模式，再選擇影片或相片離線處理。",
- "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本地檔案（約 11–25 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
+ "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本地檔案（約 20–22 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
  "dontShowAgain": "不再顯示此提示",
  "airplaneGotIt": "瞭解",
  "tourBtnTitle": "逐步教學",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["zh-TW"] = {
  "legalTermsBody": "本工具按「原樣」提供，不附帶任何擔保。分享前請務必檢查匯出的檔案，並確保你擁有內容所需的權利或授權。",
  "legalLicensesHeading": "開放原始碼授權",
  "legalMediabunnyDesc": "瀏覽器端 MP4/MOV demux/mux（未修改）。MPL-2.0 授權 — 原始碼：",
- "legalMediapipeDesc": "本機人臉偵測與 BlazeFace 模型（Google LLC）。Apache-2.0 授權 — 原始碼：",
+ "legalMediapipeDesc": "本機人臉偵測與 BlazeFace / BlazePose 模型（Google LLC）。Apache-2.0 授權 — 原始碼：",
  "legalOwnDesc": "其餘程式碼、語音處理、GIF 解碼器與向量圖示歸 Anonify 所有。影片編碼使用瀏覽器原生 WebCodecs，表情符號來自作業系統。",
  "legalFullTextBtn": "檢視完整授權文字 (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "啟動時顯示教學",
@@ -515,9 +515,9 @@ window.TAPA_I18N.DICT["zh-TW"].guideBtn = "圖文指南";
 
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
  "timelineEmpty": "點擊 + 遮蔽、+ 表情、+ 文字、+ 圖片/GIF 或 + 語音新增圖層",
- "airplaneDownloading": "正在下載本機檔案（約 11–25 MB）…",
+ "airplaneDownloading": "正在下載本機檔案（約 15–22 MB）…",
  "airplaneReadyOk": "本機檔案（人臉追蹤，以及瀏覽器需要時的音訊編碼器）已儲存到你的裝置。全部功能已可在飛航模式下使用。",
- "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本機檔案（約 11–25 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
+ "airplaneModalFaceNote": "如需離線使用全部功能（在任意瀏覽器中自動追蹤人臉並遮蓋語音），請先儲存這些本機檔案（約 20–22 MB），再開啟飛航模式。手動編輯或無聲匯出無需額外下載。",
  "exportAudioSettingsNote": "如果你打算將影片上傳到社群平台並另行配樂，不含音訊匯出可節省裝置記憶體與資源。",
  "exportVoiceActiveHint": "你有已啟用的語音圖層。請選擇「保留音訊」以套用它們；無聲匯出會移除全部聲音。",
  "solidHint": "對兒童來說，「純色」最安全。",
@@ -577,5 +577,7 @@ Object.assign(window.TAPA_I18N.DICT["zh-TW"], {
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"projNote":"所有內容（包含圖片與 GIF）都儲存在瀏覽器或本機 .json 檔案中。影片或照片不包含在專案中，也絕不會上傳。"});
 
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"timeLeft":"剩餘時間","timeElapsed":"已用時間"});
-Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"legalYunetDesc":"在較慢的裝置上進行本機人臉偵測（Shiqi Yu）。MIT 授權 — 原始碼：","legalOnnxDesc":"在瀏覽器中執行 YuNet 的引擎（Microsoft）。MIT 授權 — 原始碼："});
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"legalYunetDesc":"在影片中進行本機人臉偵測（Shiqi Yu）。MIT 授權 — 原始碼：","legalOnnxDesc":"在瀏覽器中執行 YuNet 的引擎（Microsoft）。MIT 授權 — 原始碼："});
 Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"resultReview":"分享前請完整檢查一遍：可能有漏掉的人臉。"});
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"simpleTapHintVideo":"有漏掉的人臉嗎？暫停影片後點一下那張臉。"});
+Object.assign(window.TAPA_I18N.DICT["zh-TW"], {"descargaAsk":"要尋找人臉，需要將偵測器下載到你的裝置（約 15–20 MB）。僅第一次需要。如果不想下載，也可以點按人臉來遮蓋。"});

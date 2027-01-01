@@ -2,10 +2,10 @@
 /*
  * Anonify — yunet.worker.js
  * Busca caras en la imagen entera de una pasada, solo con el procesador.
- * Modelo YuNet y onnxruntime-web, los dos con licencia MIT.
+ * Modelo YuNet y onnxruntime-web, los dos con licencia MIT. El motor lleva solo las piezas que usa YuNet.
  */
 'use strict';
-const RAIZ = new URL('mediapipe/yunet/', self.location.href).href;
+const RAIZ = new URL('mediapipe/yunet-mini/', self.location.href).href;
 importScripts(RAIZ + 'ort.js', new URL('seguidor.js', self.location.href).href);
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.wasmPaths = { mjs: RAIZ + 'ort-mjs.js', wasm: RAIZ + 'ort.wasm' };
@@ -28,7 +28,7 @@ self.onmessage = async (e) => {
   const m = e.data || {};
   try {
     if (m.type === 'init') {
-      ses = await ort.InferenceSession.create(RAIZ + 'yunet.onnx', { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+      ses = await ort.InferenceSession.create(RAIZ + 'yunet.ort', { executionProviders: ['wasm'], graphOptimizationLevel: 'disabled' });
       self.postMessage({ id: m.id, listo: true });
       return;
     }

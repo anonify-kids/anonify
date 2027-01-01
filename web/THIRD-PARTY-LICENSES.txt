@@ -100,7 +100,7 @@ Provenance & Source Code Notice (MPL-2.0 §3.2 & LGPL-2.1 §4/§6):
   en los enlaces indicados arriba.
 
 -------------------------------------------------------------------------------
-3. GOOGLE MEDIAPIPE TASKS VISION & BLAZEFACE MODEL — Apache License 2.0
+3. GOOGLE MEDIAPIPE TASKS VISION, BLAZEFACE & BLAZEPOSE — Apache License 2.0
 -------------------------------------------------------------------------------
 Files / Archivos (unmodified / sin modificar, downloaded on demand for offline use):
   - mediapipe/vision_bundle.js
@@ -110,6 +110,8 @@ Files / Archivos (unmodified / sin modificar, downloaded on demand for offline u
   - mediapipe/wasm/vision_wasm_nosimd_internal.wasm
   - mediapipe/blaze_face_short_range.tflite
   - mediapipe/blaze_face_full_range.tflite
+  - mediapipe/pose_landmarker_lite.task (BlazePose GHUM Lite, loaded only when
+    no face is visible / se carga solo cuando no se ve ninguna cara)
 
 Copyright:
   Copyright Google LLC / MediaPipe Authors
@@ -138,13 +140,41 @@ BlazeFace Model Citation:
   local, user-initiated face covering (privacy protection). They are NOT used
   for surveillance or identity recognition.
 
+BlazePose Model Citation:
+  Bazarevsky, V., Grishchenko, I., Raveendran, K., Zhu, T., Zhang, F., &
+  Grundmann, M. (2020). BlazePose: On-device Real-time Body Pose Tracking.
+  CVPR Workshop on Computer Vision for Augmented and Virtual Reality.
+  https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+
+  Intended use note: BlazePose is used strictly to find where the head is when
+  the face is not visible, so that it can be covered. Body landmarks are not
+  stored, uploaded or used to identify anyone.
+
 -------------------------------------------------------------------------------
 3b. ONNX RUNTIME WEB (v1.21.0) & YUNET MODEL — MIT License
 -------------------------------------------------------------------------------
-Files / Archivos (unmodified, only renamed / sin modificar, solo con otro
-nombre; loaded only on slow devices / se cargan solo en dispositivos lentos):
-  - mediapipe/yunet/ort.js, ort-mjs.js, ort.wasm (ONNX Runtime Web)
-  - mediapipe/yunet/yunet.onnx (face_detection_yunet_2026may.onnx)
+Files / Archivos (used to find faces in videos / para buscar caras en los
+vídeos):
+  - mediapipe/yunet-mini/ort.js (ONNX Runtime Web, unmodified, only renamed /
+    sin modificar, solo con otro nombre)
+  - mediapipe/yunet-mini/ort-mjs.js, ort.wasm (ONNX Runtime, custom build /
+    compilación propia)
+  - mediapipe/yunet-mini/yunet.ort (face_detection_yunet_2026may.onnx,
+    converted to ORT format / convertido al formato ORT)
+
+Custom build / Compilación propia:
+  ort-mjs.js and ort.wasm were compiled for Anonify from the official ONNX
+  Runtime source code at tag v1.21.0. They are not an official Microsoft build.
+  They include only the operators YuNet needs and run on a single thread.
+  Options: --build_wasm --enable_wasm_simd --minimal_build --disable_ml_ops
+  --include_ops_by_config --enable_reduced_operator_type_support.
+  Changes to the source: the MLFloat16 functions missing in single-thread
+  builds (onnxruntime issues 23769 and 24924), the post-build step that only
+  applies to multi-thread builds, and the download address of Eigen.
+
+  ort-mjs.js y ort.wasm se han compilado para Anonify con el código oficial de
+  ONNX Runtime, etiqueta v1.21.0. No son una compilación oficial de Microsoft.
+  Llevan solo las operaciones que usa YuNet y funcionan con un solo hilo.
 
 Copyright:
   - ONNX Runtime: Copyright (c) Microsoft Corporation
@@ -161,8 +191,11 @@ Source Code & Official Repositories:
 
 Note on compiled WebAssembly dependencies:
   ort.wasm includes other open-source libraries. Their notices are in
-  mediapipe/yunet/ThirdPartyNotices.txt, copied from the official repository
-  at tag v1.21.0.
+  mediapipe/yunet-mini/ThirdPartyNotices.txt, copied from the official repository
+  at tag v1.21.0. One of them is Eigen (MPL-2.0, full text below), used
+  unmodified. Its source code is available free of charge at
+  https://gitlab.com/libeigen/eigen (commit
+  1d8b82b0740839c0de7f1242a3585e3390ff5f33).
 
 YuNet Model Citation:
   Wu, W., Peng, H., & Yu, S. (2023). YuNet: A Tiny Millisecond-level Face
@@ -178,8 +211,8 @@ YuNet Model Citation:
 -------------------------------------------------------------------------------
 4. PRIVACY & NO WARRANTY / PRIVACIDAD Y AUSENCIA DE GARANTÍAS
 -------------------------------------------------------------------------------
-All video, audio, image and face-detection processing executes locally in the
-user's browser. No media files are uploaded to any server. Software is provided
+All video, audio, image, face and body-posture processing executes locally in
+the user's browser. No media files are uploaded to any server. Software is provided
 "AS IS" without warranty of any kind. Users are responsible for reviewing
 exported videos and ensuring they have the rights or consent needed to process
 and share their media.

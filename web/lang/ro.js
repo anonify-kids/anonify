@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["ro"] = {
  "catSymbols": "Simboluri",
  "languageLabel": "Limbă",
  "privacyTitle": "Confidențialitate și mod avion",
- "privacyText": "Nimic nu părăsește dispozitivul tău. Odată încărcată pagina, poți activa modul avion și continua să alegi videoclipuri sau fotografii, să editezi și să exporți offline. Urmărirea automată a fețelor (~11–23 MB) și codorul audio opțional pentru mascarea vocilor (~2 MB) se descarcă local prima dată dacă sunt necesare.",
+ "privacyText": "Nimic nu părăsește dispozitivul tău. Odată încărcată pagina, poți activa modul avion și continua să alegi videoclipuri sau fotografii, să editezi și să exporți offline. Urmărirea automată a fețelor (~15–20 MB) și codorul audio opțional pentru mascarea vocilor (~2 MB) se descarcă local prima dată dacă sunt necesare.",
  "airplaneReadyBtn": "Pregătește modul avion complet",
- "airplaneDownloading": "Se descarcă fișierele locale (~11–25 MB)…",
+ "airplaneDownloading": "Se descarcă fișierele locale (~15–22 MB)…",
  "airplaneReadyOk": "Fișierele locale (urmărirea fețelor și codorul audio dacă browserul îl cere) sunt salvate pe dispozitiv. Toate funcțiile sunt gata în modul avion.",
  "airplaneOfflineErr": "Descărcare eșuată (fără internet?). Conectează-te o dată.",
  "helpFlow": "<b>1.</b> Alege un videoclip sau o foto · <b>2.</b> Adaugă straturi · <b>3.</b> Reglează poziția, mărimea sau urmărirea · <b>4.</b> Exportă.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["ro"] = {
  "resetRotation": "Resetează rotația (0°)",
  "backToVideo": "Înapoi la previzualizare",
  "airplaneModalBody": "Toată procesarea are loc pe telefon sau calculator, fără a încărca nimic pe vreun server. Nu trebuie să te deconectezi, dar pentru liniște poți activa modul avion acum, înainte de a alege videoclipul sau fotografia, și lucra fără conexiune.",
- "airplaneModalFaceNote": "Dacă vrei toate funcțiile offline (urmărire fețe și acoperire voci în orice browser), salvează mai întâi aceste fișiere locale (~11–25 MB), apoi activează modul avion. Pentru editare manuală sau fără sunet nu mai e nevoie de nimic.",
+ "airplaneModalFaceNote": "Dacă vrei toate funcțiile offline (urmărire fețe și acoperire voci în orice browser), salvează mai întâi aceste fișiere locale (~20–22 MB), apoi activează modul avion. Pentru editare manuală sau fără sunet nu mai e nevoie de nimic.",
  "dontShowAgain": "Nu mai arăta acest mesaj",
  "airplaneGotIt": "Am înțeles",
  "tourBtnTitle": "Tutorial pas cu pas",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["ro"] = {
  "legalTermsBody": "Acest instrument este oferit „ca atare”, fără niciun fel de garanții. Verifică mereu fișierul exportat înainte de a-l distribui și asigură-te că ai drepturile sau acordurile necesare.",
  "legalLicensesHeading": "Licențe open source",
  "legalMediabunnyDesc": "Demux/mux MP4 și MOV în browser (nemodificat). Licența MPL-2.0 — cod sursă:",
- "legalMediapipeDesc": "Detectare facială locală și modelul BlazeFace (Google LLC). Licența Apache-2.0 — cod sursă:",
+ "legalMediapipeDesc": "Detectare facială locală și modelul BlazeFace / BlazePose (Google LLC). Licența Apache-2.0 — cod sursă:",
  "legalOwnDesc": "Restul codului, procesarea vocii, decodorul GIF și pictogramele vectoriale aparțin Anonify. Codarea video folosește WebCodecs nativ al browserului, iar emoji provin din sistem.",
  "legalFullTextBtn": "Vezi textele complete ale licențelor (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Afișează tutorialul la pornire",
@@ -564,5 +564,7 @@ Object.assign(window.TAPA_I18N.DICT["ro"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["ro"], {"timeLeft":"Timp rămas","timeElapsed":"Timp scurs"});
-Object.assign(window.TAPA_I18N.DICT["ro"], {"legalYunetDesc":"Detectare locală a fețelor pe dispozitive lente (Shiqi Yu). Licența MIT — cod sursă:","legalOnnxDesc":"Motor care rulează YuNet în browser (Microsoft). Licența MIT — cod sursă:"});
+Object.assign(window.TAPA_I18N.DICT["ro"], {"legalYunetDesc":"Detectare locală a fețelor în videoclipuri (Shiqi Yu). Licența MIT — cod sursă:","legalOnnxDesc":"Motor care rulează YuNet în browser (Microsoft). Licența MIT — cod sursă:"});
 Object.assign(window.TAPA_I18N.DICT["ro"], {"resultReview":"Verifică totul înainte de a distribui: este posibil să fi scăpat vreo față."});
+Object.assign(window.TAPA_I18N.DICT["ro"], {"simpleTapHintVideo":"Lipsește o față? Pune videoclipul pe pauză și atinge-o."});
+Object.assign(window.TAPA_I18N.DICT["ro"], {"descargaAsk":"Pentru a găsi fețele trebuie descărcat detectorul pe dispozitivul tău (~15–20 MB). Doar prima dată. Dacă preferi să nu o faci, poți acoperi fețele atingându-le."});

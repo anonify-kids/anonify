@@ -28,7 +28,7 @@ const MEASURE = QS.get('medir') === '1';
 let engineOn = false;
 
 const PUBLIC_URL = 'https://anonify.kids/';
-const APP_VER = '1.48';
+const APP_VER = '1.50';
 const IS_PROD_HOST = location.hostname === 'anonify.kids';
 if (!IS_PROD_HOST) document.querySelectorAll('[data-verify-block]').forEach((el) => el.classList.add('hidden'));
 try { ['anonify_export_ver_v1', 'anonify_proc_mode_v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
@@ -8300,12 +8300,14 @@ async function isFaceModelCached() {
     }
     if (!mpReady) return false;
     if (usaYunet() && !(await Promise.all(YUNET_ARCHIVOS.map(([f]) => matchAny(yunetUrl(f))))).every(Boolean)) return false;
+    carasGuardadas = true;
     if (await browserNeedsAacEncoder()) {
       const aacMin = new URL('mediabunny-aac-encoder.min.js', location.href).href;
       const aacWkr = new URL('mediabunny-aac-encoder.worker.js', location.href).href;
       const [am, aw] = await Promise.all([matchAny(aacMin), matchAny(aacWkr)]);
       if (!am || !aw) return false;
     }
+    if (usaYunet() && !(await matchAny(posturaUrl()))) return false;
     return true;
   } catch (e) {
     return false;
@@ -8379,11 +8381,14 @@ async function fetchAndCacheWithProgress(rawUrl, onBytes, fallbackMime, signal) 
   }
 }
 
-// Archivos del segundo detector, el de los aparatos lentos: nombre, tipo y tamaño
-const YUNET_ARCHIVOS = [["ort.js","text/javascript",46627],["ort-mjs.js","text/javascript",26583],["ort.wasm","application/wasm",12666427],["yunet.onnx","application/octet-stream",229738]];
-const yunetUrl = (f) => new URL('mediapipe/yunet/' + f, location.href).href;
-// En iPhone y iPad no arranca, porque Safari no le da memoria. Allí sigue el detector de siempre
-function usaYunet() { const q = QS.get('yunet'); return q === '1' || (q !== '0' && measuredSlow && !IS_IOS); }
+// Archivos de YuNet, el detector rápido: nombre, tipo y tamaño
+const YUNET_ARCHIVOS = [["ort.js","text/javascript",46627],["ort-mjs.js","text/javascript",13000],["ort.wasm","application/wasm",1320836],["yunet.ort","application/octet-stream",293000]];
+const yunetUrl = (f) => new URL('mediapipe/yunet-mini/' + f, location.href).href;
+// Se usa en todos los aparatos, con el de siempre de ayudante. Con ?yunet=0 busca solo el de siempre
+function usaYunet() { return QS.get('yunet') !== '0'; }
+// El modelo de la postura. Al buscar caras se descarga solo si hace falta. Al preparar el modo avión, siempre
+const posturaUrl = () => new URL('mediapipe/pose_landmarker_lite.task', location.href).href;
+var carasGuardadas = false;
 async function ensureFaceModelCached(onProgress, signal) {
   let bajando = false;
   const report = (pct) => { if (typeof onProgress === 'function') onProgress(clamp(pct, 2, 95), bajando); };
@@ -8412,8 +8417,9 @@ async function ensureFaceModelCached(onProgress, signal) {
     { url: nearUrl, mime: 'application/octet-stream', est: 230 * 1024 },
     { url: farUrl, mime: 'application/octet-stream', est: 1084 * 1024 }
   ];
-  // En los aparatos lentos también se baja el segundo detector. Si falla, se sigue con el de siempre
+  // También se baja el detector rápido. Si falla, se sigue con el de siempre
   if (usaYunet()) YUNET_ARCHIVOS.forEach(([f, mime, est]) => targets.push({ url: yunetUrl(f), mime: mime, est: est, opcional: true }));
+  if (usaYunet() && !tracking && !adelantando) targets.push({ url: posturaUrl(), mime: 'application/octet-stream', est: 5777746, opcional: true });
   const fallbackTotal = 12.7 * 1024 * 1024;
   let doneBytes = 0;
   let knownTotal = 0;
@@ -8586,7 +8592,7 @@ async function preparaFacesWorker(nearUrl, farUrl) {
 // Deja el detector listo mientras se elige el vídeo: en un móvil lento son 4 o 5 segundos menos de espera
 let adelantando = false;
 async function adelantaDetector() {
-  if (adelantando || facesWorkerReady || facesWorkerFailed || loading || exporting || tracking || uiMode !== 'simple' || faceModelState !== 'ready') return;
+  if (adelantando || facesWorkerReady || facesWorkerFailed || loading || exporting || tracking || uiMode !== 'simple' || (faceModelState !== 'ready' && !carasGuardadas)) return;
   adelantando = true;
   try {
     const { nearUrl, farUrl } = await ensureFaceModelCached(null, null);
@@ -8947,9 +8953,21 @@ async function scanAdelantado(paso, mira, onFrame) {
   if (!times.length || end - times[times.length - 1] > 0.02) times.push(end);
   const k = Math.min(1, getScanMaxDim() / Math.max(dispW, dispH)), w = even(dispW * k), h = even(dispH * k);
   const slots = Array.from({ length: N + 1 }, () => makeCanvas(w, h)), ctxs = slots.map((c) => c.getContext('2d', { alpha: false }));
-  const sink = new MB.CanvasSink(vTrack, { width: w, height: h, fit: 'fill', poolSize: 2, decoderOptions: { hardwareAcceleration: modoDeco } });
-  const it = sink.canvasesAtTimestamps(times), cola = [];
-  let leidos = 0, done = 0, analyzed = 0, lastUi = 0, pend = it.next();
+  // Si el aparato no puede leer el vídeo de la forma elegida, o Safari lo corta al cambiar de app, se sigue desde ahí de otra forma
+  const lector = (hw, lista) => new MB.CanvasSink(vTrack, { width: w, height: h, fit: 'fill', poolSize: 2, decoderOptions: { hardwareAcceleration: hw } }).canvasesAtTimestamps(lista);
+  const cola = [];
+  let it = lector(modoDeco, times), otra = 0, leidos = 0, done = 0, analyzed = 0, lastUi = 0;
+  const leeOtro = async () => {
+    for (;;) {
+      try { return await it.next(); } catch (e) {
+        if (trackCancelRequested || otra++ >= 2) throw e;
+        console.warn('Reintentando la lectura sin preferir hardware', e);
+        try { await it.return(); } catch (x) {}
+        it = lector('no-preference', times.slice(leidos));
+      }
+    }
+  };
+  let pend = leeOtro();
   pend.catch(() => {});
   try {
     for (;;) {
@@ -8966,7 +8984,7 @@ async function scanAdelantado(paso, mira, onFrame) {
             q.vista.catch(() => {});
           }
           cola.push(q);
-          pend = it.next();
+          pend = leeOtro();
           pend.catch(() => {});
         }
         if (pend && cola.length < N) continue;
@@ -9029,7 +9047,24 @@ async function detectOnBackend(st, canvas, full, nearList, dw, dh) {
   perfMetrics.detectFrames++;
   return faces;
 }
+// El detector se descarga de la propia web y se queda en el aparato. La primera vez se pregunta antes, con lo que pesa
+async function permisoDescarga() {
+  try { if (sessionStorage.getItem('anonify_descarga') === '1') return true; } catch (e) {}
+  if (facesWorkerReady || faceDetectors.far) return true;
+  try {
+    const c = await caches.open(ML_CACHE_NAME);
+    if (await c.match(new URL('mediapipe/blaze_face_full_range.tflite', location.href).href)) return true;
+  } catch (e) {}
+  if (navigator.onLine === false) {
+    showStatus(escapeHtml(tr('airplaneOfflineErr')), 'err');
+    return false;
+  }
+  if (!(await showConfirmDialog(tr('descargaAsk'), 'simpleScanFaces'))) return false;
+  try { sessionStorage.setItem('anonify_descarga', '1'); } catch (e) {}
+  return true;
+}
 async function runFaceJob(job) {
+  if (!(await permisoDescarga())) return;
   closeFrameReader();
   tracking = true;
   iniciaCrono();
@@ -9052,9 +9087,7 @@ async function runFaceJob(job) {
     if (trackCancelRequested) throw new Error('__CANCEL__');
     if (listo) {
       perfMetrics.facesWorkerUsed = true;
-      faceModelState = 'ready';
-      faceModelPct = 100;
-      renderFaceModelUI();
+      checkFaceModelCached();
       st = { worker: true };
     } else {
       perfMetrics.facesWorkerUsed = false;
@@ -9449,7 +9482,7 @@ function tapaDedo(cx, cy, anchoPx) {
   announceSR(tr('simpleFaceHidden'));
 }
 stageViewport.addEventListener('pointerdown', (e) => {
-  if (uiMode !== 'simple' || !videoLoaded || !isPhotoMode() || !e.isPrimary || e.button > 0) return;
+  if (uiMode !== 'simple' || !videoLoaded || !e.isPrimary || e.button > 0 || (!isPhotoMode() && playing)) return;
   if (loading || exporting || tracking || tourActive || e.target.closest('.face-box, button')) return;
   const id = e.pointerId, x = e.clientX, y = e.clientY, t0 = performance.now();
   const fin = (ev) => {
@@ -9462,13 +9495,227 @@ stageViewport.addEventListener('pointerdown', (e) => {
     if (!r.width || !r.height) return;
     const cx = (x - r.left) / r.width, cy = (y - r.top) / r.height;
     if (cx < 0 || cx > 1 || cy < 0 || cy > 1) return;
-    tapaDedo(cx, cy, r.width);
+    if (isPhotoMode()) tapaDedo(cx, cy, r.width);
+    else tapaEnVideo(cx, cy);
   };
   window.addEventListener('pointerup', fin, true);
   window.addEventListener('pointercancel', fin, true);
 });
 
+// Copias pequeñas del último análisis: sirven para seguir una cara que se toca con el dedo
+let miniVideo = null;
+// Caras que se han tocado a mano en un vídeo
+var tocadas = [];
+// Último sitio tocado sobre una máscara, para pasar a la siguiente si coinciden varias
+var ultimoToque = null;
+// En los vídeos, tocar una cara que ya está tapada no la destapa de golpe: se marca la máscara y se ofrece quitarla.
+// Mientras dura el toque, coverPeople no deja que el recuadro de la cara la quite
+var toqueEnCaja = null;
+stageViewport.addEventListener('pointerdown', (e) => {
+  toqueEnCaja = null;
+  if (uiMode !== 'simple' || !videoLoaded || isPhotoMode() || playing || !e.isPrimary || !e.target.closest('.face-box')) return;
+  const r = preview.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (!layers.some((l) => !l.off && l.type !== 'voice' && l.type !== 'text' && isCoveredAt(x, y, curTime, false, l))) return;
+  toqueEnCaja = { x: x, y: y, px: e.clientX, py: e.clientY, t: performance.now(), hecho: false };
+}, true);
+window.addEventListener('pointerup', (e) => {
+  const c = toqueEnCaja;
+  if (!c || c.hecho || !e.isPrimary) return;
+  c.hecho = true;
+  setTimeout(() => { if (toqueEnCaja === c) toqueEnCaja = null; }, 500);
+  if (stagePinch || blockSingleTouch || performance.now() - c.t > 700 || Math.hypot(e.clientX - c.px, e.clientY - c.py) > 10) return;
+  tapaEnVideo(c.x, c.y);
+}, true);
+// Cabezas por la postura del cuerpo. El modelo se descarga la primera vez que hace falta
+const porCuerpo = { n: 0, ms: 0, vistas: 0, falla: false, lista: false, cada: 0.3 };
+async function cabezasPorPostura(st, canvas) {
+  if (porCuerpo.falla || !st || !st.worker) return [];
+  try {
+    const url = new URL('mediapipe/pose_landmarker_lite.task', location.href).href, primera = !porCuerpo.lista;
+    if (primera) await fetchAndCacheWithProgress(url, null, 'application/octet-stream', null);
+    const bmp = await createImageBitmap(canvas);
+    const r = await facesWorkerCall({ type: 'cabezas', bmp: bmp, url: url }, [bmp], primera ? 90000 : 20000);
+    porCuerpo.lista = true;
+    // La primera vez incluye la carga del modelo y no cuenta para el tiempo
+    if (!primera) {
+      porCuerpo.n++;
+      porCuerpo.ms += r.ms || 0;
+      porCuerpo.cada = clamp(porCuerpo.ms / porCuerpo.n / 250, 0.3, 0.7);
+    }
+    porCuerpo.vistas += (r.cabezas || []).length;
+    return r.cabezas || [];
+  } catch (e) {
+    if (trackCancelRequested) throw new Error('__CANCEL__');
+    porCuerpo.falla = true;
+    apunta('yunet: postura, falla, ' + String((e && e.message) || e).slice(0, 120));
+    return [];
+  }
+}
+// Vídeo en Sencillo: se toca una cara que falta, se tapa y la máscara sigue a la cabeza hacia atrás y hacia delante
+async function tapaEnVideo(cx, cy) {
+  if (tracking || exporting || loading) return;
+  pause();
+  const ahora = curTime;
+  // Si ahí ya hay una máscara, no se pone otra encima: se marca y se ofrece quitarla
+  const lejos = (l) => {
+    const s = layerStateAt(l, ahora, { frameDur: 1 / (fps || 30) });
+    return s ? Math.hypot(cx - s.x, ((cy - s.y) * dispH) / dispW) / Math.max(0.01, s.size) : 9;
+  };
+  const capas = layers.filter((l) => !l.off && l.type !== 'voice' && l.type !== 'text' && isCoveredAt(cx, cy, ahora, false, l)).sort((a, b) => lejos(a) - lejos(b));
+  if (capas.length) {
+    // Si coinciden varias, cada toque en el mismo sitio pasa a la siguiente
+    const u = ultimoToque, repite = u && Math.abs(u.t - ahora) < 0.05 && Math.hypot(cx - u.x, cy - u.y) < 0.08;
+    let ids = repite ? u.ids.filter((id) => layers.some((l) => l.id === id)) : [], n = ids.length ? (u.n + 1) % ids.length : 0;
+    if (!ids.length) { ids = capas.map((l) => l.id); n = 0; }
+    ultimoToque = { x: cx, y: cy, t: ahora, n: n, ids: ids };
+    marcaMascara(layers.find((l) => l.id === ids[n]), ahora, ids.length > 1 ? ' ' + (n + 1) + '/' + ids.length : '');
+    return;
+  }
+  ultimoToque = null;
+  tracking = true;
+  trackCancelRequested = false;
+  setBusyUI(true);
+  showStatus('');
+  setProgress(tr('facesChecking'), 90);
+  try {
+    let fr = miniVideo;
+    if (!fr || !fr.length) {
+      // Sin esas copias, por ejemplo al recuperar un borrador, se leen 12 s a cada lado
+      closeFrameReader();
+      const m = creaMinis(0.17);
+      await scanVideoFrames(ahora - 12, ahora + 12, 0.17, 'facesChecking', async (c, t) => { m.guarda(c, t); });
+      fr = m.lista.slice();
+      m.cierra();
+    }
+    const cerca = fr.reduce((a, f) => (!a || Math.abs(f.t - ahora) < Math.abs(a.t - ahora) ? f : a), null);
+    const t = cerca && Math.abs(cerca.t - ahora) <= 0.3 ? cerca.t : +ahora.toFixed(3);
+    // El tamaño más normal entre las caras tapadas más cercanas en el tiempo, sin contar las muy pequeñas si hay otras
+    const vistas = [];
+    people.forEach((p) => {
+      if (personCoverState(p) === 'none') return;
+      p.tracks.forEach((k) => k.raw.forEach((q) => { if (Math.abs(q.time - t) <= 20) vistas.push(q); }));
+    });
+    const grandes = vistas.filter((q) => q.size >= 0.1);
+    const medidasCerca = (grandes.length ? grandes : vistas).sort((a, b) => Math.abs(a.time - t) - Math.abs(b.time - t)).slice(0, 15).map((q) => q.size).sort((a, b) => a - b);
+    let s = medidasCerca.length ? medidasCerca[medidasCerca.length >> 1] : 0;
+    s = clamp(Math.max(44 / Math.max(1, preview.getBoundingClientRect().width), s || (dispH > dispW ? 0.3 : 0.16)), 0.05, 0.5);
+    const punto = { time: t, x: cx, y: cy, size: s, rot: 0 }, f = { cx: cx, cy: cy, fw: s / 1.5, score: 1 };
+    const k = { x: cx, y: cy, fw: f.fw, t: t, missed: 0, max: 1, confirm: 1, nota: 1, lost: [], raw: [punto], shots: [], sure: true };
+    try { addShot(k, preview, f, t); } catch (e) { k.shots = []; }
+    k.look = lookOf(k);
+    k.kfs = [{ ...punto }];
+    const p = { id: personSeq++, colorIdx: people.length, tracks: [k], sure: true, first: t, mejor: 1, tocada: true };
+    tocadas.push(p);
+    people.push(p);
+    if (fr.length > 1 && cerca && t === cerca.t) await sigueCabezas([p], fr, true);
+    coverPeople([p], true);
+    apunta('tocada en ' + t.toFixed(2) + ' s, tam ' + Math.round(s * 100) + '%, sigue de ' + (k.antes && k.antes.length ? k.antes[0].time : t).toFixed(2) + ' a ' + (k.despues && k.despues.length ? k.despues[k.despues.length - 1].time : t).toFixed(2) + ' s, ' + (k.finAntes || '-') + ' / ' + (k.finDespues || '-'));
+    showStatus('✓ ' + escapeHtml(tr('simpleFaceHidden')), 'ok');
+  } catch (e) {
+    console.error(e);
+    if (!trackCancelRequested) showStatus(escapeHtml(tr('trackErr', { msg: String((e && e.message) || e) })), 'err');
+  } finally {
+    tracking = false;
+    trackCancelRequested = false;
+    hideProgress();
+    setBusyUI(false);
+    renderSimpleUI();
+  }
+}
+// Marca una máscara ya puesta y ofrece quitarla. En dos pasos, para que un toque sin querer no deje una cara a la vista
+function marcaMascara(l, t, cual) {
+  const quien = people.find((q) => q.id === l.person), color = quien ? getPersonColor(quien, people.indexOf(quien)) : '#fff';
+  const s = layerStateAt(l, t, { frameDur: 1 / (fps || 30) });
+  let m = null;
+  renderFaceBoxes();
+  if (s && faceBoxes) {
+    const alto = (s.size * (l.type === 'censor' ? clamp(l.censorAspect || 1.25, 0.25, 2.5) : 1) * dispW) / dispH;
+    m = document.createElement('div');
+    Object.assign(m.style, {
+      position: 'absolute', left: (s.x - s.size / 2) * 100 + '%', top: (s.y - alto / 2) * 100 + '%',
+      width: s.size * 100 + '%', height: alto * 100 + '%', border: '4px dashed ' + color, borderRadius: '50%',
+      boxSizing: 'border-box', boxShadow: '0 0 0 2px rgba(0, 0, 0, 0.6)', pointerEvents: 'none'
+    });
+    faceBoxes.appendChild(m);
+    setTimeout(() => m.remove(), 6000);
+  }
+  showStatus(escapeHtml(tr('simpleFaceHidden') + (cual || '')) + ' <button type="button" class="toast-btn">' + escapeHtml(tr('delete')) + '</button>');
+  const b = statusMsg.querySelector('.toast-btn');
+  if (b) b.onclick = (e) => {
+    e.stopPropagation();
+    if (m) m.remove();
+    showStatus('');
+    borraMascara(l);
+  };
+}
+// Quita solo esa máscara. Las demás de la misma persona se quedan
+function borraMascara(l) {
+  if (tracking || exporting || !layers.includes(l)) return;
+  const p = people.find((q) => q.id === l.person);
+  dropLayer(l);
+  if (p && !p.sure) p.aceptada = true;
+  if (activeLayerId !== null && !layers.some((x) => x.id === activeLayerId)) selectLayer(null);
+  syncPositionsFromTime();
+  repaintPreview(true);
+  renderTimeline();
+  renderVisRanges();
+  renderPeople();
+  pushHistory();
+}
+// Dudosas que ya quedan debajo de la máscara de otra cara: no hay nada que decidir y, al tocarlas, no cambiaba nada.
+// No se enseñan. Si esa máscara se quita, vuelven a salir
+var debajo;
+function separaDebajo() {
+  // Las que se tocaron a mano solo están en la lista mientras tengan máscara, como en las fotos
+  (tocadas || []).forEach((p) => {
+    const hay = layers.some((l) => l.person === p.id);
+    if (hay && !people.includes(p)) people.push(p);
+    else if (!hay && people.includes(p)) people = people.filter((q) => q !== p);
+  });
+  const todas = people.concat(debajo || []);
+  todas.forEach((p, i) => { if (p.orden === undefined) p.orden = i; });
+  debajo = todas.filter((p) => !p.sure && !p.manual && !layers.some((l) => l.person === p.id) && personCoverState(p) === 'full');
+  if (debajo.length || todas.length !== people.length) people = todas.filter((p) => !debajo.includes(p)).sort((a, b) => a.orden - b.orden);
+}
+// La misma persona puede salir partida en varias. Son la misma si al seguir la cabeza de una se llega a la otra y al revés también,
+// o si solo pasa en un sentido, pero se parecen y no coinciden en el tiempo
+function juntaPersonas(lista) {
+  const dueno = new Map(), pares = [], fuera = new Set();
+  lista.forEach((p) => p.tracks.forEach((k) => dueno.set(k, p)));
+  const media = (k) => { const s = k.raw.map((q) => q.size).sort((a, b) => a - b); return s[s.length >> 1]; };
+  const parecido = (a, b) => (a.look && b.look ? a.look.reduce((m, v, i) => m + Math.min(v, b.look[i]), 0) : 0);
+  lista.forEach((p) => p.tracks.forEach((a) => {
+    [[a.chocaAntes, 'chocaDespues'], [a.chocaDespues, 'chocaAntes']].forEach(([b, vuelta]) => {
+      if (!b || !dueno.has(b) || Math.abs(Math.log(media(a) / media(b))) > 0.55) return;
+      const aLaVez = a.raw[0].time < b.t - 0.05 && b.raw[0].time < a.t - 0.05;
+      if (b[vuelta] === a || (!aLaVez && parecido(a, b) >= 0.45)) pares.push([a, b]);
+    });
+  }));
+  const peso = (p) => p.tracks.reduce((m, k) => m + k.raw.length, 0) + (p.sure ? 1e6 : 0);
+  pares.forEach(([a, b]) => {
+    const p = dueno.get(a), q = dueno.get(b);
+    if (p === q) return;
+    // Se queda la más segura y, si no, la que más se ha visto
+    const [gana, pierde] = peso(p) >= peso(q) ? [p, q] : [q, p];
+    pierde.tracks.forEach((k) => dueno.set(k, gana));
+    gana.tracks = gana.tracks.concat(pierde.tracks);
+    gana.sure = gana.sure || pierde.sure;
+    gana.first = Math.min(gana.first, pierde.first);
+    gana.mejor = Math.max(gana.mejor || 0, pierde.mejor || 0);
+    fuera.add(pierde);
+  });
+  if (!fuera.size) return lista;
+  apunta('caras juntadas: ' + fuera.size);
+  people = people.filter((p) => !fuera.has(p));
+  return lista.filter((p) => !fuera.has(p));
+}
 function clearPeople() {
+  (debajo || []).forEach((p) => p.tracks.forEach((k) => k.shots.forEach((s) => { if (s.c) { s.c.width = 0; s.c.height = 0; } })));
+  debajo = [];
+  tocadas = [];
+  miniVideo = null;
   aDedo.clear();
   scanState = 'idle';
   people.forEach((p) => p.tracks.forEach((k) => k.shots.forEach((s) => {
@@ -9534,8 +9781,11 @@ function matchFaces(tracks, faces, canvas, t, fr) {
     // Una detección floja solo vale donde ya estaba la cara. Si no, al girarse alguien, la máscara se iba a un adorno cercano
     const floja = f.yu && f.score < 0.68;
     if (!(d <= (floja ? Math.min(lim, Math.max(0.02, k.fw * 0.6)) : lim) && sd <= (floja ? 0.35 : 0.9))) return;
+    // Entre la cara y la postura solo se pasa si están pegadas: si no, una arruga de la ropa se enganchaba a la cabeza
+    const pegada = f.cuerpo || (k.raw[k.raw.length - 1] || {}).cuerpo;
+    if (pegada && d > 0.9 * Math.max(k.fw, f.fw)) return;
     // Si la cara reaparece en otro sitio, la cabeza tiene que haber ido hacia allí. Si no, es otra cara, una mano o un dibujo
-    if (fr && k.fw >= 0.08 && d > k.fw * (k.missed ? 0.35 : 0.5)) {
+    if (fr && !f.cuerpo && k.fw >= 0.08 && d > k.fw * (k.missed ? 0.35 : 0.5)) {
       if (!cabezas.has(k)) cabezas.set(k, cabezaEn(k, fr));
       const c = cabezas.get(k), v = facePoint(f, t);
       vigila.n++;
@@ -9549,24 +9799,135 @@ function matchFaces(tracks, faces, canvas, t, fr) {
     if (used.has(k) || used.has(f)) return;
     used.add(k);
     used.add(f);
-    if (t - k.t > 0.35) k.lost.push([k.t, t]);
+    if (t - k.t > (f.cuerpo || (k.raw[k.raw.length - 1] || {}).cuerpo ? 0.8 : 0.35)) k.lost.push([k.t, t]);
     Object.assign(k, { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: Math.max(k.max || 0, f.score) });
     if (f.yu) {
       k.yu = (k.yu || 0) + 1;
       k.yuSuma = (k.yuSuma || 0) + f.score;
       k.yuMax = Math.max(k.yuMax || 0, f.score);
     }
-    k.raw.push(facePoint(f, t));
+    if (f.cuerpo) k.cuerpo = (k.cuerpo || 0) + 1;
+    k.raw.push(Object.assign(facePoint(f, t), f.cuerpo ? { cuerpo: true } : null));
     addShot(k, canvas, f, t);
   });
   live.forEach((k) => { if (!used.has(k)) k.missed++; });
   faces.forEach((f) => {
     // Con mala nota, el detector nuevo puede seguir a una cara que ya se veía, pero no empezar una nueva
     if (used.has(f) || f.cerca || (f.yu && f.score < 0.6)) return;
-    const k = { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: f.score, lost: [], raw: [facePoint(f, t)], shots: [], yu: f.yu ? 1 : 0, yuSuma: f.yu ? f.score : 0, yuMax: f.yu ? f.score : 0 };
+    const k = { x: f.cx, y: f.cy, fw: f.fw, t: t, missed: 0, max: f.score, lost: [], raw: [Object.assign(facePoint(f, t), f.cuerpo ? { cuerpo: true } : null)], shots: [], yu: f.yu ? 1 : 0, yuSuma: f.yu ? f.score : 0, yuMax: f.yu ? f.score : 0, cuerpo: f.cuerpo ? 1 : 0 };
     addShot(k, canvas, f, t);
     tracks.push(k);
   });
+}
+
+// Dónde estaba una cara en un momento, entre los dos puntos más cercanos. null si no se sabe
+function posicionEn(k, t) {
+  const r = k.raw;
+  if (t < r[0].time || t > r[r.length - 1].time) return null;
+  let i = 0;
+  while (i < r.length - 2 && r[i + 1].time < t) i++;
+  const a = r[i], b = r[i + 1] || a;
+  if (b.time - a.time > 1.6) return null;
+  const u = b.time > a.time ? clamp((t - a.time) / (b.time - a.time), 0, 1) : 0;
+  return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, size: a.size + (b.size - a.size) * u };
+}
+// Un punto suelto, lejos de los de antes y de los de después, es un despiste: fuera
+function quitaSaltos(k) {
+  if (!k.cuerpo || k.raw.length < 5) return;
+  const medio = (l) => l.sort((a, b) => a - b)[l.length >> 1];
+  const malos = k.raw.filter((p, i) => {
+    const antes = k.raw.slice(0, i).filter((q) => p.time - q.time <= 1.2), luego = k.raw.slice(i + 1).filter((q) => q.time - p.time <= 1.2), v = antes.concat(luego);
+    if (!antes.length || !luego.length || v.length < 3) return false;
+    const m = { x: medio(v.map((q) => q.x)), y: medio(v.map((q) => q.y)) };
+    return entrePuntos(p, m) > 0.6 * Math.max(p.size, medio(v.map((q) => q.size)));
+  });
+  if (!malos.length || malos.length > k.raw.length * 0.25) return;
+  k.raw = k.raw.filter((p) => !malos.includes(p));
+  k.lost = [];
+  k.raw.forEach((p, i) => {
+    const q = k.raw[i - 1];
+    if (q && p.time - q.time > (p.cuerpo || q.cuerpo ? 0.8 : 0.35)) k.lost.push([q.time, p.time]);
+  });
+  apunta('saltos quitados: ' + malos.length + ', en ' + malos.slice(0, 6).map((p) => p.time.toFixed(1)).join(' / ') + ' s');
+}
+// La postura se queda corta con el tamaño de la cabeza: se usa uno de los más grandes de ese rato, con algo de margen
+function tallaCabezas(k) {
+  if (!k.cuerpo) return;
+  const tallas = k.raw.map((p) => {
+    const l = k.raw.filter((q) => Math.abs(q.time - p.time) <= 2.5).map((q) => q.size).sort((a, b) => a - b);
+    return l[Math.min(l.length - 1, Math.floor(l.length * 0.8))];
+  });
+  k.raw.forEach((p, i) => { if (p.cuerpo) p.size = clamp(Math.max(p.size, tallas[i]) * 1.15, 0.03, 0.6); });
+}
+// Una cara vista pocas veces, y siempre encima de otra que se ha visto mucho, es la misma repetida
+function quitaRepetidas(lista) {
+  for (let i = lista.length - 1; i >= 0; i--) {
+    const k = lista[i];
+    if (k.raw.length > 5) continue;
+    const repetida = lista.some((o) => {
+      if (o === k || o.raw.length < 8) return false;
+      let n = 0, c = 0;
+      k.raw.forEach((p) => {
+        const w = posicionEn(o, p.time);
+        if (!w) return;
+        n++;
+        if (entrePuntos(p, w) <= 0.5 * Math.max(p.size, w.size)) c++;
+      });
+      return n >= Math.max(1, k.raw.length * 0.6) && c >= n * 0.8;
+    });
+    if (repetida) lista.splice(i, 1);
+  }
+}
+// Dos recorridos que van por el mismo sitio a la vez son la misma cabeza: se funden en uno
+function fundeRecorridos(tracks) {
+  const en = (k, t) => {
+    const r = k.raw;
+    if (t < r[0].time || t > r[r.length - 1].time) return null;
+    let i = 0;
+    while (i < r.length - 2 && r[i + 1].time < t) i++;
+    const a = r[i], b = r[i + 1] || a;
+    if (b.time - a.time > 1.6) return null;
+    const u = b.time > a.time ? clamp((t - a.time) / (b.time - a.time), 0, 1) : 0;
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, size: a.size + (b.size - a.size) * u };
+  };
+  let fundidos = 0;
+  for (let i = 0; i < tracks.length; i++) {
+    for (let j = i + 1; j < tracks.length; j++) {
+      const a = tracks[i], b = tracks[j];
+      if (!a.cuerpo && !b.cuerpo) continue;
+      // Si salen las dos en el mismo fotograma y separadas, son dos cabezas de verdad, por ejemplo mejilla con mejilla
+      if (a.raw.filter((v) => b.raw.some((w) => Math.abs(w.time - v.time) < 0.01 && entrePuntos(v, w) > (v.cuerpo && w.cuerpo ? 0.7 : 0.35) * Math.max(v.size, w.size))).length >= 2) continue;
+      let n = 0, c = 0;
+      [[a, b], [b, a]].forEach(([p, q]) => p.raw.forEach((v) => {
+        const w = en(q, v.time);
+        if (!w) return;
+        n++;
+        if (entrePuntos(v, w) <= 0.75 * Math.min(0.5, Math.max(v.size, w.size))) c++;
+      }));
+      if (!n || c < n * 0.6) continue;
+      const raw = [];
+      a.raw.concat(b.raw).sort((p, q) => p.time - q.time).forEach((v) => {
+        const u = raw[raw.length - 1];
+        // En el mismo fotograma manda la cara, no la postura
+        if (u && v.time - u.time < 0.01) { if (u.cuerpo && !v.cuerpo) raw[raw.length - 1] = v; return; }
+        raw.push(v);
+      });
+      const ult = a.t >= b.t ? a : b, shots = a.shots.concat(b.shots).sort((p, q) => q.q - p.q);
+      shots.slice(3).forEach((s) => { if (s.c) { s.c.width = 0; s.c.height = 0; } });
+      Object.assign(a, {
+        x: ult.x, y: ult.y, fw: ult.fw, t: raw[raw.length - 1].time, raw: raw, lost: [], shots: shots.slice(0, 3),
+        max: Math.max(a.max || 0, b.max || 0), yu: (a.yu || 0) + (b.yu || 0), yuSuma: (a.yuSuma || 0) + (b.yuSuma || 0),
+        yuMax: Math.max(a.yuMax || 0, b.yuMax || 0), cuerpo: (a.cuerpo || 0) + (b.cuerpo || 0)
+      });
+      raw.forEach((v, m) => {
+        if (m && v.time - raw[m - 1].time > (v.cuerpo || raw[m - 1].cuerpo ? 0.8 : 0.35)) a.lost.push([raw[m - 1].time, v.time]);
+      });
+      tracks.splice(j, 1);
+      j = i;
+      fundidos++;
+    }
+  }
+  if (fundidos) apunta('recorridos fundidos: ' + fundidos);
 }
 
 const CHECKS = [['near', false, 1], ['near', true, 1], ['near', false, 0.72], ['far', false, 1], ['far', true, 1]];
@@ -9615,7 +9976,8 @@ const entrePuntos = (p, q) => Math.hypot(q.x - p.x, ((q.y - p.y) * dispH) / disp
 // La cara vuelve enseguida y cerca de donde se perdió
 function vuelveCerca(a, b) {
   const p = a.raw[a.raw.length - 1], q = b.raw[0], hueco = q.time - p.time;
-  return hueco > 0 && hueco <= HUECO_MAX && entrePuntos(p, q) <= Math.max(p.size, q.size) && Math.abs(Math.log(q.size / p.size)) <= 0.7;
+  const talla = (l) => l.map((v) => v.size).sort((x, y) => x - y)[l.length >> 1], sp = talla(a.raw.slice(-5)), sq = talla(b.raw.slice(0, 5));
+  return hueco > 0 && hueco <= HUECO_MAX && entrePuntos(p, q) <= Math.max(sp, sq) && Math.abs(Math.log(sq / sp)) <= 0.7;
 }
 function buscaPuentes(list) {
   list.forEach((a) => {
@@ -9638,7 +10000,7 @@ function groupPeople(list) {
     out.forEach((p) => {
       if (p.tracks.some((q) => k.raw[0].time <= q.t + 0.1 && k.t >= q.raw[0].time - 0.1)) return;
       if (!p.tracks.some((q) => vuelveCerca(q, k) || vuelveCerca(k, q))) return;
-      const s = Math.max(...p.tracks.map((q) => q.look.reduce((m, v, i) => m + Math.min(v, k.look[i]), 0)));
+      const s = Math.max(...p.tracks.map((q) => q.look.reduce((m, v, i) => m + Math.min(v, k.look[i]), 0))) + (k.cuerpo || p.tracks.some((q) => q.cuerpo) ? 0.35 : 0);
       if (s > bs) { bs = s; best = p; }
     });
     if (best) { best.tracks.push(k); best.sure = best.sure || k.sure; }
@@ -9830,17 +10192,22 @@ function creaMinis(paso) {
   };
 }
 // Donde no se ve la cara, la máscara sigue a la cabeza, hacia atrás y hacia delante
-async function sigueCabezas(personas, fr) {
+async function sigueCabezas(personas, fr, soloTapadas) {
   if (fr.length < 2) return;
   const W = fr[0].w, H = fr[0].h, t0 = performance.now(), tope = measuredSlow ? 8000 : 15000;
   const donde = new Map(fr.map((f, i) => [f.t, i])), vistas = fr.map(() => []);
-  people.forEach((p) => p.tracks.forEach((k) => k.raw.forEach((q) => {
+  people.filter((p) => !soloTapadas || personCoverState(p) !== 'none').forEach((p) => p.tracks.forEach((k) => k.raw.forEach((q) => {
     const i = donde.get(q.time);
     if (i !== undefined) vistas[i].push({ k: k, x: q.x * W, y: q.y * H, ancho: q.size * W });
   })));
+  let choque = null;
   const sigueDesde = (k, q, i0, dir, seg) => self.TapaSeguidor.sigue(fr, i0, dir, { x: q.x * W, y: q.y * H, ancho: q.size * W }, {
     segundos: seg,
-    choca: (i, x, y, ancho) => vistas[i].some((v) => v.k !== k && Math.hypot(v.x - x, v.y - y) < ancho * 0.35),
+    choca: (i, x, y, ancho) => {
+      const v = vistas[i].find((c) => c.k !== k && Math.hypot(c.x - x, c.y - y) < ancho * 0.35);
+      if (v) choque = v.k;
+      return !!v;
+    },
     tapada: (i, x, y) => vistas[i].some((v) => v.k !== k && Math.abs(v.x - x) < v.ancho * 0.5 && Math.abs(v.y - y) < v.ancho * 0.7)
   });
   const tareas = [];
@@ -9857,12 +10224,14 @@ async function sigueCabezas(personas, fr) {
     k.finAntes = k.finDespues = 'tiempo';
     k.parAntes = k.parDespues = null;
     k.camAntes = k.camDespues = false;
-    const seg = sure ? 30 : mejor >= 0.4 && k.raw.length >= 8 ? 10 : 2;
+    const seg = soloTapadas ? 30 : porCuerpo.n ? (sure ? 6 : k.raw.length >= 4 ? 2 : 0.7) : (sure ? 30 : mejor >= 0.4 && k.raw.length >= 8 ? 10 : 2);
     for (const dir of [-1, 1]) {
       if (trackCancelRequested) throw new Error('__CANCEL__');
       const q = dir < 0 ? k.raw[0] : k.raw[k.raw.length - 1], i0 = donde.get(q.time);
       if (i0 === undefined || performance.now() - t0 > tope) continue;
+      choque = null;
       const r = sigueDesde(k, q, i0, dir, seg);
+      k[dir < 0 ? 'chocaAntes' : 'chocaDespues'] = r.fin === 'otra' ? choque : null;
       let pts = r.puntos.map((p) => ({ time: p.t, x: clamp(p.x / W, 0, 1), y: clamp(p.y / H, 0, 1), size: clamp(q.size * 1.05 * clamp(p.ancho / (q.size * W), 0.95, 1.15), 0.03, 1.2), rot: 0 }));
       if (dir < 0) pts.reverse();
       if (pts.length > 2) pts = buildFaceKeyframes(pts, []);
@@ -9950,6 +10319,8 @@ async function findPeople(opts) {
     const fases = [], fase = (n) => { const t = performance.now(); fases.push(n + ' ' + ((t - fase.t) / 1000).toFixed(1) + ' s'); fase.t = t; };
     fase.t = performance.now();
     Object.assign(vigila, { n: 0, no: 0, ms: 0 });
+    debajo = [];
+    Object.assign(porCuerpo, { n: 0, ms: 0, vistas: 0, falla: false });
     perfMetrics.detectMsTotal = perfMetrics.detectFrames = perfMetrics.detecciones = 0;
     const minis = !photoModeNow ? creaMinis(paso) : null;
     try {
@@ -9996,7 +10367,8 @@ async function findPeople(opts) {
       if (yu && !giro) {
         const escalas = [];
         const sinMirar = [];
-        let ultimo = firstTs, intentos = 0, vuelta = 0;
+        const repasos = { n: 0, caras: 0 };
+        let ultimo = firstTs, intentos = 0, vuelta = 0, pideCuerpo = 0, proxCuerpo = 0;
         const vivos = () => tracks.filter((k) => ultimo - k.t <= 1.5 && k.raw.length >= 3).length;
         try {
           // Con una o dos caras ya localizadas, uno de cada dos fotogramas se resuelve mirando solo donde estaban
@@ -10006,10 +10378,15 @@ async function findPeople(opts) {
             else if (minis) minis.guarda(canvas, t);
             let faces = vista;
             const nearList = [], miro = vista !== sinMirar;
-            // Cada segundo, el de siempre mira la imagen entera: ve las caras enormes que al nuevo se le pueden escapar
-            if (vuelta++ % 10 === 0) {
-              const grandes = await buscaCaras(st, canvas, 'rapido', [], 0);
-              faces = vista.concat(grandes.filter((g) => !vista.some((f) => trackDist(f, { x: g.cx, y: g.cy }) < 0.7 * Math.max(f.fw, g.fw))));
+            // El de siempre mira la imagen entera cada medio segundo. Si el nuevo no ve a nadie claro, mira en todos los fotogramas,
+            // por si es una de las caras que el nuevo no ve
+            const vez = vuelta++, repasa = vez % 3 === 0, nadie = miro && !vista.some((f) => f.score >= 0.68);
+            if (repasa || nadie) {
+              const otras = await buscaCaras(st, canvas, 'rapido', [], 0);
+              const solo = otras.filter((g) => !vista.some((f) => trackDist(f, { x: g.cx, y: g.cy }) < 0.7 * Math.max(f.fw, g.fw)));
+              faces = vista.concat(solo);
+              repasos.n++;
+              repasos.caras += solo.length;
             }
             // Las caras que el detector nuevo no ve en este fotograma las sigue el de siempre
             tracks.forEach((k) => {
@@ -10020,6 +10397,10 @@ async function findPeople(opts) {
             nearList.splice(4);
             // Mirar cerca sirve para seguir a quien ya se veía, no para empezar caras nuevas
             if (nearList.length) faces = mergeFaces(faces.concat((await buscaCaras(st, canvas, false, nearList, 0)).map((f) => ({ ...f, cerca: true }))));
+            // Quien se acaba de perder puede volver por el mismo sitio: se mira ahí durante 6 s
+            const perdidas = !repasa ? [] : tracks.filter((k) => t - k.t > 0.6 && t - k.t <= 6 && k.raw.length >= 4 && !faces.some((f) => trackDist(f, k) < k.fw * 2))
+              .sort((a, b) => b.t - a.t).slice(0, 2).map((k) => ({ x: k.x, y: k.y, fw: k.fw, grow: 1, lejos: true }));
+            if (perdidas.length) faces = mergeFaces(faces.concat(await buscaCaras(st, canvas, false, perdidas, 0)));
             // Compara el tamaño de la misma cara en los dos detectores, para el registro
             const clara = escalas.length < 10 && intentos < 25 ? vista.find((f) => f.score >= 0.75) : null;
             if (clara) {
@@ -10028,10 +10409,32 @@ async function findPeople(opts) {
               const g = otras.find((f) => trackDist(f, { x: clara.cx, y: clara.cy }) < clara.fw * 0.5);
               if (g) escalas.push(g.fw / clara.fw);
             }
+            // Si falta alguien a quien se seguía, o no se ve ninguna cara clara, la postura del cuerpo dice dónde está la cabeza
+            const falta = tracks.some((k) => k.raw.length >= 3 && k.t < t && t - k.t <= 1.5 && !faces.some((f) => trackDist(f, k) < k.fw * 0.9));
+            // Una cara nueva con nota justa puede no serlo: hasta verla varias veces, se sigue mirando la postura
+            const caraBuena = faces.some((f) => f.score >= 0.8 || (f.score >= 0.68 && tracks.some((k) => (k.yu || 0) >= 5 && trackDist(f, k) < k.fw * 0.7)));
+            pideCuerpo = falta || !caraBuena ? pideCuerpo + 1 : 0;
+            if ((pideCuerpo >= 2 || QS.get('postura') === '1') && t >= proxCuerpo) {
+              proxCuerpo = t + porCuerpo.cada - 0.01;
+              const cabezas = [];
+              (await cabezasPorPostura(st, canvas)).forEach((h) => {
+                const c = { x: h.x, y: h.y }, d = (v) => trackDist({ cx: h.x, cy: h.y }, v);
+                // Si ya se ve su cara, no hace falta
+                if (faces.some((f) => trackDist(f, c) < 0.9 * Math.max(f.fw, h.r))) return;
+                if (cabezas.some((o) => trackDist(o, c) < 1.1 * Math.max(o.fw, h.r))) return;
+                const k = tracks.filter((v) => t - v.t <= 1.5 && d(v) < 1.2 * Math.max(v.fw, h.r)).sort((a, b) => d(a) - d(b))[0];
+                // El tamaño, el de su cara si ya se vio. Si no, el que dice la postura, sin encoger de golpe
+                const propio = clamp(1.16 * h.r, 0.08, 0.34);
+                cabezas.push({ cx: h.x, cy: h.y, fw: !k ? propio : (k.cuerpo === k.raw.length ? clamp(Math.max(k.fw * 0.97, propio), 0.08, 0.34) : k.fw), score: 0.5, cuerpo: true });
+              });
+              faces = faces.concat(cabezas);
+            }
             matchFaces(tracks, faces, canvas, t, minis && minis.lista);
             carasEnVivo(tracks);
           });
           escalas.sort((a, b) => a - b);
+          apunta('yunet: repasos del de siempre ' + repasos.n + ', caras que solo vio él ' + repasos.caras);
+          apunta('yunet: postura, ' + porCuerpo.n + ' fotogramas, ' + Math.round(porCuerpo.ms / Math.max(1, porCuerpo.n)) + ' ms cada uno, ' + porCuerpo.vistas + ' cabezas');
           apunta('yunet: ' + yu.n + ' fotogramas, ' + Math.round(yu.ms / Math.max(1, yu.n)) + ' ms cada uno, escala ' + (escalas.length ? escalas[escalas.length >> 1].toFixed(2) : '?') + ' con ' + escalas.length);
         } catch (err) {
           if (trackCancelRequested || (err && err.message === '__CANCEL__')) throw err;
@@ -10072,6 +10475,10 @@ async function findPeople(opts) {
       return;
     }
     setProgress(tr('facesChecking'), 90);
+    if (porCuerpo.n) {
+      fundeRecorridos(tracks);
+      tracks.forEach((k) => { quitaSaltos(k); tallaCabezas(k); });
+    }
     const keep = [];
     for (const [i, k] of tracks.entries()) {
       if (trackCancelRequested) throw new Error('__CANCEL__');
@@ -10082,13 +10489,19 @@ async function findPeople(opts) {
       let pasa = muyClara || await verifyTrackBackend(st, k, { singleFrame: photoModeNow });
       if (k.yu) {
         const c = k.confirm || 0, porYu = muyClara || (k.yu >= 3 && k.yuMax >= 0.8) || (k.yu >= 5 && yuNota >= 0.66);
-        pasa = porYu || c >= 0.4 || (c >= 0.2 && k.yu >= 3 && yuNota >= 0.6);
+        pasa = porYu || c >= 0.4 || (c >= 0.2 && k.yu >= 3 && yuNota >= 0.6) || (c > 0 && k.raw.length - k.yu >= 5);
         if (porYu) {
           k.confirm = Math.max(c, Math.min(1, k.yu / k.raw.length) * yuNota);
           k.nota = Math.max(k.nota || 0, yuNota);
         }
         if (muyClara) k.sure = true;
         else if (!porYu && k.yuMax < 0.7) k.sure = false;
+      }
+      // Una cabeza que solo se ve por la postura cuenta si sale varias veces
+      if (!pasa && k.cuerpo >= 4) {
+        pasa = true;
+        k.confirm = Math.max(k.confirm || 0, 0.4);
+        k.sure = false;
       }
       if (pasa) {
         if (brief && k.confirm < 0.4 && (k.max || 0) < 0.6) continue;
@@ -10097,6 +10510,7 @@ async function findPeople(opts) {
       }
       await sleep(0);
     }
+    if (!photoModeNow) quitaRepetidas(keep);
     fase('comprobar');
     const fuera = photoModeNow ? [] : tracks.filter((k) => !keep.includes(k)).sort((a, b) => (b.max || 0) - (a.max || 0));
     if (fuera.length) apunta('descartadas ' + fuera.length + ': ' + fuera.slice(0, 15).map((k) => k.raw[0].time.toFixed(1) + 's en ' + Math.round(k.raw[0].x * 100) + ',' + Math.round(k.raw[0].y * 100) + ' nota ' + Math.round((k.max || 0) * 100) + ' comp ' + Math.round((k.confirm || 0) * 100) + (k.yu ? ' yu ' + k.yu + '/' + Math.round(100 * (k.yuMax || 0)) : '')).join(' | '));
@@ -10116,6 +10530,7 @@ async function findPeople(opts) {
     if (minis && nuevas.length) {
       setProgress(tr('facesChecking'), 95);
       await sigueCabezas(nuevas, minis.lista);
+      nuevas = juntaPersonas(nuevas);
     }
     fase('seguir');
     if (!photoModeNow) nuevas.forEach(unePistas);
@@ -10125,6 +10540,7 @@ async function findPeople(opts) {
     apunta('tiempos: ' + fases.join(', ') + '; ' + perfMetrics.detecciones + ' detecciones');
     if (opts.autoCoverSure && people.length) {
       coverPeople(people.slice(), true);
+      if (debajo && debajo.length) apunta('debajo de otra máscara: ' + debajo.length);
     }
     people.forEach((p, i) => p.tracks.forEach((k) => {
       const l = layers.find((v) => v.id === k.capa) || layers.find((v) => v.person === p.id && !v.off);
@@ -10139,6 +10555,7 @@ async function findPeople(opts) {
         ', comp ' + Math.round((k.confirm || 0) * 100) + '%' +
         ', nota ' + Math.round((k.nota || 0) * 100) + '%' +
         (k.yu ? ', yu ' + k.yu + ' media ' + Math.round((100 * k.yuSuma) / k.yu) + ' max ' + Math.round(100 * (k.yuMax || 0)) : '') +
+        (k.cuerpo ? ', cuerpo ' + k.cuerpo : '') +
         ', tapada ' + covTxt + tamTxt +
         ', finAntes ' + (k.finAntes || '-') + (k.parAntes != null ? ' (' + k.parAntes.toFixed(2) + ')' : '') +
         ', finDespues ' + (k.finDespues || '-') + (k.parDespues != null ? ' (' + k.parDespues.toFixed(2) + ')' : ''));
@@ -10160,7 +10577,7 @@ async function findPeople(opts) {
     }
     } finally {
       cierraYunet();
-      if (minis) minis.cierra();
+      if (minis) { miniVideo = scanState === 'done' ? minis.lista.slice() : null; minis.cierra(); }
     }
   });
   if (scanState === 'busy') scanState = 'idle';
@@ -10217,6 +10634,8 @@ function unePistas(p) {
   const simple = (l) => (l.length > 2 ? buildFaceKeyframes(l, []) : l);
   for (let n = 0; n + 1 < ks.length; n++) {
     const A = ks[n], B = ks[n + 1], t0 = ult(A).time, t1 = B.raw[0].time, medio = (t0 + t1) / 2;
+    // Dos tramos que se pisan ya se tapan cada uno por su lado
+    if (t1 <= t0 + 0.05) continue;
     // Cada recorrido se comprueba donde sí se vio la cara, a los dos lados del hueco
     const pasa = (l, t, q) => {
       const m = en(l, t);
@@ -10292,6 +10711,7 @@ function unePistas(p) {
 }
 function coverPeople(list, on, rehacer) {
   if (exporting) return;
+  if (toqueEnCaja && !on && list.length === 1) return;
   list.forEach((p) => {
     if (on) p.aceptada = false;
     if (on && personCoverState(p) === 'full') return;
@@ -10527,7 +10947,12 @@ function renderSimpleUI() {
   const doubt = people.filter((p) => !p.sure);
   if (simpleFaceGrid) simpleFaceGrid.replaceChildren(...sure.map((p, i) => faceTile(p, i)));
   const simpleTapHintEl = $('simpleTapHint');
-  if (simpleTapHintEl) simpleTapHintEl.classList.toggle('hidden', !(isPhotoMode() && scanState !== 'busy'));
+  if (simpleTapHintEl) {
+    const clave = isPhotoMode() ? 'simpleTapHint' : 'simpleTapHintVideo';
+    simpleTapHintEl.classList.toggle('hidden', !videoLoaded || scanState === 'busy');
+    simpleTapHintEl.setAttribute('data-i18n', clave);
+    simpleTapHintEl.textContent = tr(clave);
+  }
   if (simpleDoubtGrid) simpleDoubtGrid.replaceChildren(...doubt.map((p, i) => faceTile(p, sure.length + i)));
   if (simpleDoubtBox) simpleDoubtBox.classList.toggle('hidden', !doubt.length);
   if (simpleDoubtTitle) simpleDoubtTitle.textContent = tr('facesDoubt', { n: doubt.length });
@@ -10646,6 +11071,53 @@ if (simpleToggleAllBtn) {
   mideBarra();
   if (window.ResizeObserver) new ResizeObserver(mideBarra).observe(barra);
 }
+// Cuándo se tocó por última vez un botón de tamaño, para no contar el mismo toque dos veces
+var dedoPaso = 0;
+// En Sencillo, dos botones para ir de 0,1 en 0,1 s, a la derecha del play. El sonido va a la derecha de la tira, con la hora debajo
+{
+  const tira = $('simpleFilmstripTrack'), sonido = $('simpleMuteBtn'), hora = $('simpleTimeText');
+  if (tira && sonido && hora) {
+    const lado = document.createElement('div'), grupo = document.createElement('div');
+    lado.className = 'simple-lado';
+    grupo.className = 'simple-pasos';
+    tira.before(grupo);
+    tira.after(lado);
+    lado.append(sonido, hora);
+    [['b01', -0.1], ['f01', 0.1]].forEach(([id, d]) => {
+      const b = $(id).cloneNode(true);
+      b.removeAttribute('id');
+      b.disabled = false;
+      bindRepeatNudge(b, () => {
+        if (!videoLoaded || isPhotoMode() || loading || exporting || tracking) return;
+        if (playing) pause();
+        seekTo(clamp(+(curTime + d).toFixed(3), 0, duration));
+      });
+      grupo.appendChild(b);
+    });
+  }
+}
+// La pista de tocar la cara, en una sola línea. Si en un idioma no cabe, la letra baja un poco, y si aun así no cabe, pasa a dos
+{
+  const pista = $('simpleTapHint');
+  const ajusta = () => {
+    pista.style.fontSize = pista.style.whiteSpace = '';
+    if (!pista.clientWidth) return;
+    const base = parseFloat(getComputedStyle(pista).fontSize);
+    let t = base;
+    while (pista.scrollWidth > pista.clientWidth + 1 && t > base * 0.84) {
+      t -= 0.25;
+      pista.style.fontSize = t + 'px';
+    }
+    if (pista.scrollWidth > pista.clientWidth + 1) {
+      pista.style.fontSize = '';
+      pista.style.whiteSpace = 'normal';
+    }
+  };
+  if (pista) {
+    new MutationObserver(ajusta).observe(pista, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', ajusta);
+  }
+}
 // La detección puede fallar: se recuerda justo cuando se va a compartir
 {
   const p = document.createElement('p');
@@ -10709,6 +11181,7 @@ if (simpleFilmstripTrack) {
 }
 
 function renderPeople() {
+  separaDebajo();
   if (!faceGridSure || !faceGridDoubt || !faceDoubtBox || !faceDoubtTitle) return;
   const sure = people.filter((p) => p.sure), doubt = people.filter((p) => !p.sure);
   faceGridSure.replaceChildren(...sure.map((p, i) => faceTile(p, i)));
@@ -10770,6 +11243,7 @@ function renderFaceBoxes() {
     if (showSimple && isPhotoMode() && p.manual && cov && lMan) {
       const bar = document.createElement('div');
       bar.className = 'dedo-size-btns';
+      bar.style.pointerEvents = 'auto';
       const boxH = s.size * 1.3 * (dispW / dispH);
       const topPct = s.y * 100 + boxH * 50;
       if (topPct > 84) {
@@ -10802,8 +11276,11 @@ function renderFaceBoxes() {
         sb.className = 'dedo-size-btn';
         sb.textContent = txt;
         sb.setAttribute('aria-label', tr('size'));
+        // En el móvil, la imagen se queda con el toque y el clic no llega: se atiende al levantar el dedo
+        sb.style.pointerEvents = 'auto';
         sb.onpointerdown = (e) => { e.stopPropagation(); };
-        sb.onclick = (e) => { e.preventDefault(); e.stopPropagation(); escala(factor); };
+        sb.onpointerup = (e) => { e.preventDefault(); e.stopPropagation(); dedoPaso = performance.now(); escala(factor); };
+        sb.onclick = (e) => { e.preventDefault(); e.stopPropagation(); if (performance.now() - dedoPaso > 700) escala(factor); };
         bar.appendChild(sb);
       });
       faceBoxes.appendChild(bar);
@@ -12077,6 +12554,7 @@ async function confirmaCaras(faltan) {
 renderBtn.onclick = async () => {
   if (!videoLoaded || !videoFile) { await showAlertDialog(tr('loadVideoFirst')); return; }
   if (exporting || tracking) return;
+  separaDebajo();
   const faltan = people.filter((p) => personCoverState(p) !== 'full' && (p.sure || !p.aceptada));
   const vis = faltan.length;
   exportHadFaceWarn = vis > 0;

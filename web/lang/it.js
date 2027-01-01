@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["it"] = {
  "catSymbols": "Simboli",
  "languageLabel": "Lingua",
  "privacyTitle": "Privacy e modalità aereo",
- "privacyText": "Nulla lascia il tuo dispositivo. Una volta caricata la pagina, puoi attivare la modalità aereo e continuare a scegliere video o foto, modificare ed esportare offline. Il tracciamento automatico dei volti (~11–23 MB) e il codificatore audio opzionale per mascherare le voci (~2 MB) vengono scaricati localmente la prima volta se necessari.",
+ "privacyText": "Nulla lascia il tuo dispositivo. Una volta caricata la pagina, puoi attivare la modalità aereo e continuare a scegliere video o foto, modificare ed esportare offline. Il tracciamento automatico dei volti (~15–20 MB) e il codificatore audio opzionale per mascherare le voci (~2 MB) vengono scaricati localmente la prima volta se necessari.",
  "airplaneReadyBtn": "Prepara modalità aereo completa",
- "airplaneDownloading": "Download file locali (~11–25 MB)…",
+ "airplaneDownloading": "Download file locali (~15–22 MB)…",
  "airplaneReadyOk": "I file locali (tracciamento volti e codificatore audio se il browser lo richiede) sono salvati sul dispositivo. Tutte le funzioni sono pronte in modalità aereo.",
  "airplaneOfflineErr": "Impossibile scaricare (offline?). Connettiti una volta per prepararlo.",
  "helpFlow": "<b>1.</b> Scegli un video o una foto · <b>2.</b> Aggiungi i livelli che vuoi · <b>3.</b> Regola posizione, dimensione o tracciamento · <b>4.</b> Esporta.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["it"] = {
  "resetRotation": "Azzera rotazione (0°)",
  "backToVideo": "Torna all’anteprima",
  "airplaneModalBody": "Tutta l’elaborazione avviene sul tuo telefono o computer, senza caricare nulla su alcun server. Non serve scollegarsi, ma per maggiore tranquillità, ora che la pagina è caricata puoi attivare la modalità aereo prima di scegliere video o foto e lavorare comunque offline.",
- "airplaneModalFaceNote": "Per avere tutte le funzioni offline (tracciamento volti e copertura voci in ogni browser), salva prima questi file locali (~11–25 MB) e poi attiva la modalità aereo. Per coprire i volti a mano o esportare senza audio non serve altro.",
+ "airplaneModalFaceNote": "Per avere tutte le funzioni offline (tracciamento volti e copertura voci in ogni browser), salva prima questi file locali (~20–22 MB) e poi attiva la modalità aereo. Per coprire i volti a mano o esportare senza audio non serve altro.",
  "dontShowAgain": "Non mostrare più questo avviso",
  "airplaneGotIt": "Ho capito",
  "tourBtnTitle": "Tutorial passo passo",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["it"] = {
  "legalTermsBody": "Questo strumento è fornito «così com’è», senza garanzie di alcun tipo. Controlla sempre il file esportato prima di condividerlo e assicurati di avere i diritti o le autorizzazioni necessarie sul contenuto.",
  "legalLicensesHeading": "Licenze open source",
  "legalMediabunnyDesc": "Demux/mux MP4 e MOV nel browser (non modificato). Licenza MPL-2.0 — codice sorgente:",
- "legalMediapipeDesc": "Rilevamento volti locale e modello BlazeFace (Google LLC). Licenza Apache-2.0 — codice sorgente:",
+ "legalMediapipeDesc": "Rilevamento volti locale e modello BlazeFace / BlazePose (Google LLC). Licenza Apache-2.0 — codice sorgente:",
  "legalOwnDesc": "Il resto del codice, l’elaborazione vocale, il decoder GIF e le icone vettoriali appartengono ad Anonify. La codifica video usa WebCodecs nativo del browser e le emoji provengono dal sistema operativo.",
  "legalFullTextBtn": "Apri i testi completi delle licenze (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Mostra il tutorial all’avvio",
@@ -560,5 +560,7 @@ Object.assign(window.TAPA_I18N.DICT["it"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["it"], {"timeLeft":"Tempo rimanente","timeElapsed":"Tempo trascorso"});
-Object.assign(window.TAPA_I18N.DICT["it"], {"legalYunetDesc":"Rilevamento locale dei volti sui dispositivi lenti (Shiqi Yu). Licenza MIT — codice sorgente:","legalOnnxDesc":"Motore che esegue YuNet nel browser (Microsoft). Licenza MIT — codice sorgente:"});
+Object.assign(window.TAPA_I18N.DICT["it"], {"legalYunetDesc":"Rilevamento locale dei volti nei video (Shiqi Yu). Licenza MIT — codice sorgente:","legalOnnxDesc":"Motore che esegue YuNet nel browser (Microsoft). Licenza MIT — codice sorgente:"});
 Object.assign(window.TAPA_I18N.DICT["it"], {"resultReview":"Controlla tutto prima di condividere: potrebbe essere sfuggito qualche volto."});
+Object.assign(window.TAPA_I18N.DICT["it"], {"simpleTapHintVideo":"Manca un volto? Metti in pausa il video e toccalo."});
+Object.assign(window.TAPA_I18N.DICT["it"], {"descargaAsk":"Per trovare i volti bisogna scaricare il rilevatore sul tuo dispositivo (~15–20 MB). Solo la prima volta. Se preferisci di no, puoi coprire i volti toccandoli."});

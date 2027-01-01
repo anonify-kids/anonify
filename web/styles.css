@@ -2665,3 +2665,12 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
     :root .shell.has-media :is(.simple-scroll-body, .side-scroll, .layers-list) { scrollbar-width: thin; scrollbar-color: var(--accent) var(--line); }
   }
 }
+
+/* Sencillo: play, saltos de 0,1 s, la tira y, a la derecha, el sonido con la hora debajo */
+.simple-scrub-row .simple-pasos { display: flex; flex: none; gap: .25rem; }
+.simple-scrub-row .simple-pasos .btn-icon { width: auto; min-width: 0; padding: 0 .4rem; gap: .18rem; font-size: .74rem; }
+.simple-scrub-row .simple-filmstrip-track { flex: 1 1 auto; min-width: 0; }
+.simple-scrub-row .simple-lado { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: .22rem; min-width: 2.9rem; }
+.simple-scrub-row .simple-lado .simple-time-text { min-width: 0; margin: 0; font-size: .74rem; line-height: 1; text-align: center; }
+.mode-photo .simple-pasos { display: none; }
+.simple-tap-hint { overflow: hidden; white-space: nowrap; }

@@ -101,9 +101,9 @@ window.TAPA_I18N.DICT["pt"] = {
  "catSymbols": "Símbolos",
  "languageLabel": "Idioma",
  "privacyTitle": "Privacidade e modo avião",
- "privacyText": "Nada sai do seu dispositivo. Depois de carregada a página, pode ativar o modo avião e continuar a escolher vídeos ou fotos, editar e exportar sem ligação. O seguimento automático de rostos (~11–23 MB) e o codificador de áudio opcional para tapar vozes (~2 MB) são transferidos localmente da primeira vez se necessário.",
+ "privacyText": "Nada sai do seu dispositivo. Depois de carregada a página, pode ativar o modo avião e continuar a escolher vídeos ou fotos, editar e exportar sem ligação. O seguimento automático de rostos (~15–20 MB) e o codificador de áudio opcional para tapar vozes (~2 MB) são transferidos localmente da primeira vez se necessário.",
  "airplaneReadyBtn": "Preparar modo avião completo",
- "airplaneDownloading": "Baixando arquivos locais (~11–25 MB)…",
+ "airplaneDownloading": "Baixando arquivos locais (~15–22 MB)…",
  "airplaneReadyOk": "Os arquivos locais (rastreamento de rostos e codificador de áudio se o navegador precisar) já estão salvos no dispositivo. Todos os recursos estão prontos no modo avião.",
  "airplaneOfflineErr": "Falha ao baixar (sem conexão?). Conecte-se uma vez para preparar.",
  "helpFlow": "<b>1.</b> Escolha um vídeo ou foto · <b>2.</b> Adicione as camadas que quiser · <b>3.</b> Ajuste posição, tamanho ou seguimento · <b>4.</b> Exporte.",
@@ -136,7 +136,7 @@ window.TAPA_I18N.DICT["pt"] = {
  "resetRotation": "Redefinir rotação (0°)",
  "backToVideo": "Voltar à pré-visualização",
  "airplaneModalBody": "Todo o processamento ocorre no seu telemóvel ou computador, sem enviar nada para nenhum servidor. Não precisa de desligar a rede, mas para maior tranquilidade, agora que a página carregou pode ativar o modo avião antes de escolher o vídeo ou a foto e trabalhar sem ligação.",
- "airplaneModalFaceNote": "Para ter todos os recursos offline (rastreamento facial automático e cobertura de vozes em qualquer navegador), salve antes estes arquivos locais (~11–25 MB) e ative o modo avião. Se editar manualmente ou exportar sem áudio, nada extra é necessário.",
+ "airplaneModalFaceNote": "Para ter todos os recursos offline (rastreamento facial automático e cobertura de vozes em qualquer navegador), salve antes estes arquivos locais (~20–22 MB) e ative o modo avião. Se editar manualmente ou exportar sem áudio, nada extra é necessário.",
  "dontShowAgain": "Não mostrar este aviso novamente",
  "airplaneGotIt": "Entendi",
  "tourBtnTitle": "Tutorial passo a passo",
@@ -168,7 +168,7 @@ window.TAPA_I18N.DICT["pt"] = {
  "legalTermsBody": "Esta ferramenta é fornecida «tal como está», sem garantias de qualquer tipo. Reveja sempre o ficheiro exportado antes de o partilhar e certifique-se de que tem os direitos ou permissões necessários sobre o conteúdo.",
  "legalLicensesHeading": "Licenças de código aberto",
  "legalMediabunnyDesc": "Demux/mux MP4 e MOV no navegador (sem modificação). Licença MPL-2.0 — código-fonte:",
- "legalMediapipeDesc": "Detecção facial local e modelo BlazeFace (Google LLC). Licença Apache-2.0 — código-fonte:",
+ "legalMediapipeDesc": "Detecção facial local e modelo BlazeFace / BlazePose (Google LLC). Licença Apache-2.0 — código-fonte:",
  "legalOwnDesc": "O restante do código, o processamento de voz, o decodificador GIF e os ícones vetoriais são próprios do Anonify. A codificação de vídeo usa WebCodecs nativo do navegador e os emojis vêm do sistema operacional.",
  "legalFullTextBtn": "Ver textos completos das licenças (THIRD-PARTY-LICENSES.txt)",
  "tourShowOnStart": "Mostrar tutorial ao iniciar",
@@ -523,7 +523,7 @@ Object.assign(window.TAPA_I18N.DICT["pt"], {
  "exportFile": "Exportar ficheiro",
  "importFile": "Importar ficheiro",
  "projEmpty": "Ainda não há projetos guardados neste navegador.",
- "airplaneDownloading": "A transferir ficheiros locais (~11–25 MB)…",
+ "airplaneDownloading": "A transferir ficheiros locais (~15–22 MB)…",
  "airplaneReadyOk": "Os ficheiros locais (seguimento de rostos e codificador de áudio se o navegador precisar) já estão guardados no dispositivo. Todas as funções estão prontas no modo avião.",
  "airplaneOfflineErr": "Falha ao transferir (sem ligação?). Ligue-se uma vez para preparar.",
  "trackDone": "Seguimento concluído: {n} pontos criados.",
@@ -532,9 +532,9 @@ Object.assign(window.TAPA_I18N.DICT["pt"], {
  "trackUndone": "Seguimento desfeito.",
  "pointsReset": "Pontos redefinidos (pode desfazer).",
  "airplaneReadyBadge": "Todas as funções prontas offline",
- "airplaneModalFaceNote": "Para ter todas as funções offline (seguimento facial automático e cobertura de vozes em qualquer navegador), guarde antes estes ficheiros locais (~11–25 MB) e ative o modo avião. Se editar manualmente ou exportar sem áudio, nada extra é necessário.",
+ "airplaneModalFaceNote": "Para ter todas as funções offline (seguimento facial automático e cobertura de vozes em qualquer navegador), guarde antes estes ficheiros locais (~20–22 MB) e ative o modo avião. Se editar manualmente ou exportar sem áudio, nada extra é necessário.",
  "tourSkip": "Saltar",
- "legalMediapipeDesc": "Deteção facial local e modelo BlazeFace (Google LLC). Licença Apache-2.0 — código-fonte:",
+ "legalMediapipeDesc": "Deteção facial local e modelo BlazeFace / BlazePose (Google LLC). Licença Apache-2.0 — código-fonte:",
  "legalOwnDesc": "O resto do código, o processamento de voz, o descodificador GIF e os ícones vetoriais são próprios do Anonify. A codificação de vídeo usa WebCodecs nativo do navegador e os emojis vêm do sistema operativo.",
  "panLeft": "Mover para a esquerda",
  "panRight": "Mover para a direita",
@@ -603,5 +603,7 @@ Object.assign(window.TAPA_I18N.DICT["pt"], {
 });
 
 Object.assign(window.TAPA_I18N.DICT["pt"], {"timeLeft":"Tempo restante","timeElapsed":"Tempo decorrido"});
-Object.assign(window.TAPA_I18N.DICT["pt"], {"legalYunetDesc":"Deteção facial local em dispositivos lentos (Shiqi Yu). Licença MIT — código-fonte:","legalOnnxDesc":"Motor que executa o YuNet no navegador (Microsoft). Licença MIT — código-fonte:"});
+Object.assign(window.TAPA_I18N.DICT["pt"], {"legalYunetDesc":"Deteção facial local em vídeos (Shiqi Yu). Licença MIT — código-fonte:","legalOnnxDesc":"Motor que executa o YuNet no navegador (Microsoft). Licença MIT — código-fonte:"});
 Object.assign(window.TAPA_I18N.DICT["pt"], {"resultReview":"Reveja tudo antes de partilhar: pode ter escapado algum rosto."});
+Object.assign(window.TAPA_I18N.DICT["pt"], {"simpleTapHintVideo":"Falta um rosto? Ponha o vídeo em pausa e toque nele."});
+Object.assign(window.TAPA_I18N.DICT["pt"], {"descargaAsk":"Para encontrar os rostos é preciso transferir o detetor para o seu dispositivo (~15–20 MB). Só da primeira vez. Se preferir não o fazer, pode tapar os rostos tocando neles."});
