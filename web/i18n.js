@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var LANG_VER = '1.51';
+  var LANG_VER = '1.52';
 
   var LANGS = [
     { code: 'oc', name: 'Occitan (aranés)' },

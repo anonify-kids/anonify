@@ -3,7 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'anonify_lang_v1';
-  var DOCS_VER = '1.51';
+  var DOCS_VER = '1.52';
   var rootPrefix = '../';
   var docBase = '';
   var fixedLang = null;
