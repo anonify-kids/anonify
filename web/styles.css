@@ -2338,6 +2338,7 @@
 .help-modal-steps { margin: 0; padding-inline-start: 20px; font-size: calc(13px * var(--tscale)); line-height: 1.5; color: var(--text-2); }
 .help-modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-gap); margin-top: 4px; }
 .help-modal-actions .btn-soft { height: auto; min-height: var(--btn-h); padding: 8px 12px; white-space: normal; line-height: 1.2; text-align: center; }
+.help-modal-actions .help-modal-full { grid-column: 1 / -1; }
 @media (max-width: 340px) { .help-modal-actions { grid-template-columns: 1fr; } }
 
 /* Pantalla vacía: misma pantalla en Sencillo y Avanzado; si hay capas sin archivo, mantener Elegir archivo */

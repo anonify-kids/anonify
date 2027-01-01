@@ -14331,6 +14331,7 @@ const simpleEmptyRow1 = $('simpleEmptyRow1');
 const simpleEmptyRow2 = $('simpleEmptyRow2');
 const simpleVerLabelEl = $('simpleVerLabel');
 const helpTourBtn = $('helpTourBtn');
+const helpGuideBtn = $('helpGuideBtn');
 const helpLegalBtn = $('helpLegalBtn');
 if (helpOpenBtn) helpOpenBtn.addEventListener('click', openHelpModalFn);
 if (simpleHelpOpenBtn) simpleHelpOpenBtn.addEventListener('click', openHelpModalFn);
@@ -14339,6 +14340,7 @@ if (proEmptyHelpOpenBtn) proEmptyHelpOpenBtn.addEventListener('click', openHelpM
 if (closeHelpModal) closeHelpModal.addEventListener('click', closeHelpModalFn);
 if (helpModal) helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeHelpModalFn(); });
 if (helpTourBtn) helpTourBtn.addEventListener('click', () => { closeHelpModalFn(); startTour(0); });
+if (helpGuideBtn) helpGuideBtn.addEventListener('click', () => { closeHelpModalFn(); window.open('guia/', '_blank', 'noopener'); });
 if (helpLegalBtn) helpLegalBtn.addEventListener('click', () => { closeHelpModalFn(); openLegalModal(); });
 
 const proHelpVerRow = $('proHelpVerRow');
