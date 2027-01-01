@@ -4,6 +4,9 @@
 
   var STORAGE_KEY = 'anonify_lang_v1';
   var DOCS_VER = '1.50';
+  var rootPrefix = '../';
+  var docBase = '';
+  var fixedLang = null;
   var CF_URL = 'https://www.cloudflare.com/privacypolicy/';
   var AEPD_URL = 'https://www.aepd.es/';
   var ICO_URL = 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/';
@@ -94,16 +97,17 @@
       var qLang = normalizeCode(qs.get('lang'));
       if (qLang) return qLang;
     } catch (e) {}
+    if (fixedLang) return fixedLang;
     try {
       var saved = normalizeCode(localStorage.getItem(STORAGE_KEY));
       if (saved) return saved;
     } catch (e) {}
-    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'es'];
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
     for (var i = 0; i < prefs.length; i++) {
       var m = normalizeCode(prefs[i]);
       if (m) return m;
     }
-    return 'es';
+    return 'en';
   }
 
   function isRTL(code) {
@@ -150,12 +154,13 @@
     navEl.innerHTML = '';
     navEl.setAttribute('aria-label', pack.langLabel || 'Language');
     var linksWrap = el('div', { className: 'doc-nav-links' });
-    linksWrap.appendChild(el('a', { href: '../' }, 'Anonify'));
+    linksWrap.appendChild(el('a', { href: rootPrefix }, 'Anonify'));
     linksWrap.appendChild(el('span', { 'aria-hidden': 'true' }, '·'));
+    var subSlug = (fixedLang && curCode !== 'en') ? (curCode.toLowerCase() + '/') : '';
     if (docType === 'privacy') {
-      linksWrap.appendChild(el('a', { href: '../menores/' }, pack.navMinors));
+      linksWrap.appendChild(el('a', { href: rootPrefix + 'menores/' + subSlug }, pack.navMinors));
     } else {
-      linksWrap.appendChild(el('a', { href: '../privacidad/' }, pack.navPrivacy));
+      linksWrap.appendChild(el('a', { href: rootPrefix + 'privacidad/' + subSlug }, pack.navPrivacy));
     }
     navEl.appendChild(linksWrap);
 
@@ -219,7 +224,7 @@
   function fotoGuia(g, nombre, alt) {
     var m = g.med[nombre], caja = el('div', { className: 'foto' }), n = 0;
     if (!m) return caja;
-    var src = 'img/' + (COMUNES.indexOf(nombre) >= 0 ? 'comun' : g.fotos) + '/' + nombre + '.' + g.ext + '?v=' + DOCS_VER;
+    var src = docBase + 'img/' + (COMUNES.indexOf(nombre) >= 0 ? 'comun' : g.fotos) + '/' + nombre + '.' + g.ext + '?v=' + DOCS_VER;
     var a = el('a', { href: src, target: '_blank', rel: 'noopener' });
     var i = el('img', { loading: 'lazy', width: m[0], height: m[1], alt: String(alt).replace(/[⟦⟧]/g, '') });
     // Si una foto no carga a la primera, por ejemplo con mala cobertura, se vuelve a pedir
@@ -246,7 +251,7 @@
     var cab = el('header', { className: 'portada' }), indice = el('ul', { className: 'indice' });
     cab.appendChild(el('h1', null, g.title));
     cab.appendChild(conNegrita(el('p'), g.intro));
-    cab.appendChild(el('a', { className: 'boton', href: '../' }, g.open));
+    cab.appendChild(el('a', { className: 'boton', href: rootPrefix }, g.open));
     g.partes.forEach(function (q, i) {
       var li = el('li');
       li.appendChild(el('a', { href: '#p' + (i + 1) }, q.t.replace(/[⟦⟧]/g, '')));
@@ -307,7 +312,7 @@
       root.appendChild(parte);
     });
     var fin = el('div', { className: 'portada' });
-    fin.appendChild(el('a', { className: 'boton', href: '../' }, g.open));
+    fin.appendChild(el('a', { className: 'boton', href: rootPrefix }, g.open));
     root.appendChild(fin);
   }
 
@@ -369,7 +374,10 @@
   var navEl = document.getElementById('docNav');
   var liveEl = document.getElementById('docLive');
   var staticEl = document.getElementById('docStatic');
-  var basePath = 'i18n/';
+  rootPrefix = mainEl.getAttribute('data-root') || '../';
+  docBase = mainEl.getAttribute('data-doc-base') || '';
+  fixedLang = normalizeCode(mainEl.getAttribute('data-lang'));
+  var basePath = docBase + 'i18n/';
 
   function loadPack(code) {
     if (window.TAPA_DOC_PACKS[code]) return Promise.resolve(window.TAPA_DOC_PACKS[code]);
@@ -386,7 +394,7 @@
   }
 
   function showLang(code) {
-    var norm = normalizeCode(code) || 'es';
+    var norm = normalizeCode(code) || 'en';
     loadPack(norm).then(function (pack) {
       document.documentElement.lang = norm;
       document.documentElement.dir = isRTL(norm) ? 'rtl' : 'ltr';
