@@ -2611,59 +2611,185 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   .tracks-minimap, .tracks-more-badge, .tracks-scroll-preview, .layer-tracks-box::before, .layer-tracks-box::after { display: none !important; }
 }
 
-/* ---------- Escritorio: todo cabe en la pantalla y la imagen ocupa lo que queda libre ---------- */
+/* ---------- Escritorio: todo cabe en la pantalla, sin scroll fantasma y con paneles limpios ---------- */
 @media (min-width: 960px) and (min-height: 561px) {
-  .shell.has-media { --alto: calc(100dvh - var(--barra, 45px) - 24px); --arriba: calc(var(--barra, 45px) + 12px); }
-  .shell.has-media .topbar-inner, .shell.has-media.con-capas .topbar-inner { max-width: 2400px; }
-  .shell.has-media .topbar-mid { display: flex; justify-content: flex-start; }
-  .shell.has-media .topbar-mid .btn-mode-toggle { width: auto; padding-inline: 18px; }
-  .shell.has-media .app, .shell.has-media.con-capas .app { max-width: 2400px; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px; padding: 12px calc(12px + var(--sar)) 12px calc(12px + var(--sal)); }
-  .shell.has-media .workspace { display: flex; flex-direction: column; height: var(--alto); }
-  .shell.has-media .workspace > * { flex: none; }
-  .shell.has-media .workspace > .stage-wrap.has-video { flex: 1 1 0; height: auto; min-height: 200px; }
-  .shell.has-media .stage-wrap.has-video #preview { max-height: none; }
-  .shell.has-media .stage-zoom-rail { justify-content: flex-start; }
-  .shell.has-media .stage-zoom-rail > :first-child { margin-top: auto; }
-  .shell.has-media .stage-zoom-rail > :last-child { margin-bottom: auto; }
-  .shell.has-media .layer-tracks { max-height: clamp(98px, calc(26dvh - 76px), 320px); }
-  .shell.has-media.mode-simple .simple-sheet { top: var(--arriba); max-height: var(--alto); }
-  .shell.has-media:not(.mode-simple) .sidepanel { position: sticky; top: var(--arriba); height: auto; max-height: var(--alto); }
-  .shell.has-media:not(.mode-simple) .side-scroll { flex: 0 1 auto; }
+  html, body { height: 100dvh; overflow: hidden; }
+  .shell { height: 100dvh; min-height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
 
-  /* Avanzado con capas: la lista de capas a la derecha y los ajustes debajo */
-  .shell.has-media.con-capas { --filas: fit-content(40%) minmax(0, 1fr); }
-  .shell.has-media.con-capas:not(.faces-open):has(.inspector.hidden) { --filas: fit-content(calc(100% - 200px)) minmax(0, 1fr); }
-  .shell.has-media.con-capas .app { height: calc(100dvh - var(--barra, 45px)); grid-template-rows: var(--filas); align-items: start; }
-  .shell.has-media.con-capas .workspace { grid-column: 1; grid-row: 1 / span 2; position: static; }
-  .shell.has-media.con-capas .layers-pane { grid-column: 2; grid-row: 1; position: static; min-height: 0; max-height: 100%; }
-  .shell.has-media.con-capas .layers-list { grid-template-columns: 1fr; align-content: start; min-height: 0; max-height: none; overflow-y: auto; }
-  .shell.has-media.con-capas:not(.mode-simple) .sidepanel { grid-column: 2; grid-row: 2; position: relative; top: auto; max-height: 100%; overflow: hidden; }
-  .shell.has-media.con-capas .side-scroll { overflow-x: hidden; overflow-y: auto; }
-}
-/* Con vídeo hay sitio para tres columnas sin que la imagen pierda tamaño */
-@media (min-width: 1200px) and (min-height: 561px) {
-  .shell.has-media.con-capas:not(.mode-photo) .app { grid-template-columns: clamp(250px, 19vw, 300px) minmax(0, 1fr) clamp(320px, 24vw, 380px); grid-template-rows: minmax(0, 1fr); }
-  .shell.has-media.con-capas:not(.mode-photo) .layers-pane { grid-column: 1; }
-  .shell.has-media.con-capas:not(.mode-photo) .workspace { grid-column: 2; grid-row: 1; }
-  .shell.has-media.con-capas:not(.mode-photo):not(.mode-simple) .sidepanel { grid-column: 3; grid-row: 1; }
-  .shell.con-capas.mode-photo ~ #layerMenu { left: auto; right: 12px; }
-}
-/* Versión, ayuda y café arriba, en Sencillo y en Avanzado */
-@media (min-width: 1360px) and (min-height: 561px) {
-  .topbar #proHelpVerRow { width: auto; max-width: none; margin: 0; flex: 0 0 auto; }
-  .topbar #proHelpVerRow .help-pill { min-height: 36px; }
+  /* Pantalla inicial vacía: tarjeta centrada, selector compacto y sin torre vacía a la derecha */
+  .shell:not(.has-media):not(.has-layers) .topbar-inner { max-width: 1120px; }
+  .shell:not(.has-media):not(.has-layers) .empty-mode-seg { max-width: 320px; margin-inline: auto; }
+  .shell:not(.has-media):not(.has-layers) .app {
+    flex: 1 1 auto; width: 100%; max-width: 660px; height: calc(100dvh - var(--barra, 52px));
+    margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 24px;
+  }
+  .shell:not(.has-media):not(.has-layers) .workspace {
+    width: 100%; height: auto; background: var(--panel); border: 1px solid var(--line-2);
+    border-radius: 22px; padding: 32px 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
+  }
+  :root[data-theme="light"] .shell:not(.has-media):not(.has-layers) .workspace { box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10); }
+  .shell:not(.has-media):not(.has-layers) #stageWrap:not(.is-tour-demo) { background: transparent; min-height: 0; }
+  .shell:not(.has-media):not(.has-layers) .empty-state { padding: 0; }
+  .shell:not(.has-media):not(.has-layers) .sidepanel { display: none; }
+  .shell:not(.has-media):not(.has-layers) #simpleSheet {
+    position: static; width: 100%; max-width: 500px; max-height: none;
+    background: transparent; border: 0; padding: 0; box-shadow: none; overflow: visible;
+  }
+  .shell:not(.has-media):not(.has-layers) .workspace .help {
+    max-width: 500px; margin-inline: auto; border-top: 1px solid var(--line); padding: 18px 0 0; margin-top: 14px;
+  }
+
+  /* Con archivo o capas: medidas exactas de escritorio y píldoras arriba */
+  .shell.has-media, .shell.has-layers { --alto: calc(100dvh - var(--barra, 45px) - 24px); --arriba: calc(var(--barra, 45px) + 12px); }
+  .shell.has-media .topbar-inner, .shell.has-media.con-capas .topbar-inner, .shell.has-layers .topbar-inner { max-width: 2400px; }
+  .shell.has-media .topbar-mid { flex: 1 0 auto; display: flex; justify-content: flex-start; }
+  .shell.has-media .topbar-mid .btn-mode-toggle { width: auto; padding-inline: 18px; }
+  .topbar #proHelpVerRow { width: auto; max-width: none; margin: 0; flex: 0 1 auto; min-width: 0; }
+  .topbar #proHelpVerRow .help-pill { min-height: 34px; }
   .shell.has-media .topbar #proHelpVerRow { display: flex !important; }
   .shell.has-media .workspace .help, .shell.has-media .simple-loaded-footer { display: none !important; }
+
+  .shell.has-media .app, .shell.has-media.con-capas .app, .shell.has-layers.con-capas .app {
+    width: 100%; max-width: 2400px; height: calc(100dvh - var(--barra, 45px));
+    grid-template-columns: minmax(0, 1fr) 360px; gap: 12px;
+    padding: 12px calc(12px + var(--sar)) 12px calc(12px + var(--sal)); align-items: stretch;
+  }
+  .shell.has-media .workspace, .shell.has-layers.con-capas .workspace { display: flex; flex-direction: column; height: var(--alto); }
+  .shell.has-media .workspace > * { flex: none; }
+  .shell.has-media .workspace > .stage-wrap.has-video { flex: 1 1 0; height: auto; min-height: 200px; position: relative; }
+  .shell.has-media .stage-wrap.has-video #preview { max-height: none; }
+  .shell.has-media .layer-tracks { max-height: clamp(98px, calc(26dvh - 76px), 320px); }
+
+  /* Zoom flotante en píldora horizontal dentro del visor: alinea imagen 1:1 con la línea de tiempo */
+  .shell.has-media #stageZoomRail {
+    position: absolute; right: 14px; bottom: 14px; z-index: 30;
+    width: auto; height: 36px; flex-direction: row; align-items: center; justify-content: center;
+    gap: 4px; padding: 4px 6px; border-radius: 12px;
+    background: color-mix(in srgb, var(--panel) 86%, transparent);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--line-2); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38); overflow: visible;
+  }
+  :root[data-contrast="high"] .shell.has-media #stageZoomRail { background: var(--panel); border-width: 2px; }
+  .shell.has-media #stageZoomRail > :first-child { margin-top: 0; }
+  .shell.has-media #stageZoomRail > :last-child { margin-bottom: 0; }
+  .shell.has-media #stageZoomRail .btn-rail { width: 30px; height: 26px; }
+  .shell.has-media #stageZoomRail .btn-rail-val { min-width: 34px; width: auto; padding-inline: 6px; }
+  .shell.has-media #stageZoomRail .rail-sep { width: 1px; height: 18px; margin: 0 2px; }
+  .shell.has-media #stageZoomRail .rail-pan-mid { display: contents; }
+  .shell.has-media #stageZoomRail:has(#stageZoomOut:disabled) :is(.rail-sep, .rail-pan-mid, #stagePanUp, #stagePanDown) { display: none; }
+
+  /* Modo Sencillo: 3 zonas fijas (cabecera + rejilla desplazable de 4 columnas + pie con Exportar) */
+  .shell.has-media.mode-simple .simple-sheet {
+    position: static; top: auto; height: var(--alto); max-height: var(--alto);
+    display: flex; flex-direction: column; padding: 0; overflow: hidden;
+    border-radius: 18px; border: 1px solid var(--line); box-shadow: none;
+  }
+  .shell.has-media.mode-simple .simple-editor-card {
+    display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; overflow: hidden;
+  }
+  .simple-desk-head {
+    flex: none; display: flex; flex-direction: column; gap: 10px;
+    padding: 14px 16px 12px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  .shell.has-media.mode-simple:not(.mode-photo) .simple-desk-head .simple-scrub-row {
+    display: grid; grid-template-columns: auto auto 1fr auto;
+    grid-template-areas: "track track track track" "play steps . side";
+    gap: 8px 8px; align-items: center;
+  }
+  .shell.has-media.mode-simple:not(.mode-photo) #simpleFilmstripTrack { grid-area: track; width: 100%; height: 46px; }
+  .shell.has-media.mode-simple:not(.mode-photo) #simplePlayBtn { grid-area: play; }
+  .shell.has-media.mode-simple:not(.mode-photo) .simple-pasos { grid-area: steps; }
+  .shell.has-media.mode-simple:not(.mode-photo) .simple-lado { grid-area: side; flex-direction: row-reverse; gap: 8px; min-width: 0; }
+  .shell.has-media.mode-simple #simpleScrollBody {
+    flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 12px 10px 14px 16px; margin-inline-end: 4px; scroll-padding-bottom: 12px;
+  }
+  .shell.has-media.mode-simple #simpleFaceGrid,
+  .shell.has-media.mode-simple #simpleDoubtGrid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center; gap: 10px 6px; min-height: 0;
+  }
+  .shell.has-media.mode-simple #simpleFaceGrid:empty,
+  .shell.has-media.mode-simple #simpleDoubtGrid:empty { display: none; }
+  .shell.has-media.mode-simple .simple-face-card { width: 100%; min-width: 0; max-width: none; }
+  .simple-desk-foot {
+    flex: none; display: flex; flex-direction: column; gap: 10px;
+    padding: 12px 16px 14px; border-top: 1px solid var(--line); background: var(--panel);
+  }
+  .simple-desk-foot .simple-export-bar { position: static; margin: 0; padding: 0; border: 0; background: transparent; }
+
+  /* Modo Avanzado: panel derecho e inspector a altura completa con margen limpio en el scroll */
+  .shell.has-media:not(.mode-simple) .sidepanel,
+  .shell.has-layers:not(.mode-simple) .sidepanel {
+    position: static; top: auto; display: flex; flex-direction: column;
+    height: var(--alto); max-height: var(--alto); overflow: hidden; padding-bottom: 0;
+  }
+  .shell.has-media:not(.mode-simple) .sidepanel .panel-top,
+  .shell.has-layers:not(.mode-simple) .sidepanel .panel-top {
+    padding: 10px 14px 6px 14px; border-bottom: 1px solid var(--line);
+  }
+  .shell.con-capas .sidepanel .panel-top:has(#sizeBar.hidden):has(#layerZoomWrap.hidden):has(#previewScrubWrap.hidden) { display: none; }
+  .shell.has-media:not(.mode-simple) .side-scroll,
+  .shell.has-layers:not(.mode-simple) .side-scroll {
+    flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto;
+    padding: 10px 10px 18px 14px; margin-inline-end: 4px;
+  }
+
+  /* 960–1179 px: 2 columnas estables sin latigazo al seleccionar o soltar capas */
+  .shell.con-capas .app { grid-template-rows: minmax(148px, 38%) minmax(0, 1fr); }
+  .shell.con-capas .workspace { grid-column: 1; grid-row: 1 / span 2; position: static; }
+  .shell.con-capas .layers-pane {
+    grid-column: 2; grid-row: 1; position: static; display: flex; flex-direction: column;
+    min-height: 0; height: 100%; max-height: 100%; padding: 12px 6px 12px 12px; overflow: hidden;
+  }
+  .shell.con-capas .layers-head { padding-inline-end: 6px; }
+  .shell.con-capas .layers-list {
+    flex: 1 1 0; min-height: 0; grid-template-columns: 1fr; align-content: start;
+    max-height: none; overflow-y: auto; padding-inline-end: 8px;
+  }
+  .shell.con-capas:not(.mode-simple) .sidepanel { grid-column: 2; grid-row: 2; height: 100%; max-height: 100%; }
+  .shell.con-capas ~ #layerMenu { left: auto; right: auto; inset-inline-end: 16px; }
+
+  /* Avisos flotantes centrados arriba para no tapar nunca las pistas de la línea de tiempo ni el inspector */
+  .status-msg {
+    top: var(--aviso-t, calc(var(--barra, 45px) + 14px)); bottom: auto;
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: max-content; max-width: min(460px, calc(100vw - 48px)); margin: 0;
+  }
+  .shell:has(~ #statusMsg:not(.hidden)) .mode-toast { opacity: 0; pointer-events: none; }
 }
 
-/* ---------- Escritorio: barra de deslizar siempre a la vista cuando una lista no cabe ---------- */
+@media (min-width: 960px) and (max-width: 1179px) and (min-height: 561px) {
+  .topbar #proHelpVerRow .help-coffee-pill { flex: 0 0 34px; width: 34px; min-width: 34px; padding: 0; gap: 0; }
+  .topbar #proHelpVerRow .help-coffee-txt {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+}
+
+/* Desde 1180 px: 3 columnas tanto en vídeo como en foto (Capas | Visor | Ajustes) */
+@media (min-width: 1180px) and (min-height: 561px) {
+  .shell.con-capas .app {
+    grid-template-columns: clamp(250px, 19vw, 290px) minmax(0, 1fr) clamp(330px, 24vw, 370px);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .shell.con-capas .layers-pane { grid-column: 1; grid-row: 1; height: var(--alto); max-height: var(--alto); }
+  .shell.con-capas .workspace { grid-column: 2; grid-row: 1; height: var(--alto); }
+  .shell.con-capas:not(.mode-simple) .sidepanel { grid-column: 3; grid-row: 1; height: var(--alto); max-height: var(--alto); }
+  .shell.con-capas ~ #layerMenu { left: auto; right: auto; inset-inline-start: 16px; }
+}
+
+/* ---------- Escritorio: barra de deslizar fina y con margen respecto a bordes y botones ---------- */
 @media (min-width: 960px) and (pointer: fine) {
-  :root .shell.has-media :is(.simple-scroll-body, .side-scroll, .layers-list) { scrollbar-width: auto; scrollbar-color: auto; }
-  .shell.has-media :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar { width: 12px; }
-  .shell.has-media :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar-track { background: var(--line); border-radius: 99px; }
-  .shell.has-media :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar-thumb { min-height: 40px; border: 2px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--accent) 75%, transparent) content-box; }
+  :root .shell :is(.simple-scroll-body, .side-scroll, .layers-list) { scrollbar-width: auto; scrollbar-color: auto; }
+  .shell :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar { width: 9px; height: 9px; }
+  .shell :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); margin-block: 8px; border-radius: 99px; }
+  :root[data-theme="light"] .shell :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.06); }
+  .shell :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar-thumb { min-height: 40px; border: 2px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--accent) 72%, transparent) content-box; }
+  .shell :is(.simple-scroll-body, .side-scroll, .layers-list)::-webkit-scrollbar-thumb:hover { background: var(--accent) content-box; }
   @supports not selector(::-webkit-scrollbar) {
-    :root .shell.has-media :is(.simple-scroll-body, .side-scroll, .layers-list) { scrollbar-width: thin; scrollbar-color: var(--accent) var(--line); }
+    :root .shell :is(.simple-scroll-body, .side-scroll, .layers-list) { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
   }
 }
 

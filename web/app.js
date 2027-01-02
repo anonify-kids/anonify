@@ -6025,7 +6025,20 @@ window.addEventListener('pointerdown', (e) => {
   if (e.isPrimary && e.pointerType === 'touch') blockSingleTouch = false;
 }, true);
 stageWrap.addEventListener('wheel', (e) => {
-  if (!e.ctrlKey || !canStagePinch()) return;
+  if (!e.ctrlKey) {
+    if (stageZoom > 1.01 && videoLoaded && !loading && !exporting && !tracking) {
+      e.preventDefault();
+      const baseW = stageBaseW || preview.offsetWidth || 1;
+      const baseH = stageBaseH || preview.offsetHeight || 1;
+      stagePanX -= e.deltaX / baseW;
+      stagePanY -= e.deltaY / baseH;
+      if (!stagePinchRaf) stagePinchRaf = requestAnimationFrame(() => { stagePinchRaf = 0; applyStageTransform(); renderOverlays(); });
+      clearTimeout(stageWheelTimer);
+      stageWheelTimer = setTimeout(() => { if (stageZoom > 1) requestDetail(); }, 180);
+    }
+    return;
+  }
+  if (!canStagePinch()) return;
   e.preventDefault();
   if (playing) pause();
   const from = stageOrigin(e.clientX, e.clientY);
@@ -6188,6 +6201,7 @@ window.addEventListener('pageshow', () => {
   if (isPageZoomed() && !isEditableActive()) scheduleZoomReset(120);
 });
 
+let layerWheelTimer = null;
 stageWrap.addEventListener('wheel', (e) => {
   if (!e.ctrlKey || !videoLoaded || exporting || tracking) return;
   const l = getActiveLayer();
@@ -6199,9 +6213,12 @@ stageWrap.addEventListener('wheel', (e) => {
   syncSizeUI(l);
   syncCoordInputs(l);
   scheduleOverlayRender();
-  renderTimeline();
-  renderKfList();
-  updateKfButtonState();
+  clearTimeout(layerWheelTimer);
+  layerWheelTimer = setTimeout(() => {
+    renderTimeline();
+    renderKfList();
+    updateKfButtonState();
+  }, 140);
   scheduleHistory();
 }, { passive: false });
 
@@ -11055,21 +11072,34 @@ if (simpleToggleAllBtn) {
 }
 // En pantallas anchas, la versión, la ayuda y el café van en la barra de arriba, donde sobra sitio
 {
-  const pantallaAncha = window.matchMedia('(min-width: 1360px) and (min-height: 561px)'), fila = $('proHelpVerRow'), medio = document.querySelector('.topbar-mid');
+  const pantallaAncha = window.matchMedia('(min-width: 960px) and (min-height: 561px)'), fila = $('proHelpVerRow'), medio = document.querySelector('.topbar-mid');
   if (fila && medio) {
     const sitio = document.createComment('pie de Avanzado');
     fila.before(sitio);
-    const coloca = () => { if (pantallaAncha.matches) medio.after(fila); else sitio.after(fila); };
+    const coloca = () => {
+      if (pantallaAncha.matches) medio.after(fila); else sitio.after(fila);
+      requestAnimationFrame(() => { if (typeof syncFooterRowFit === 'function') syncFooterRowFit(); });
+    };
     coloca();
     pantallaAncha.addEventListener('change', coloca);
   }
 }
-// Alto real de la barra de arriba, para que en ordenador todo quepa justo en la pantalla
+// Alto real de la barra de arriba (y aviso de borrador si está abierto), para que en ordenador todo quepa justo en la pantalla
 {
-  const barra = document.querySelector('.topbar');
-  const mideBarra = () => document.documentElement.style.setProperty('--barra', barra.offsetHeight + 'px');
+  const barra = document.querySelector('.topbar'), borrador = $('draftBanner');
+  const mideBarra = () => {
+    const extra = borrador && !borrador.classList.contains('hidden') ? borrador.offsetHeight : 0;
+    document.documentElement.style.setProperty('--barra', (barra.offsetHeight + extra) + 'px');
+  };
   mideBarra();
-  if (window.ResizeObserver) new ResizeObserver(mideBarra).observe(barra);
+  if (window.ResizeObserver) {
+    const roBarra = new ResizeObserver(mideBarra);
+    roBarra.observe(barra);
+    if (borrador) roBarra.observe(borrador);
+  }
+  if (borrador && window.MutationObserver) {
+    new MutationObserver(mideBarra).observe(borrador, { attributes: true, attributeFilter: ['class'] });
+  }
 }
 // Cuándo se tocó por última vez un botón de tamaño, para no contar el mismo toque dos veces
 var dedoPaso = 0;
@@ -11141,6 +11171,44 @@ var dedoPaso = 0;
 {
   const cuerpo = $('simpleScrollBody'), barra = document.querySelector('.simple-export-bar'), pie = cuerpo && cuerpo.querySelector('.simple-loaded-footer');
   if (barra && pie) pie.before(barra);
+}
+// En ordenador, Sencillo deja fijos arriba el vídeo y los estilos, abajo las acciones y Exportar, y solo deslizan las caras
+{
+  const escritorioSimple = window.matchMedia('(min-width: 960px) and (min-height: 561px)');
+  const card = $('simpleEditorCard'), cuerpo = $('simpleScrollBody');
+  const scrub = cuerpo && cuerpo.querySelector('.simple-scrub-row');
+  const estilo = cuerpo && cuerpo.querySelector('.simple-style-row');
+  const acciones = cuerpo && cuerpo.querySelector('.simple-actions-row');
+  const barra = cuerpo && cuerpo.querySelector('.simple-export-bar');
+  if (card && cuerpo && scrub && estilo && acciones && barra) {
+    const head = document.createElement('div'), foot = document.createElement('div');
+    head.className = 'simple-desk-head';
+    foot.className = 'simple-desk-foot';
+    const sScrub = document.createComment('scrub'), sEstilo = document.createComment('estilo');
+    const sAcciones = document.createComment('acciones'), sBarra = document.createComment('exportar');
+    scrub.before(sScrub);
+    estilo.before(sEstilo);
+    acciones.before(sAcciones);
+    barra.before(sBarra);
+    const colocaSimple = () => {
+      if (escritorioSimple.matches) {
+        if (!head.parentNode) cuerpo.before(head);
+        if (!foot.parentNode) cuerpo.after(foot);
+        head.append(scrub, estilo);
+        foot.append(acciones, barra);
+      } else {
+        sScrub.after(scrub);
+        sEstilo.after(estilo);
+        sAcciones.after(acciones);
+        sBarra.after(barra);
+        head.remove();
+        foot.remove();
+      }
+      requestAnimationFrame(() => { if (typeof syncSimpleScrollCues === 'function') syncSimpleScrollCues(); });
+    };
+    colocaSimple();
+    escritorioSimple.addEventListener('change', colocaSimple);
+  }
 }
 if (simpleExportBtn) simpleExportBtn.onclick = () => { if (!renderBtn.disabled) renderBtn.click(); };
 if (simpleFilmstripTrack) {
