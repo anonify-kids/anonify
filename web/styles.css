@@ -845,6 +845,19 @@
   .seg-layer-type button[data-ltype="text"] .ico { color: var(--c-text); }
   .seg-layer-type button[data-ltype="image"] .ico { color: var(--c-image); }
   .seg-mode[data-for="censorMode"] button.is-on .ico { color: var(--c-censor); }
+  #simpleKindSeg button,
+  #faceKindSeg button {
+    flex: 1 1 auto; min-width: 0; flex-direction: column; gap: 3px;
+    padding: 6px 4px; min-height: max(46px, var(--btn-h));
+    font-size: calc(11.5px * var(--tscale-ui)); line-height: 1.15;
+    overflow-wrap: normal; word-break: normal;
+  }
+  #simpleKindSeg button .ico,
+  #faceKindSeg button .ico { width: 16px; height: 16px; flex: none; }
+  #simpleKindSeg button[data-kind="emoji"] .ico,
+  #faceKindSeg button[data-kind="emoji"] .ico { color: var(--c-emoji); }
+  #simpleKindSeg button.is-on:not([data-kind="emoji"]) .ico,
+  #faceKindSeg button.is-on:not([data-kind="emoji"]) .ico { color: var(--c-censor); }
   .motion-curve-field { margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
   .motion-curve-chips .anim-chip { display: inline-flex; align-items: center; gap: 5px; }
   .motion-curve-chips .anim-chip .ico { flex-shrink: 0; }
