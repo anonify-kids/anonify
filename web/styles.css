@@ -2611,10 +2611,36 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   .tracks-minimap, .tracks-more-badge, .tracks-scroll-preview, .layer-tracks-box::before, .layer-tracks-box::after { display: none !important; }
 }
 
+.col-resizer { display: none; }
+.layer-sheet.is-desk-pop {
+  border-radius: 16px; padding: 12px; border: 1px solid var(--line-2);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); animation: popIn .16s var(--ease);
+}
+.layer-sheet.is-desk-pop .sheet-grab { display: none; }
+.layer-sheet.is-desk-pop .sheet-title { margin: 0 0 8px; text-align: start; font-size: calc(12.5px * var(--tscale)); }
+
 /* ---------- Escritorio: todo cabe en la pantalla, sin scroll fantasma y con paneles limpios ---------- */
 @media (min-width: 960px) and (min-height: 561px) {
   html, body { height: 100dvh; overflow: hidden; }
   .shell { height: 100dvh; min-height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  .shell:not(.has-media):not(.has-layers) .col-resizer { display: none !important; }
+  .col-resizer {
+    display: none; position: relative; align-items: center; justify-content: center;
+    width: 12px; cursor: col-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: transparent; outline: none; z-index: 4;
+  }
+  .col-resizer::before {
+    content: ''; width: 4px; height: 44px; border-radius: 99px;
+    background: var(--line-3); transition: height .14s ease, background .14s ease, box-shadow .14s ease;
+  }
+  .col-resizer:hover::before,
+  .col-resizer:focus-visible::before,
+  .col-resizer.is-dragging::before {
+    height: 72px; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  :root[data-contrast="high"] .col-resizer::before { width: 5px; background: var(--line-2); }
+  .shell.is-busy-lock .col-resizer { pointer-events: none; opacity: 0.4; }
+  body.is-col-resizing, body.is-col-resizing * { cursor: col-resize !important; user-select: none !important; -webkit-user-select: none !important; }
 
   /* Pantalla inicial vacía: tarjeta centrada, selector compacto y sin torre vacía a la derecha */
   .shell:not(.has-media):not(.has-layers) .topbar-inner { max-width: 1120px; }
@@ -2651,10 +2677,14 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   .shell.has-media .workspace .help, .shell.has-media .simple-loaded-footer { display: none !important; }
 
   .shell.has-media .app, .shell.has-media.con-capas .app, .shell.has-layers.con-capas .app {
+    --panel-col: clamp(264px, var(--w-panel, clamp(304px, 23vw, 356px)), 48vw);
     width: 100%; max-width: 2400px; height: calc(100dvh - var(--barra, 45px));
-    grid-template-columns: minmax(0, 1fr) 360px; gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 12px var(--panel-col);
+    column-gap: 0; row-gap: 12px;
     padding: 12px calc(12px + var(--sar)) 12px calc(12px + var(--sal)); align-items: stretch;
   }
+  .shell.has-media .workspace { grid-column: 1; grid-row: 1; }
+  .shell.has-media #splitRight, .shell.has-layers.con-capas #splitRight { display: flex; grid-column: 2; grid-row: 1; height: var(--alto); }
   .shell.has-media .workspace, .shell.has-layers.con-capas .workspace { display: flex; flex-direction: column; height: var(--alto); }
   .shell.has-media .workspace > * { flex: none; }
   .shell.has-media .workspace > .stage-wrap.has-video { flex: 1 1 0; height: auto; min-height: 200px; position: relative; }
@@ -2681,6 +2711,7 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
 
   /* Modo Sencillo: 3 zonas fijas (cabecera + rejilla desplazable de 4 columnas + pie con Exportar) */
   .shell.has-media.mode-simple .simple-sheet {
+    grid-column: 3; grid-row: 1;
     position: static; top: auto; height: var(--alto); max-height: var(--alto);
     display: flex; flex-direction: column; padding: 0; overflow: hidden;
     border-radius: 18px; border: 1px solid var(--line); box-shadow: none;
@@ -2707,7 +2738,7 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   }
   .shell.has-media.mode-simple #simpleFaceGrid,
   .shell.has-media.mode-simple #simpleDoubtGrid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
     justify-items: center; gap: 10px 6px; min-height: 0;
   }
   .shell.has-media.mode-simple #simpleFaceGrid:empty,
@@ -2739,16 +2770,23 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   /* 960–1179 px: 2 columnas estables sin latigazo al seleccionar o soltar capas */
   .shell.con-capas .app { grid-template-rows: minmax(148px, 38%) minmax(0, 1fr); }
   .shell.con-capas .workspace { grid-column: 1; grid-row: 1 / span 2; position: static; }
-  .shell.con-capas .layers-pane {
-    grid-column: 2; grid-row: 1; position: static; display: flex; flex-direction: column;
-    min-height: 0; height: 100%; max-height: 100%; padding: 12px 6px 12px 12px; overflow: hidden;
+  .shell.con-capas #splitRight, .shell.has-media.con-capas #splitRight, .shell.has-layers.con-capas #splitRight {
+    display: flex; grid-column: 2; grid-row: 1 / span 2; height: var(--alto);
   }
-  .shell.con-capas .layers-head { padding-inline-end: 6px; }
+  .shell.con-capas .layers-pane {
+    grid-column: 3; grid-row: 1; position: static; display: flex; flex-direction: column;
+    min-height: 0; height: 100%; max-height: 100%; padding: 10px 6px 12px 12px; overflow: hidden;
+  }
+  .shell.con-capas .layers-head { min-height: 34px; padding-inline-end: 6px; }
   .shell.con-capas .layers-list {
     flex: 1 1 0; min-height: 0; grid-template-columns: 1fr; align-content: start;
     max-height: none; overflow-y: auto; padding-inline-end: 8px;
   }
-  .shell.con-capas:not(.mode-simple) .sidepanel { grid-column: 2; grid-row: 2; height: 100%; max-height: 100%; }
+  .shell.con-capas:not(.mode-simple) .sidepanel { grid-column: 3; grid-row: 2; height: 100%; max-height: 100%; }
+  .shell.con-capas:not(.faces-open):has(#inspector.hidden) .layers-head .icon-btn { display: none; }
+  .shell.con-capas .side-empty-title {
+    display: block; margin: 0 0 2px; font-size: calc(12.5px * var(--tscale)); font-weight: 700; color: var(--text-2);
+  }
   .shell.con-capas ~ #layerMenu { left: auto; right: auto; inset-inline-end: 16px; }
 
   /* Avisos flotantes centrados arriba para no tapar nunca las pistas de la línea de tiempo ni el inspector */
@@ -2770,13 +2808,22 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
 
 /* Desde 1180 px: 3 columnas tanto en vídeo como en foto (Capas | Visor | Ajustes) */
 @media (min-width: 1180px) and (min-height: 561px) {
-  .shell.con-capas .app {
-    grid-template-columns: clamp(250px, 19vw, 290px) minmax(0, 1fr) clamp(330px, 24vw, 370px);
+  .shell.con-capas .app,
+  .shell.has-media.con-capas .app,
+  .shell.has-layers.con-capas .app {
+    --capas-col: clamp(168px, var(--w-capas, clamp(200px, 14.5vw, 244px)), 32vw);
+    --panel-col: clamp(264px, var(--w-panel, clamp(296px, 21vw, 348px)), 38vw);
+    grid-template-columns: var(--capas-col) 12px minmax(0, 1fr) 12px var(--panel-col);
     grid-template-rows: minmax(0, 1fr);
+    row-gap: 0;
   }
   .shell.con-capas .layers-pane { grid-column: 1; grid-row: 1; height: var(--alto); max-height: var(--alto); }
-  .shell.con-capas .workspace { grid-column: 2; grid-row: 1; height: var(--alto); }
-  .shell.con-capas:not(.mode-simple) .sidepanel { grid-column: 3; grid-row: 1; height: var(--alto); max-height: var(--alto); }
+  .shell.con-capas #splitLeft { display: flex; grid-column: 2; grid-row: 1; height: var(--alto); }
+  .shell.con-capas .workspace { grid-column: 3; grid-row: 1; height: var(--alto); }
+  .shell.con-capas #splitRight, .shell.has-media.con-capas #splitRight, .shell.has-layers.con-capas #splitRight {
+    display: flex; grid-column: 4; grid-row: 1; height: var(--alto);
+  }
+  .shell.con-capas:not(.mode-simple) .sidepanel { grid-column: 5; grid-row: 1; height: var(--alto); max-height: var(--alto); }
   .shell.con-capas ~ #layerMenu { left: auto; right: auto; inset-inline-start: 16px; }
 }
 

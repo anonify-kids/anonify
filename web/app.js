@@ -1163,9 +1163,37 @@ document.querySelectorAll('[data-add]').forEach((b) => {
 
 // Menú "Añadir capa" (hoja inferior)
 function setLayerMenu(open) {
-  layerMenu.classList.toggle('open', !!open);
-  layerMenuBackdrop.classList.toggle('hidden', !open);
-  addLayerToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const on = !!open;
+  const addBtn = $('layersAdd');
+  const paneEl = $('layersPane');
+  const deskPop = on && appShell && appShell.classList.contains('con-capas') && addBtn && paneEl && addBtn.offsetParent !== null;
+  layerMenu.classList.toggle('is-desk-pop', !!deskPop);
+  if (deskPop) {
+    const mw = Math.min(340, window.innerWidth - 24);
+    const rb = addBtn.getBoundingClientRect();
+    const rp = paneEl.getBoundingClientRect();
+    const left = clamp(Math.round(document.documentElement.dir === 'rtl' ? (rp.right - mw) : rp.left), 12, Math.max(12, window.innerWidth - mw - 12));
+    layerMenu.style.width = mw + 'px';
+    layerMenu.style.top = Math.round(rb.bottom + 6) + 'px';
+    layerMenu.style.bottom = 'auto';
+    layerMenu.style.left = left + 'px';
+    layerMenu.style.right = 'auto';
+  } else {
+    layerMenu.style.width = '';
+    layerMenu.style.top = '';
+    layerMenu.style.bottom = '';
+    layerMenu.style.left = '';
+    layerMenu.style.right = '';
+  }
+  layerMenu.classList.toggle('open', on);
+  layerMenuBackdrop.classList.toggle('hidden', !on);
+  addLayerToggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if (addBtn) addBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+}
+function syncDeskLayerMenu() {
+  if (appShell && appShell.classList.contains('con-capas') && activeLayerId === null && openPane !== 'faces' && layerMenu.classList.contains('open')) {
+    setLayerMenu(false);
+  }
 }
 addLayerToggle.onclick = () => setLayerMenu(!layerMenu.classList.contains('open'));
 layerMenuBackdrop.onclick = () => setLayerMenu(false);
@@ -1275,9 +1303,11 @@ function setFacesOpen(on) {
   } else {
     renderFaceBoxes();
   }
+  syncDeskLayerMenu();
 }
 function onSelection() {
   if (!historyRestoring && activeLayerId !== null && openPane === 'faces') setFacesOpen(false);
+  syncDeskLayerMenu();
 }
 if (typeof ResizeObserver !== 'undefined') {
   new ResizeObserver(() => { applyStageTransform(); renderOverlays(); }).observe(stageViewport);
@@ -6396,21 +6426,132 @@ const layersPane = document.createElement('section');
 const layersTitle = document.createElement('span');
 const layersAdd = document.createElement('button');
 const layersList = document.createElement('div');
+const splitLeft = document.createElement('div');
+const splitRight = document.createElement('div');
 let layersSig = '';
+const refrescaTrasTirador = () => {
+  requestAnimationFrame(() => {
+    applyStageTransform();
+    renderOverlays();
+    buildRuler();
+    drawAudioWaveform();
+    if (uiMode === 'simple' && typeof drawSimpleFilmstrip === 'function') drawSimpleFilmstrip();
+    if (typeof syncFooterRowFit === 'function') syncFooterRowFit();
+    if (typeof syncSimpleScrollCues === 'function') syncSimpleScrollCues();
+  });
+};
+const syncSplitLabels = () => {
+  const lblCapas = tr('layersLabel') + ' · ' + tr('size');
+  const lblPanel = tr('size');
+  splitLeft.title = lblCapas;
+  splitLeft.setAttribute('aria-label', lblCapas);
+  splitRight.title = lblPanel;
+  splitRight.setAttribute('aria-label', lblPanel);
+};
+const enganchaTirador = (el, lado) => {
+  const esIzq = lado === 'left';
+  const prop = esIzq ? '--w-capas' : '--w-panel';
+  el.id = esIzq ? 'splitLeft' : 'splitRight';
+  el.className = 'col-resizer';
+  el.setAttribute('role', 'separator');
+  el.setAttribute('aria-orientation', 'vertical');
+  el.tabIndex = 0;
+  const mideActual = () => {
+    if (esIzq) return layersPane.offsetWidth || 205;
+    const panel = uiMode === 'simple' ? $('simpleSheet') : document.querySelector('.sidepanel');
+    return (panel && panel.offsetWidth) || 320;
+  };
+  const limites = () => {
+    const vw = window.innerWidth;
+    const minVideo = Math.max(360, Math.round(vw * 0.34));
+    if (esIzq) {
+      const side = document.querySelector('.sidepanel');
+      const sideW = (side && side.offsetWidth) || 300;
+      return { min: 168, max: Math.max(168, Math.min(Math.round(vw * 0.32), vw - 48 - sideW - minVideo)) };
+    }
+    const tres = vw >= 1180 && appShell.classList.contains('con-capas');
+    const leftW = tres ? (layersPane.offsetWidth || 205) : 0;
+    const margen = tres ? 48 : 36;
+    return { min: 264, max: Math.max(264, Math.min(Math.round(vw * (tres ? 0.38 : 0.48)), vw - margen - leftW - minVideo)) };
+  };
+  const aplicaAncho = (w) => {
+    const lim = limites();
+    appShell.style.setProperty(prop, Math.round(clamp(w, lim.min, lim.max)) + 'px');
+    refrescaTrasTirador();
+  };
+  const restablece = () => {
+    appShell.style.removeProperty(prop);
+    refrescaTrasTirador();
+  };
+  let activo = false, pid = null, x0 = 0, w0 = 0;
+  const termina = () => {
+    if (!activo) return;
+    activo = false;
+    pid = null;
+    el.classList.remove('is-dragging');
+    document.body.classList.remove('is-col-resizing');
+    refrescaTrasTirador();
+  };
+  el.addEventListener('pointerdown', (e) => {
+    if (loading || exporting || tracking || !escritorio.matches) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    activo = true;
+    pid = e.pointerId;
+    x0 = e.clientX;
+    w0 = mideActual();
+    el.classList.add('is-dragging');
+    document.body.classList.add('is-col-resizing');
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!activo || (pid !== null && e.pointerId !== pid)) return;
+    const signo = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const dx = (e.clientX - x0) * signo;
+    aplicaAncho(esIzq ? w0 + dx : w0 - dx);
+  });
+  el.addEventListener('pointerup', termina);
+  el.addEventListener('pointercancel', termina);
+  el.addEventListener('lostpointercapture', termina);
+  el.addEventListener('dblclick', (e) => { e.preventDefault(); restablece(); });
+  el.addEventListener('keydown', (e) => {
+    if (loading || exporting || tracking || !escritorio.matches) return;
+    if (e.key === 'Home' || e.key === 'Enter') { e.preventDefault(); restablece(); return; }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const signo = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const paso = (e.shiftKey ? 40 : 16) * (e.key === 'ArrowRight' ? 1 : -1) * signo;
+    aplicaAncho(esIzq ? mideActual() + paso : mideActual() - paso);
+  });
+};
 {
   layersPane.id = 'layersPane';
   layersPane.className = 'layers-pane hidden';
   const cabecera = document.createElement('div');
   cabecera.className = 'layers-head';
+  layersAdd.id = 'layersAdd';
   layersAdd.type = 'button';
   layersAdd.className = 'icon-btn icon-btn-accent';
+  layersAdd.setAttribute('aria-expanded', 'false');
+  layersAdd.setAttribute('aria-controls', 'layerMenu');
   layersAdd.textContent = '+';
   layersAdd.onclick = () => addLayerToggle.click();
   layersList.className = 'layers-list';
+  layersList.addEventListener('click', (e) => {
+    if (e.target === layersList && activeLayerId !== null && !loading && !exporting && !tracking) selectLayer(null);
+  });
   cabecera.append(layersTitle, layersAdd);
   layersPane.append(cabecera, layersList);
   document.querySelector('.workspace').insertAdjacentElement('afterend', layersPane);
+  layersPane.insertAdjacentElement('afterend', splitLeft);
+  splitLeft.insertAdjacentElement('afterend', splitRight);
+  enganchaTirador(splitLeft, 'left');
+  enganchaTirador(splitRight, 'right');
+  syncSplitLabels();
   escritorio.addEventListener('change', () => renderLayerList());
+  window.addEventListener('resize', () => {
+    if (!escritorio.matches && layerMenu.classList.contains('is-desk-pop')) setLayerMenu(false);
+  });
 }
 function capaMini(l) {
   if (l.type === 'voice') return null;
@@ -6476,6 +6617,7 @@ function alternaCapa(l) {
   pushHistory();
 }
 function renderLayerList() {
+  syncSplitLabels();
   const ver = escritorio.matches && uiMode === 'pro' && (videoLoaded || layers.length > 0);
   layersPane.classList.toggle('hidden', !ver);
   if (appShell.classList.contains('con-capas') !== ver) {
