@@ -11239,7 +11239,7 @@ if (simpleToggleAllBtn) {
   const mideBarra = () => {
     const extra = borrador && !borrador.classList.contains('hidden') ? borrador.offsetHeight : 0;
     document.documentElement.style.setProperty('--barra', (barra.offsetHeight + extra) + 'px');
-    if (typeof syncTopbarLang === 'function') syncTopbarLang();
+    if (topbarReady) requestAnimationFrame(syncTopbarLang);
   };
   mideBarra();
   if (window.ResizeObserver) {
@@ -14795,8 +14795,9 @@ function topbarSingleRowFits() {
   return true;
 }
 
+var topbarReady = false;
 function syncTopbarLang() {
-  if (!topLangWrap || !topbarInnerEl) return;
+  if (!topbarReady || !topLangWrap || !topbarInnerEl) return;
   topLangWrap.classList.add('hidden');
   if (window.innerWidth < 960 || window.innerHeight < 561) return;
   const proRowVis = proHelpVerRow && !proHelpVerRow.classList.contains('hidden') && topbarInnerEl.contains(proHelpVerRow) && getComputedStyle(proHelpVerRow).display !== 'none';
@@ -14874,6 +14875,7 @@ if (window.visualViewport) {
 }
 setupSimpleScrollCues();
 renderHelpModalSteps();
+topbarReady = true;
 syncHelpVisibility();
 syncTopbarLayout();
 
