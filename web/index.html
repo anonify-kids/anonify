@@ -353,10 +353,10 @@
         <div class="field hidden" id="layerTypeField">
           <span class="field-lbl" data-i18n="layerTypeLabel">Tipo de capa</span>
           <div class="seg seg-layer-type" id="layerTypeSeg" role="group" aria-label="Tipo de capa" data-i18n-aria="layerTypeLabel">
-            <button type="button" data-ltype="censor" data-i18n="censor">Censura</button>
-            <button type="button" data-ltype="emoji" data-i18n="emoji">Emoji</button>
-            <button type="button" data-ltype="text" data-i18n="text">Texto</button>
-            <button type="button" data-ltype="image" data-i18n="imgGif">Img/GIF</button>
+            <button type="button" data-ltype="censor"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span data-i18n="censor">Censura</span></button>
+            <button type="button" data-ltype="emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9.2" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="emoji">Emoji</span></button>
+            <button type="button" data-ltype="text"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg><span data-i18n="text">Texto</span></button>
+            <button type="button" data-ltype="image"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg><span data-i18n="imgGif">Img/GIF</span></button>
           </div>
         </div>
         <div class="field hidden" id="moveScopeField">
@@ -370,10 +370,10 @@
         <div class="censor-controls-wrap hidden" id="censorControls">
           <div class="seg-row">
             <div class="seg seg-mode" data-for="censorMode" role="group" aria-label="Censura" data-i18n-aria="censor">
-              <button type="button" data-value="blur" data-i18n="blur">Desenfoque</button>
-              <button type="button" data-value="pixel" data-i18n="pixel">Pixelado</button>
-              <button type="button" data-value="noise" data-i18n="noise">Ruido</button>
-              <button type="button" data-value="solid" data-i18n="solid">Sólido</button>
+              <button type="button" data-value="blur"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="2 2.6"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i18n="blur">Desenfoque</span></button>
+              <button type="button" data-value="pixel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1" opacity=".45"/><rect x="4" y="13" width="7" height="7" rx="1" opacity=".45"/></svg><span data-i18n="pixel">Pixelado</span></button>
+              <button type="button" data-value="noise"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-6 3 12 3-9 2 6 2-3h4"/></svg><span data-i18n="noise">Ruido</span></button>
+              <button type="button" data-value="solid"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" stroke="none"/></svg><span data-i18n="solid">Sólido</span></button>
               <select id="censorMode" class="native-hidden" tabindex="-1" aria-hidden="true"><option value="blur" data-i18n="blur">Desenfoque</option><option value="pixel" data-i18n="pixel">Pixelado</option><option value="noise" data-i18n="noise">Ruido</option><option value="solid" data-i18n="solid">Sólido</option></select>
             </div>
             <div class="seg seg-shape" data-for="censorShape" role="group" aria-label="Proporción" data-i18n-aria="aspect">

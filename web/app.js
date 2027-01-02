@@ -5996,7 +5996,8 @@ zoomPill.setAttribute('aria-label', tr('zoomReset'));
 zoomPill.onclick = () => { if (!exporting && !tracking) resetStageZoom(); };
 stageWrap.appendChild(zoomPill);
 function syncZoomPill() {
-  const ver = videoLoaded && uiMode === 'simple' && stageZoom > 1.01;
+  const railVis = !!(stageZoomRail && !stageZoomRail.classList.contains('hidden') && getComputedStyle(stageZoomRail).display !== 'none');
+  const ver = !railVis && videoLoaded && uiMode === 'simple' && stageZoom > 1.01;
   zoomPill.classList.toggle('hidden', !ver);
   if (ver) zoomPill.textContent = stageZoom.toLocaleString(I18N ? I18N.getLang() : 'es', { maximumFractionDigits: 1 }) + '× ↺';
 }
@@ -9781,6 +9782,7 @@ async function tapaEnVideo(cx, cy) {
     hideProgress();
     setBusyUI(false);
     renderSimpleUI();
+    renderFaceBoxes();
   }
 }
 // Marca una máscara ya puesta y ofrece quitarla. En dos pasos, para que un toque sin querer no deje una cara a la vista
@@ -11416,16 +11418,21 @@ function renderFaceBoxes() {
     const cov = isCovered(p);
     if (!showSimple && cov) return;
     const tf = tCapas();
-    const k = p.tracks.find((q) => tf >= q.raw[0].time - 0.2 && tf <= q.t + 0.2);
+    const lMan = (p.manual || p.tocada)
+      ? layers.find((v) => v.person === p.id && !v.off && (p.manual || (tf >= v.start - 0.05 && tf <= v.end + 0.05)))
+      : null;
+    const k = p.tracks.find((q) => tf >= q.raw[0].time - 0.2 && tf <= q.t + 0.2) || (p.tocada && lMan ? p.tracks[0] : null);
     if (!k) return;
-    const lMan = p.manual && layers.find((v) => v.person === p.id && !v.off);
-    const s = lMan ? lMan.pos : interpolate(k.kfs, tf, k.kfs[0], 'linear');
+    const s = lMan
+      ? (p.manual ? lMan.pos : (layerStateAt(lMan, tf, { frameDur: 1 / (fps || 30) }) || lMan.pos))
+      : interpolate(k.kfs, tf, k.kfs[0], 'linear');
+    if (!s) return;
     const col = getPersonColor(p, idx);
     const b = document.createElement('button');
     const toggle = (e) => { e.preventDefault(); e.stopPropagation(); coverPeople([p], !cov, true); };
     b.type = 'button';
     b.className = 'face-box' + (cov ? ' is-covered' : '') + (p.sure ? '' : ' is-doubt') + (p.id === caraAviso ? ' is-aviso' : '');
-    Object.assign(b.style, { left: s.x * 100 + '%', top: s.y * 100 + '%', width: (p.manual ? s.size : conMargen(s.size)) * 100 + '%', aspectRatio: '1 / 1.3', borderColor: col });
+    Object.assign(b.style, { left: s.x * 100 + '%', top: s.y * 100 + '%', width: (p.manual || (p.tocada && lMan) ? s.size : conMargen(s.size)) * 100 + '%', aspectRatio: '1 / 1.3', borderColor: col });
     b.setAttribute('aria-label', tr(cov ? 'faceUncover' : 'faceCover'));
     b.onpointerdown = (e) => {
       if (e.button > 0) return;
@@ -11450,11 +11457,12 @@ function renderFaceBoxes() {
     };
     b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') toggle(e); };
     faceBoxes.appendChild(b);
-    if (showSimple && isPhotoMode() && p.manual && cov && lMan) {
+    if (showSimple && ((isPhotoMode() && p.manual) || (!isPhotoMode() && p.tocada)) && cov && lMan) {
       const bar = document.createElement('div');
       bar.className = 'dedo-size-btns';
       bar.style.pointerEvents = 'auto';
-      const boxH = s.size * 1.3 * (dispW / dispH);
+      const asp = lMan.type === 'censor' ? clamp(lMan.censorAspect || 1.3, 0.25, 2.5) : 1;
+      const boxH = s.size * asp * (dispW / dispH);
       const topPct = s.y * 100 + boxH * 50;
       if (topPct > 84) {
         bar.style.top = Math.max(2, s.y * 100 - boxH * 50) + '%';
@@ -11465,20 +11473,42 @@ function renderFaceBoxes() {
       bar.style.left = clamp(s.x * 100, 14, 86) + '%';
       const escala = (f) => {
         if (exporting || tracking || loading) return;
-        const l = layers.find((v) => v.person === p.id && !v.off);
-        if (!l) return;
-        const next = clamp(l.pos.size * f, 0.03, 1.2);
-        const base = l.type === 'emoji' ? next / 1.35 : next;
-        l.pos.size = next;
-        l.keyframes.forEach((q) => { q.size = next; });
-        const pk = p.tracks[0];
-        pk.raw[0].size = base;
-        pk.kfs[0].size = base;
-        pk.fw = base / 1.5;
-        repaintPreview(true);
-        renderTimeline();
-        renderFaceBoxes();
-        pushHistory();
+        if (p.manual) {
+          const l = layers.find((v) => v.person === p.id && !v.off);
+          if (!l) return;
+          const next = clamp(l.pos.size * f, 0.03, 1.2);
+          const base = l.type === 'emoji' ? next / 1.35 : next;
+          l.pos.size = next;
+          l.keyframes.forEach((q) => { q.size = next; });
+          const pk = p.tracks[0];
+          pk.raw[0].size = base;
+          pk.kfs[0].size = base;
+          pk.fw = base / 1.5;
+          repaintPreview(true);
+          renderTimeline();
+          renderFaceBoxes();
+          pushHistory();
+        } else {
+          const pLayers = layers.filter((v) => v.person === p.id && !v.off);
+          if (!pLayers.length) return;
+          pLayers.forEach((l) => {
+            l.pos.size = clamp(l.pos.size * f, 0.03, 1.2);
+            l.keyframes.forEach((q) => { q.size = clamp(q.size * f, 0.03, 1.2); });
+          });
+          p.tracks.forEach((pk) => {
+            ['raw', 'kfs', 'antes', 'despues'].forEach((key) => {
+              if (Array.isArray(pk[key])) {
+                pk[key].forEach((q) => { if (q && typeof q.size === 'number') q.size = clamp(q.size * f, 0.03, 1.2); });
+              }
+            });
+            if (pk.fw) pk.fw = clamp(pk.fw * f, 0.02, 0.8);
+          });
+          syncPositionsFromTime();
+          repaintPreview(true);
+          renderTimeline();
+          renderFaceBoxes();
+          pushHistory();
+        }
       };
       [['−', 0.85], ['+', 1.15]].forEach(([txt, factor]) => {
         const sb = document.createElement('button');
@@ -11489,7 +11519,7 @@ function renderFaceBoxes() {
         // En el móvil, la imagen se queda con el toque y el clic no llega: se atiende al levantar el dedo
         sb.style.pointerEvents = 'auto';
         sb.onpointerdown = (e) => { e.stopPropagation(); };
-        sb.onpointerup = (e) => { e.preventDefault(); e.stopPropagation(); dedoPaso = performance.now(); escala(factor); };
+        sb.onpointerup = (e) => { if (e.button > 0) return; e.preventDefault(); e.stopPropagation(); dedoPaso = performance.now(); escala(factor); };
         sb.onclick = (e) => { e.preventDefault(); e.stopPropagation(); if (performance.now() - dedoPaso > 700) escala(factor); };
         bar.appendChild(sb);
       });
