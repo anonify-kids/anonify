@@ -2657,6 +2657,10 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
 }
 
 .col-resizer { display: none; }
+.topbar-lang { display: none; }
+@media (max-width: 959px), (max-height: 560px) {
+  .topbar-lang { display: none !important; }
+}
 .layer-sheet.is-desk-pop {
   border-radius: 16px; padding: 12px; border: 1px solid var(--line-2);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); animation: popIn .16s var(--ease);
@@ -2719,6 +2723,24 @@ input[type="text"], input[type="number"], select { border-radius: var(--r-btn); 
   .topbar #proHelpVerRow { width: auto; max-width: none; margin: 0; flex: 0 1 auto; min-width: 0; }
   .topbar #proHelpVerRow .help-pill { min-height: 34px; }
   .shell.has-media .topbar #proHelpVerRow { display: flex !important; }
+  .topbar-lang {
+    position: relative; flex: none; display: inline-flex; align-items: center; height: 34px;
+  }
+  .topbar-lang.hidden { display: none; }
+  .topbar-lang .ico {
+    position: absolute; inset-inline-start: 10px; pointer-events: none; color: var(--muted); z-index: 1;
+  }
+  .topbar-lang-select {
+    width: auto; min-width: 104px; max-width: 156px; height: 34px;
+    padding-block: 0; padding-inline: 30px 26px;
+    border-radius: var(--r-btn, 14px); border: 1px solid var(--line-3);
+    background-color: var(--raise); color: var(--text-2);
+    font-size: calc(12.5px * var(--tscale-ui)); font-weight: 650;
+    background-position: right 9px center;
+  }
+  [dir="rtl"] .topbar-lang-select { background-position: left 9px center; }
+  .topbar-lang-select:hover:not(:disabled) { background-color: var(--raise-2); color: var(--text); }
+  .topbar-lang-select:disabled { opacity: .4; cursor: not-allowed; }
   .shell.has-media .workspace .help, .shell.has-media .simple-loaded-footer { display: none !important; }
 
   .shell.has-media .app, .shell.has-media.con-capas .app, .shell.has-layers.con-capas .app {

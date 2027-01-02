@@ -345,6 +345,8 @@ let lastVisBtnKey = '';
 const settingsModal = $('settingsModal');
 const closeSettingsModal = $('closeSettingsModal');
 const langSelect = $('langSelect');
+const topLangWrap = $('topLangWrap');
+const topLangSelect = $('topLangSelect');
 const themeSeg = $('themeSeg');
 const metaThemeColor = $('metaThemeColor');
 const precacheFaceBtn = $('precacheFaceBtn');
@@ -2533,7 +2535,7 @@ function setBusyUI(busy) {
   if (simpleEmptyProBtn) simpleEmptyProBtn.disabled = locked;
   videoBtn.classList.toggle('disabled', busy ? true : !envOk);
   videoInput.disabled = busy ? true : !envOk;
-  [addCensorBtn, addEmojiBtn, addTextBtn, addImageBtn, saveProjBtn, addLayerToggle, panelMaxBtn, settingsBtn, draftRestoreBtn, draftDiscardBtn].forEach(b => { if (b) b.disabled = busy; });
+  [addCensorBtn, addEmojiBtn, addTextBtn, addImageBtn, saveProjBtn, addLayerToggle, panelMaxBtn, settingsBtn, topLangSelect, draftRestoreBtn, draftDiscardBtn].forEach(b => { if (b) b.disabled = busy; });
   const canVoice = !busy && videoLoaded && !isPhotoMode() && !!(videoTrackMeta && videoTrackMeta.hasAudio);
   if (addVoiceBtn) addVoiceBtn.disabled = !canVoice;
   document.querySelectorAll('[data-add="addVoiceBtn"]').forEach(b => { b.disabled = !canVoice; });
@@ -11222,7 +11224,10 @@ if (simpleToggleAllBtn) {
     fila.before(sitio);
     const coloca = () => {
       if (pantallaAncha.matches) medio.after(fila); else sitio.after(fila);
-      requestAnimationFrame(() => { if (typeof syncFooterRowFit === 'function') syncFooterRowFit(); });
+      requestAnimationFrame(() => {
+        if (typeof syncFooterRowFit === 'function') syncFooterRowFit();
+        if (typeof syncTopbarLang === 'function') syncTopbarLang();
+      });
     };
     coloca();
     pantallaAncha.addEventListener('change', coloca);
@@ -11234,6 +11239,7 @@ if (simpleToggleAllBtn) {
   const mideBarra = () => {
     const extra = borrador && !borrador.classList.contains('hidden') ? borrador.offsetHeight : 0;
     document.documentElement.style.setProperty('--barra', (barra.offsetHeight + extra) + 'px');
+    if (typeof syncTopbarLang === 'function') syncTopbarLang();
   };
   mideBarra();
   if (window.ResizeObserver) {
@@ -13805,7 +13811,7 @@ async function checkFaceModelCached() {
 }
 
 if (I18N) {
-  [langSelect, airplaneLangSelect, tourLangSelect].forEach((sel) => {
+  [langSelect, airplaneLangSelect, tourLangSelect, topLangSelect].forEach((sel) => {
     if (!sel) return;
     sel.innerHTML = '';
     I18N.LANGS.forEach((lang) => {
@@ -13823,6 +13829,7 @@ function applyLanguage(code) {
     if (code) I18N.setLang(code);
     I18N.applyDOM();
     if (langSelect) langSelect.value = I18N.getLang();
+    if (topLangSelect) topLangSelect.value = I18N.getLang();
     if (airplaneLangSelect) airplaneLangSelect.value = I18N.getLang();
     if (tourLangSelect) tourLangSelect.value = I18N.getLang();
     syncTradLink();
@@ -14030,6 +14037,7 @@ if (!IS_PROD_HOST || MEASURE) {
 closeSettingsModal.onclick = closeSettingsModalFn;
 settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettingsModalFn(); });
 langSelect.onchange = () => { changeLanguage(langSelect.value); if (document.activeElement === langSelect) langSelect.blur(); scheduleZoomReset(120); };
+if (topLangSelect) topLangSelect.onchange = () => { changeLanguage(topLangSelect.value); if (document.activeElement === topLangSelect) topLangSelect.blur(); scheduleZoomReset(120); };
 airplaneLangSelect.onchange = () => { changeLanguage(airplaneLangSelect.value); if (document.activeElement === airplaneLangSelect) airplaneLangSelect.blur(); scheduleZoomReset(120); };
 tourLangSelect.onchange = () => { changeLanguage(tourLangSelect.value); if (document.activeElement === tourLangSelect) tourLangSelect.blur(); scheduleZoomReset(120); };
 
@@ -14658,6 +14666,7 @@ function syncHelpVisibility() {
   if (simpleLoadedFooter) simpleLoadedFooter.classList.toggle('hidden', !videoLoaded);
   syncSideEmptySub();
   syncFooterRowFit();
+  syncTopbarLang();
   syncSimpleScrollCues();
 }
 
@@ -14786,6 +14795,23 @@ function topbarSingleRowFits() {
   return true;
 }
 
+function syncTopbarLang() {
+  if (!topLangWrap || !topbarInnerEl) return;
+  topLangWrap.classList.add('hidden');
+  if (window.innerWidth < 960 || window.innerHeight < 561) return;
+  const proRowVis = proHelpVerRow && !proHelpVerRow.classList.contains('hidden') && topbarInnerEl.contains(proHelpVerRow) && getComputedStyle(proHelpVerRow).display !== 'none';
+  if (proRowVis && (proHelpVerRow.classList.contains('is-icon-coffee') || (proVerLabel && FULL_VER_TEXT && proVerLabel.textContent !== FULL_VER_TEXT))) return;
+  const mid = topbarInnerEl.querySelector('.topbar-mid');
+  if (!mid) return;
+  topLangWrap.classList.remove('hidden');
+  const midKids = Array.from(mid.children).filter((k) => !k.classList.contains('hidden') && getComputedStyle(k).display !== 'none');
+  const midGap = parseFloat(getComputedStyle(mid).columnGap || getComputedStyle(mid).gap) || 0;
+  const midUsed = midKids.reduce((sum, k) => sum + Math.max(k.getBoundingClientRect().width, k.scrollWidth), 0) + Math.max(0, midKids.length - 1) * midGap;
+  const freeSpace = mid.clientWidth - midUsed;
+  const overflow = topbarInnerEl.scrollWidth > topbarInnerEl.clientWidth + 0.5 || (proRowVis && footerRowOverflows(proHelpVerRow));
+  if (overflow || freeSpace < 24) topLangWrap.classList.add('hidden');
+}
+
 let topbarSyncBusy = false;
 function syncTopbarLayout() {
   if (!topbarEl || !topbarInnerEl || !renderBtn || topbarSyncBusy) return;
@@ -14798,6 +14824,7 @@ function syncTopbarLayout() {
     if (simpleLoaded || window.innerWidth >= 960) {
       syncFooterRowFit();
       syncFooterSeps();
+      syncTopbarLang();
       return;
     }
     topbarEl.classList.add('is-measuring');
@@ -14822,6 +14849,7 @@ function syncTopbarLayout() {
     }
     syncFooterRowFit();
     syncFooterSeps();
+    syncTopbarLang();
   } finally {
     topbarSyncBusy = false;
   }
